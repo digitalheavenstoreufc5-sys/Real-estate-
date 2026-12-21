@@ -1,0 +1,45 @@
+PASS - Auth rejects wrong password with HTTP 400 (status=400)
+PASS - Supabase Auth password login succeeds for CI admin (status=200)
+PASS - Supabase Auth password login succeeds for CI non-admin (status=200)
+PASS - is_admin() true for admin_users member
+PASS - is_admin() false for non-admin authenticated user
+PASS - is_admin() false for anon
+PASS - Anon cannot SELECT admin_users (status=401)
+PASS - Admin JWT INSERT creates 4 properties (RLS is_admin) (201 [{"id":"57ae83a8-0864-4abf-83a8-e96686ea8fe1","property_code":"REP-1131","status":"available","is_published":true,"slug":"ci-rls-published-available-rep-113)
+PASS - Trigger auto-generates unique REP-xxxx property codes & slugs (REP-1131, REP-1132, REP-1133, REP-1134)
+PASS - Admin JWT can save private broker details (status=201)
+PASS - Admin JWT can INSERT import_batches row (status=201)
+PASS - Admin JWT uploads PNG to property-images storage bucket (status=200)
+PASS - Admin JWT inserts property_images row (status=201)
+PASS - Admin JWT uploads image for sold property (status=200)
+PASS - Anon SELECT on seeded rows returns ONLY published+available ([{"id":"57ae83a8-0864-4abf-83a8-e96686ea8fe1","status":"available","is_published":true}])
+PASS - URL spoofing ?status=eq.sold as anon still returns [] (RLS enforced) (status=200)
+PASS - URL spoofing ?is_published=eq.false as anon returns [] for draft
+PASS - Anon CAN read property_images for published+available listing (count=1)
+PASS - Anon CANNOT read property_images rows of sold/rented/draft listings ([])
+PASS - Anon CANNOT read property_private_details & secrets never leak in body (status=401)
+PASS - Anon INSERT into properties rejected by RLS (status=401)
+PASS - Anon UPDATE on properties affects 0 rows (status=401)
+PASS - Anon DELETE on properties affects 0 rows (status=401)
+PASS - Anon cannot UPDATE site_settings (status=401)
+PASS - Anon cannot SELECT import_batches (raw broker messages protected) (status=401)
+PASS - Anon cannot upload to property-images storage (status=400)
+PASS - Target row price unchanged after anon PATCH attempt ([{"price":7500000}])
+PASS - Authenticated NON-ADMIN gets ZERO property_private_details rows (200 [])
+PASS - Non-admin filtered broker_phone query leaks nothing (200 [])
+PASS - Non-admin authenticated sees ONLY published+available properties (sold/draft hidden) ([{"id":"57ae83a8-0864-4abf-83a8-e96686ea8fe1"}])
+PASS - Non-admin INSERT into properties blocked by RLS (status=403)
+PASS - Non-admin UPDATE on properties affects 0 rows (status=200)
+PASS - Non-admin cannot read import_batches raw_text (200 [])
+PASS - Non-admin cannot INSERT import_batches (status=403)
+PASS - Non-admin cannot UPDATE site_settings (status=200)
+PASS - Non-admin cannot upload objects to property-images storage (status=400)
+PASS - Status 'sold' (is_published=true) hidden from public RLS, kept in DB for admin
+PASS - Status 'rented' (is_published=true) hidden from public RLS, kept in DB for admin
+PASS - Status 'reserved' (is_published=true) hidden from public RLS, kept in DB for admin
+PASS - Status 'unavailable' (is_published=true) hidden from public RLS, kept in DB for admin
+PASS - Unpublished (is_published=false) hidden from public RLS even when available
+PASS - Re-publishing available property makes it visible via public RLS again
+PASS - Admin cleanup DELETE removes all script-created properties from DB (delStatus=204 remaining=0)
+
+INTEGRATION/RLS SUMMARY: 43/43 passed, 0 failed
