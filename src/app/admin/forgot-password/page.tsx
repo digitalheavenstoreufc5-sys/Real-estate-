@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
             If <strong>{email}</strong> is registered, a reset link has been sent. You can close this page once you&apos;ve reset it.
           </div>
         ) : (
-          <form onSubmit={submit} className="mt-5 space-y-4">
+          <form method="post" onSubmit={submit} className="mt-5 space-y-4">
             <div>
               <label htmlFor="reset-email" className="label">Email</label>
               <input

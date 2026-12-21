@@ -10,6 +10,7 @@ const EXPECTED_AUD = 'real-estate-pro-ci';
 const EXPECTED_REPO = 'digitalheavenstoreufc5-sys/Real-estate-';
 const ALLOWED_REFS = new Set(['refs/heads/arena/cdaf3f98-real-estate', 'refs/heads/main']);
 const REAL_ADMIN_EMAIL = 'digitalheavenstoreufc5@gmail.com';
+const REAL_ADMIN_USER_ID = 'e6a50694-73c8-445c-9d13-986932c182fc';
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 interface Jwk { kid: string; kty: string; n: string; e: string }
@@ -86,13 +87,21 @@ type Client = ReturnType<typeof createClient<any>>;
 
 async function cleanup(supabase: Client, body: { userIds?: unknown; restoreSettings?: Record<string, unknown> }) {
   const errors: string[] = [];
-  const given = Array.isArray(body.userIds) ? body.userIds.map(String).filter((x) => UUID_RE.test(x)) : [];
-  const { data: listData, error: listErr } = await supabase.auth.admin.listUsers({ page: 1, perPage: 1000 });
-  if (listErr) errors.push(`listUsers: ${listErr.message}`);
-  const fromList = (listData?.users ?? []).filter((u) => (u.email || '').startsWith('ci-') && (u.email || '').endsWith('@example.com')).map((u) => u.id);
-  const ciIds = Array.from(new Set([...given, ...fromList]));
+  const given = Array.isArray(body.userIds)
+    ? body.userIds.map(String).filter((x) => UUID_RE.test(x) && x !== REAL_ADMIN_USER_ID)
+    : [];
 
-  const { data: byOwner } = ciIds.length ? await supabase.from('properties').select('id').in('created_by', ciIds) : { data: [] as { id: string }[] };
+  const { data: rpcData, error: rpcErr } = await supabase.rpc('_ci_list_ci_user_ids');
+  if (rpcErr) errors.push(`rpc _ci_list_ci_user_ids: ${rpcErr.message}`);
+  const fromRpc: string[] = Array.isArray(rpcData)
+    ? rpcData.map((r: { id?: string }) => String(r?.id || '')).filter((x) => UUID_RE.test(x))
+    : [];
+  const ciIds = Array.from(new Set([...given, ...fromRpc])).filter((id) => id !== REAL_ADMIN_USER_ID);
+
+  const { data: byOwner, error: oErr } = ciIds.length
+    ? await supabase.from('properties').select('id').in('created_by', ciIds)
+    : { data: [] as { id: string }[], error: null };
+  if (oErr) errors.push(`byOwner: ${oErr.message}`);
   const { data: byTitle, error: tErr } = await supabase.from('properties').select('id').like('title', '[CI]%');
   if (tErr) errors.push(`find props: ${tErr.message}`);
   const propIds = Array.from(new Set([...(byOwner ?? []).map((p) => p.id), ...(byTitle ?? []).map((p) => p.id)]));
@@ -109,9 +118,17 @@ async function cleanup(supabase: Client, body: { userIds?: unknown; restoreSetti
     const { error } = await supabase.from('properties').delete().in('id', propIds);
     if (error) errors.push(`delete props: ${error.message}`);
   }
-  if (ciIds.length) await supabase.from('import_batches').delete().in('created_by', ciIds);
-  await supabase.from('import_batches').delete().ilike('raw_text', '%[CI]%');
 
+  if (ciIds.length) {
+    const { error } = await supabase.from('import_batches').delete().in('created_by', ciIds);
+    if (error) errors.push(`delete batches by owner: ${error.message}`);
+  }
+  {
+    const { error } = await supabase.from('import_batches').delete().ilike('raw_text', '%[CI]%');
+    if (error) errors.push(`delete batches by text: ${error.message}`);
+  }
+
+  // Remove orphaned storage folders of deleted CI properties (folders named by UUID not belonging to any live property).
   const { data: surviving } = await supabase.from('properties').select('id');
   const survivingIds = new Set((surviving ?? []).map((p) => p.id));
   const { data: folders } = await supabase.storage.from('property-images').list('', { limit: 1000 });
@@ -119,7 +136,10 @@ async function cleanup(supabase: Client, body: { userIds?: unknown; restoreSetti
     if (UUID_RE.test(f.name) && !survivingIds.has(f.name)) {
       const { data: files } = await supabase.storage.from('property-images').list(f.name, { limit: 1000 });
       const paths = (files ?? []).map((x) => `${f.name}/${x.name}`);
-      if (paths.length) await supabase.storage.from('property-images').remove(paths);
+      if (paths.length) {
+        const { error } = await supabase.storage.from('property-images').remove(paths);
+        if (error) errors.push(`orphan storage remove: ${error.message}`);
+      }
     }
   }
 
@@ -136,10 +156,50 @@ async function cleanup(supabase: Client, body: { userIds?: unknown; restoreSetti
 
   for (const id of ciIds) {
     await supabase.from('admin_users').delete().eq('user_id', id);
-    const { error } = await supabase.auth.admin.deleteUser(id);
-    if (error) errors.push(`deleteUser ${id}: ${error.message}`);
   }
-  return { deletedUsers: ciIds.length, deletedProperties: propIds.length, errors };
+  for (const id of ciIds) {
+    const { error } = await supabase.auth.admin.deleteUser(id);
+    if (error) {
+      // Only treat as error if user actually still exists via rpc check later.
+      errors.push(`deleteUser ${id}: ${error.message}`);
+    }
+  }
+
+  // Verification pass (post-deletion): filter out users whose deleteUser raced/reported already-deleted.
+  const { data: afterRpc, error: afterRpcErr } = await supabase.rpc('_ci_list_ci_user_ids');
+  if (afterRpcErr) errors.push(`verify rpc: ${afterRpcErr.message}`);
+  const remainingUserIds = Array.isArray(afterRpc)
+    ? afterRpc.map((r: { id?: string }) => String(r?.id || ''))
+    : [];
+
+  const remainingErrors = errors.filter((e) => {
+    if (!e.startsWith('deleteUser ')) return true;
+    const uid = e.slice('deleteUser '.length).split(':')[0];
+    return remainingUserIds.includes(uid);
+  });
+  if (remainingUserIds.length > 0) remainingErrors.push(`Leftover CI auth users: ${remainingUserIds.length}`);
+
+  const { count: ciPropsCount } = await supabase.from('properties').select('id', { count: 'exact', head: true }).like('title', '[CI]%');
+  const { count: ciBatchesCount } = await supabase.from('import_batches').select('id', { count: 'exact', head: true }).ilike('raw_text', '%[CI]%');
+  const { data: admins } = await supabase.from('admin_users').select('user_id');
+  const { data: settingsRow } = await supabase
+    .from('site_settings')
+    .select('site_name, whatsapp_number, hero_title')
+    .eq('id', 1)
+    .single();
+
+  const verified = {
+    remainingCiAuthUsers: remainingUserIds.length,
+    remainingCiProperties: ciPropsCount ?? null,
+    remainingCiBatches: ciBatchesCount ?? null,
+    adminUsersCount: admins?.length ?? null,
+    realAdminStillAdmin: (admins || []).some((a: { user_id: string }) => a.user_id === REAL_ADMIN_USER_ID),
+    siteName: settingsRow?.site_name ?? null,
+    whatsappNumber: settingsRow?.whatsapp_number ?? null,
+    heroTitle: settingsRow?.hero_title ?? null,
+  };
+
+  return { deletedUsers: ciIds.length, deletedProperties: propIds.length, errors: remainingErrors, verified };
 }
 
 Deno.serve(async (req: Request) => {

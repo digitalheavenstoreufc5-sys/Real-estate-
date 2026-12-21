@@ -3,7 +3,9 @@ import type { SupabaseClient } from '@supabase/supabase-js';
 import {
   cleanupRowsByIds,
   expectImageLoads,
+  fillStable,
   getCiAdminClient,
+  gotoInteractive,
   loginAsCiAdmin,
   randomToken,
   seedProperty,
@@ -280,14 +282,14 @@ test.describe.serial('Public catalogue, filters, detail, WhatsApp & RLS visibili
   });
 
   test('Interactive filter form UI and quick purpose pills work end-to-end', async ({ page }) => {
-    await page.goto(`/properties?locality=${locality}`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/properties?locality=${locality}`);
     await page.getByTestId('filters-form').locator('select[name="listing_type"]').selectOption('rent');
     await page.getByTestId('apply-filters').click();
     await page.waitForURL(/listing_type=rent/);
     expect(new URL(page.url()).searchParams.get('locality')).toBe(locality);
     await expect(catalogueCards(page)).toHaveCount(5);
 
-    await page.goto(`/properties?locality=${locality}`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/properties?locality=${locality}`);
     await page.getByTestId('quick-lt-sale').click();
     await page.waitForURL(/listing_type=sale/);
     await expect(catalogueCards(page)).toHaveCount(10);
@@ -309,13 +311,21 @@ test.describe.serial('Public catalogue, filters, detail, WhatsApp & RLS visibili
     const sortedPriceDescCodes = [...rows].sort((a, b) => b.price - a.price).map((r) => r.property_code);
     const sortedAreaDescCodes = [...rows].sort((a, b) => b.area_sqft - a.area_sqft).map((r) => r.property_code);
 
-    await page.goto(`/properties?locality=${locality}`, { waitUntil: 'domcontentloaded' });
-    await page.getByTestId('sort-select').selectOption('price_asc');
-    await page.waitForURL(/sort=price_asc/);
+    await gotoInteractive(page, `/properties?locality=${locality}`);
+    await expect(async () => {
+      await Promise.all([
+        page.waitForURL(/sort=price_asc/, { timeout: 10_000 }),
+        page.getByTestId('sort-select').selectOption('price_asc'),
+      ]);
+    }).toPass({ timeout: 30_000 });
     await expect.poll(() => cardCodes(page)).toEqual(sortedPriceAscCodes.slice(0, 12));
 
-    await page.getByTestId('sort-select').selectOption('price_desc');
-    await page.waitForURL(/sort=price_desc/);
+    await expect(async () => {
+      await Promise.all([
+        page.waitForURL(/sort=price_desc/, { timeout: 10_000 }),
+        page.getByTestId('sort-select').selectOption('price_desc'),
+      ]);
+    }).toPass({ timeout: 30_000 });
     await expect.poll(() => cardCodes(page)).toEqual(sortedPriceDescCodes.slice(0, 12));
 
     await page.goto(`/properties?locality=${locality}&sort=area_desc`, { waitUntil: 'domcontentloaded' });
@@ -323,7 +333,7 @@ test.describe.serial('Public catalogue, filters, detail, WhatsApp & RLS visibili
   });
 
   test('Grid and List view toggle changes layout while keeping results', async ({ page }) => {
-    await page.goto(`/properties?locality=${locality}`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/properties?locality=${locality}`);
     await page.getByTestId('view-list').click();
     await page.waitForURL(/view=list/);
     await expect(page.getByTestId('property-results')).toHaveAttribute('data-view', 'list');
@@ -336,7 +346,7 @@ test.describe.serial('Public catalogue, filters, detail, WhatsApp & RLS visibili
 
   test('Detail page shows non-null facts only, renders uploaded gallery photos and WhatsApp deep link with Property ID/type/location/price/area, never broker phone or source_message', async ({ page }) => {
     const r0 = rows.find((r) => r.title.endsWith('Prop1'))!;
-    await page.goto(`/properties/${r0.slug}`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/properties/${r0.slug}`);
     await expect(page.getByTestId('property-detail')).toBeVisible();
     await expect(page.getByTestId('detail-title')).toHaveText(r0.title);
     await expect(page.getByTestId('detail-code')).toHaveText(r0.property_code);
@@ -373,7 +383,7 @@ test.describe.serial('Public catalogue, filters, detail, WhatsApp & RLS visibili
     expect(decoded).not.toContain('9000099999');
 
     // Custom note updates WhatsApp link dynamically
-    await page.locator('#customer-note').fill('Please arrange Sunday visit');
+    await fillStable(page.locator('#customer-note'), 'Please arrange Sunday visit');
     await expect
       .poll(async () => decodeURIComponent((await page.getByTestId('detail-whatsapp-enquiry').getAttribute('href')) || ''))
       .toContain('Please arrange Sunday visit');

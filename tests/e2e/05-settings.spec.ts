@@ -2,8 +2,11 @@ import { expect, test, type Browser, type BrowserContext, type Page } from '@pla
 import {
   CI_ADMIN_EMAIL,
   CI_ADMIN_PASSWORD,
+  fillStable,
   getCiAdminClient,
+  gotoInteractive,
   loginAsCiAdmin,
+  loginWithPassword,
   randomToken,
   seedProperty,
 } from './helpers';
@@ -30,6 +33,19 @@ test.describe.serial('Settings — WhatsApp number, public site fields & passwor
   let testRowSlug = '';
   let testRowCode = '';
   let createdId = '';
+
+  async function saveSettingsOk(expectedWa?: string, expectedHero?: string) {
+    const wa = expectedWa ?? (await page.getByTestId('settings-whatsapp-number').inputValue());
+    const hero = expectedHero ?? (await page.locator('#settings-hero-title').inputValue());
+    const normWa = wa && wa.replace(/\D/g, '').length === 10 ? `91${wa.replace(/\D/g, '')}` : wa.replace(/\D/g, '');
+    await page.getByTestId('save-settings-btn').click();
+    await expect.poll(async () => {
+      const { data } = await admin.from('site_settings').select('whatsapp_number, hero_title').eq('id', 1).single();
+      return `${data?.whatsapp_number ?? ''}|${data?.hero_title ?? ''}`;
+    }, { timeout: 30_000 }).toBe(`${normWa}|${hero}`);
+    await expect(page.getByTestId('settings-success')).toBeVisible({ timeout: 20_000 });
+    await expect(page.getByTestId('settings-error')).toHaveCount(0);
+  }
 
   test.beforeAll(async ({ browser }: { browser: Browser }) => {
     admin = await getCiAdminClient();
@@ -83,7 +99,7 @@ test.describe.serial('Settings — WhatsApp number, public site fields & passwor
     testRowSlug = seeded.slug;
     testRowCode = seeded.property_code;
 
-    await page.goto('/admin/settings', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/settings');
     await expect(page.getByTestId('settings-form')).toBeVisible();
 
     // Capture originals for restoration
@@ -105,11 +121,10 @@ test.describe.serial('Settings — WhatsApp number, public site fields & passwor
 
     try {
       // Step 1: set first WhatsApp number + hero title
-      await page.getByTestId('settings-whatsapp-number').fill('919876543210');
-      await page.locator('#settings-hero-title').fill(newHero);
+      await fillStable(page.getByTestId('settings-whatsapp-number'), '919876543210');
+      await fillStable(page.locator('#settings-hero-title'), newHero);
       await expect(page.getByTestId('wa-preview-url')).toContainText('919876543210');
-      await page.getByTestId('save-settings-btn').click();
-      await expect(page.getByTestId('settings-success')).toBeVisible({ timeout: 30_000 });
+      await saveSettingsOk(); // verifies values currently in form via DB poll
 
       // Public homepage reflects hero title
       const homeRes = await pubPage.goto('/', { waitUntil: 'domcontentloaded' });
@@ -128,10 +143,9 @@ test.describe.serial('Settings — WhatsApp number, public site fields & passwor
       expect(msg1).toContain('Area:');
 
       // Step 2: change number AGAIN to a second number → verify public link switches to NEW number, not cached old
-      await page.goto('/admin/settings', { waitUntil: 'domcontentloaded' });
-      await page.getByTestId('settings-whatsapp-number').fill('919812345678');
-      await page.getByTestId('save-settings-btn').click();
-      await expect(page.getByTestId('settings-success')).toBeVisible({ timeout: 30_000 });
+      await gotoInteractive(page, '/admin/settings');
+      await fillStable(page.getByTestId('settings-whatsapp-number'), '919812345678');
+      await saveSettingsOk(); // verifies values currently in form via DB poll
 
       await pubPage.goto(`/properties/${testRowSlug}`, { waitUntil: 'domcontentloaded' });
       await expect
@@ -144,13 +158,12 @@ test.describe.serial('Settings — WhatsApp number, public site fields & passwor
       expect(cardWaHref.startsWith('https://wa.me/919812345678?text=')).toBe(true);
     } finally {
       // Restore ALL original settings via UI
-      await page.goto('/admin/settings', { waitUntil: 'domcontentloaded' });
-      await page.getByTestId('settings-whatsapp-number').fill(orig.whatsapp_number || '');
+      await gotoInteractive(page, '/admin/settings');
+      await fillStable(page.getByTestId('settings-whatsapp-number'), orig.whatsapp_number || '');
       for (const s of settingIds) {
         await page.locator(`#settings-${s}`).fill(orig[s] ?? '');
       }
-      await page.getByTestId('save-settings-btn').click();
-      await expect(page.getByTestId('settings-success')).toBeVisible({ timeout: 30_000 });
+      await saveSettingsOk(); // verifies values currently in form via DB poll
       void fieldForTestid;
     }
 
@@ -168,18 +181,18 @@ test.describe.serial('Settings — WhatsApp number, public site fields & passwor
   });
 
   test('Password change form validates mismatch, updates temporary CI admin password via Supabase Auth, and can restore it', async () => {
-    await page.goto('/admin/settings', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/settings');
 
     // Mismatch validation
-    await page.locator('#pwd-new').fill('MismatchPasswordA1!x');
-    await page.locator('#pwd-confirm').fill('MismatchPasswordB2!y');
+    await fillStable(page.locator('#pwd-new'), 'MismatchPasswordA1!x');
+    await fillStable(page.locator('#pwd-confirm'), 'MismatchPasswordB2!y');
     await page.locator('#password-form button[type="submit"]').click();
     await expect(page.locator('#password-form [role="alert"]')).toContainText('Passwords do not match');
 
     // Real password change on temporary CI admin only
     const newTempPassword = `Tmp${randomToken('pwd')}Xy!9`;
-    await page.locator('#pwd-new').fill(newTempPassword);
-    await page.locator('#pwd-confirm').fill(newTempPassword);
+    await fillStable(page.locator('#pwd-new'), newTempPassword);
+    await fillStable(page.locator('#pwd-confirm'), newTempPassword);
     await page.locator('#password-form button[type="submit"]').click();
     await expect(page.getByTestId('password-success')).toBeVisible({ timeout: 30_000 });
 
@@ -187,16 +200,13 @@ test.describe.serial('Settings — WhatsApp number, public site fields & passwor
     await page.getByTestId('logout-btn').click();
     await page.waitForURL((u) => u.pathname === '/admin/login', { timeout: 30_000 });
 
-    await page.getByTestId('login-email').fill(CI_ADMIN_EMAIL);
-    await page.getByTestId('login-password').fill(newTempPassword);
-    await page.getByTestId('login-submit').click();
-    await page.waitForURL((u) => u.pathname === '/admin' && !u.pathname.startsWith('/admin/login'), { timeout: 35_000 });
+    await loginWithPassword(page, CI_ADMIN_EMAIL, newTempPassword);
     await expect(page.getByTestId('stats-grid')).toBeVisible();
 
     // Restore original CI admin password so later helpers keep working
-    await page.goto('/admin/settings', { waitUntil: 'domcontentloaded' });
-    await page.locator('#pwd-new').fill(CI_ADMIN_PASSWORD);
-    await page.locator('#pwd-confirm').fill(CI_ADMIN_PASSWORD);
+    await gotoInteractive(page, '/admin/settings');
+    await fillStable(page.locator('#pwd-new'), CI_ADMIN_PASSWORD);
+    await fillStable(page.locator('#pwd-confirm'), CI_ADMIN_PASSWORD);
     await page.locator('#password-form button[type="submit"]').click();
     await expect(page.getByTestId('password-success')).toBeVisible({ timeout: 30_000 });
   });

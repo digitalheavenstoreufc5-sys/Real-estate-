@@ -204,7 +204,7 @@ export default function PropertyEditor({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6" data-testid="property-editor-form" data-mode={mode}>
+    <form method="post" onSubmit={handleSubmit} className="space-y-6" data-testid="property-editor-form" data-mode={mode}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <Link href="/admin/properties" className="inline-flex items-center gap-1 text-xs font-semibold text-stone-500 hover:text-brand-700">

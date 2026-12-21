@@ -102,7 +102,17 @@ if (pwFailed.length) {
 
 if (cleanupReport) {
   lines.push(`### Cleanup Verification`);
-  lines.push(`- ok: \`${cleanupReport.ok}\`, deletedUsers: ${cleanupReport.deletedUsers}, deletedProperties: ${cleanupReport.deletedProperties}, errors: \`${JSON.stringify(cleanupReport.errors || [])}\``);
+  lines.push(`- ok: \`${cleanupReport.ok}\` · workflow cleanup outcome: \`${outcomes.cleanup}\``);
+  lines.push(`- deletedUsers (this cleanup call): ${cleanupReport.deletedUsers ?? 'n/a'} · deletedProperties (this cleanup call): ${cleanupReport.deletedProperties ?? 'n/a'}`);
+  lines.push(`- errors: \`${JSON.stringify(cleanupReport.errors || cleanupReport.fatalError || [])}\``);
+  if (cleanupReport.verified) {
+    lines.push('- Post-cleanup state verified on live database by Edge Function:');
+    lines.push(`  - \`remainingCiAuthUsers\`: **${cleanupReport.verified.remainingCiAuthUsers}** (target 0)`);
+    lines.push(`  - \`remainingCiProperties\` (title \`[CI]%\`): **${cleanupReport.verified.remainingCiProperties}** (target 0)`);
+    lines.push(`  - \`remainingCiBatches\` (raw_text \`%[CI]%\`): **${cleanupReport.verified.remainingCiBatches}** (target 0)`);
+    lines.push(`  - \`admin_users\` rows: **${cleanupReport.verified.adminUsersCount}** · real admin still in allowlist: **${cleanupReport.verified.realAdminStillAdmin}**`);
+    lines.push(`  - Restored \`site_settings\` → siteName: ${cleanupReport.verified.siteName} · whatsappNumber: "${cleanupReport.verified.whatsappNumber}" · heroTitle: ${cleanupReport.verified.heroTitle}`);
+  }
 } else {
   lines.push('### Cleanup Verification: NO CLEANUP REPORT FOUND (must check!)');
 }

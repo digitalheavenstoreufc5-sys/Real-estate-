@@ -74,7 +74,7 @@ export default function SettingsClient({ initialSettings }: { initialSettings: V
   return (
     <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
       <div className="xl:col-span-2">
-        <form onSubmit={submitSettings} className="card space-y-5 p-6" data-testid="settings-form">
+        <form method="post" onSubmit={submitSettings} className="card space-y-5 p-6" data-testid="settings-form">
           <h2 className="text-lg font-bold text-stone-900">General & WhatsApp Enquiry Settings</h2>
 
           {error ? <div className="rounded-xl bg-rose-50 p-3 text-xs font-semibold text-rose-800" role="alert" data-testid="settings-error">{error}</div> : null}
@@ -144,7 +144,7 @@ export default function SettingsClient({ initialSettings }: { initialSettings: V
       </div>
 
       <div>
-        <form onSubmit={changePassword} className="card space-y-4 p-6" data-testid="password-form">
+        <form method="post" onSubmit={changePassword} className="card space-y-4 p-6" data-testid="password-form">
           <h2 className="flex items-center gap-2 text-base font-bold text-stone-900">
             <ShieldCheck className="h-4 w-4 text-brand-700" /> Admin Security
           </h2>

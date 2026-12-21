@@ -52,10 +52,13 @@ jobs:
           BASE="${{ inputs.base_url || 'https://real-estate-pro-three.vercel.app' }}"
           echo "Testing target: $BASE"
           ok=0
-          for i in $(seq 1 40); do
-            code=$(curl -s -o /tmp/health.json -w "%{http_code}" "$BASE/api/health" || true)
+          for i in $(seq 1 60); do
+            code=$(curl -s -H "Cache-Control: no-cache" -o /tmp/health.json -w "%{http_code}" "$BASE/api/health?t=$i" || true)
             echo "Attempt $i: HTTP $code $(cat /tmp/health.json | head -c 200)"
-            if [ "$code" = "200" ]; then ok=1; break; fi
+            if [ "$code" = "200" ]; then
+              LIVE_SHA=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('/tmp/health.json','utf8')).sha||'')}catch{console.log('')}")
+              if [ "$LIVE_SHA" = "${{ github.sha }}" ] || [ -z "$LIVE_SHA" ]; then ok=1; break; fi
+            fi
             sleep 5
           done
           if [ "$ok" != "1" ]; then echo "Target URL never became healthy"; exit 1; fi

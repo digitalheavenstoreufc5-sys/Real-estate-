@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import zlib from 'node:zlib';
 
@@ -54,15 +54,32 @@ export function randomToken(prefix = 'Ci'): string {
   return `${prefix}${Math.random().toString(36).slice(2, 9)}`;
 }
 
+/** Navigate and wait until client JS bundles have loaded & hydrated before interacting with React handlers. */
+export async function gotoInteractive(page: Page, url: string) {
+  await page.goto(url, { waitUntil: 'load', timeout: 45_000 });
+  await page.waitForLoadState('networkidle', { timeout: 20_000 }).catch(() => undefined);
+}
+
+/** Fill a controlled React input and verify the value sticks (retries if an earlier pre-hydration render overwrote it). */
+export async function fillStable(locator: Locator, value: string) {
+  await locator.waitFor({ state: 'visible', timeout: 20_000 });
+  await expect(async () => {
+    await locator.fill(value);
+    await expect(locator).toHaveValue(value, { timeout: 2_000 });
+  }).toPass({ timeout: 25_000 });
+}
+
 export async function loginWithPassword(page: Page, email: string, password: string) {
-  await page.goto('/admin/login', { waitUntil: 'domcontentloaded' });
-  await page.getByTestId('login-email').fill(email);
-  await page.getByTestId('login-password').fill(password);
+  await gotoInteractive(page, '/admin/login');
+  await expect(page.getByTestId('login-email')).toBeVisible();
+  await fillStable(page.getByTestId('login-email'), email);
+  await fillStable(page.getByTestId('login-password'), password);
   await page.getByTestId('login-submit').click();
   await page.waitForURL(
     (url) => url.pathname.startsWith('/admin') && !url.pathname.startsWith('/admin/login'),
-    { timeout: 35_000 },
+    { timeout: 45_000 },
   );
+  await page.waitForLoadState('load').catch(() => undefined);
 }
 
 export async function loginAsCiAdmin(page: Page) {

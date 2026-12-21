@@ -47,7 +47,7 @@ export default function ResetPasswordPage() {
         ) : hasSession === null ? (
           <p className="mt-4 text-sm text-stone-500">Checking session…</p>
         ) : (
-          <form onSubmit={submit} className="mt-5 space-y-4">
+          <form method="post" onSubmit={submit} className="mt-5 space-y-4">
             <div>
               <label className="label" htmlFor="new-password">New password</label>
               <input id="new-password" type="password" className="input" value={password} onChange={(e) => setPassword(e.target.value)} required minLength={8} />

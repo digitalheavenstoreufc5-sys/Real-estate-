@@ -1,7 +1,9 @@
 import { expect, test, type Browser, type BrowserContext, type Page } from '@playwright/test';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import {
+  fillStable,
   getCiAdminClient,
+  gotoInteractive,
   loginAsCiAdmin,
   randomToken,
 } from './helpers';
@@ -38,13 +40,20 @@ test.describe.serial('WhatsApp Importer — English, हिन्दी & Hingli
       }
       // Extra safety: delete any properties we imported carrying our run token
       await admin.from('properties').delete().ilike('title', `%${runToken}%`);
+      await admin.from('properties').delete().in('title', [title0, title1, title2Excluded]);
+      const { data: u } = await admin.auth.getUser();
+      if (u?.user?.id) {
+        await admin.from('import_batches').delete().eq('created_by', u.user.id);
+      }
     }
+    await admin.from('import_batches').delete().ilike('raw_text', '%Andheri East, 1500 sqft%');
+    await admin.from('import_batches').delete().ilike('raw_text', '%Baner, Pune, price 1.45 Cr%');
     await pubContext?.close();
     await context?.close();
   });
 
   test('Preset: Hinglish mixed batch (3 properties) auto-parses on sample click, phone private, unpublished default', async () => {
-    await page.goto('/admin/import', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/import');
     await page.getByTestId('sample-hinglish-mixed').click();
 
     await expect(page.getByTestId('draft-card-0')).toBeVisible();
@@ -77,7 +86,7 @@ test.describe.serial('WhatsApp Importer — English, हिन्दी & Hingli
   });
 
   test('Preset: English commercial batch (2 properties) parses rent 35000 (not 450 sq.ft) and sale ₹1.85 Cr', async () => {
-    await page.goto('/admin/import', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/import');
     await page.getByTestId('sample-english-multi').click();
 
     await expect(page.getByTestId('draft-card-1')).toBeVisible();
@@ -96,7 +105,7 @@ test.describe.serial('WhatsApp Importer — English, हिन्दी & Hingli
   });
 
   test('Preset: Devanagari हिन्दी batch (2 properties) extracts Hindi numerals, लोकेशन and private phone', async () => {
-    await page.goto('/admin/import', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/import');
     await page.getByTestId('sample-hindi-devanagari').click();
 
     await expect(page.getByTestId('draft-card-1')).toBeVisible();
@@ -116,7 +125,7 @@ test.describe.serial('WhatsApp Importer — English, हिन्दी & Hingli
   });
 
   test('Preset: minimal incomplete listing never invents listing_type, BHK, furnishing, numeric price or deposit; missing & extracted shown', async () => {
-    await page.goto('/admin/import', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/import');
     await page.getByTestId('sample-minimal-partial').click();
 
     await expect(page.getByTestId('draft-card-0')).toBeVisible();
@@ -137,8 +146,8 @@ test.describe.serial('WhatsApp Importer — English, हिन्दी & Hingli
   });
 
   test('Per-sqft rate only (120/sqft) is never multiplied into total price, shown in warnings', async () => {
-    await page.goto('/admin/import', { waitUntil: 'domcontentloaded' });
-    await page.getByTestId('whatsapp-input').fill('Office space for Lease in Andheri East, 1500 sqft, rate 120 per sqft, deposit 10 lakh');
+    await gotoInteractive(page, '/admin/import');
+    await fillStable(page.getByTestId('whatsapp-input'), 'Office space for Lease in Andheri East, 1500 sqft, rate 120 per sqft, deposit 10 lakh');
     await page.getByTestId('parse-whatsapp-btn').click();
 
     await expect(page.getByTestId('draft-card-0')).toBeVisible();
@@ -161,8 +170,8 @@ test.describe.serial('WhatsApp Importer — English, हिन्दी & Hingli
       '2 BHK flat bikri ke liye in Wakad Pune, demand 68 lakh, 980 sqft carpet, semi furnished, 3rd floor, call 9887700123',
     ].join('\n\n---------------------------------\n\n');
 
-    await page.goto('/admin/import', { waitUntil: 'domcontentloaded' });
-    await page.getByTestId('whatsapp-input').fill(composite);
+    await gotoInteractive(page, '/admin/import');
+    await fillStable(page.getByTestId('whatsapp-input'), composite);
     await page.getByTestId('parse-whatsapp-btn').click();
 
     await expect(page.getByTestId('parse-note')).toContainText('Detected 3 properties');
@@ -191,30 +200,30 @@ test.describe.serial('WhatsApp Importer — English, हिन्दी & Hingli
   test('User edits drafts in preview, selects only 2 of 3 (one published, one unpublished), imports — excluded draft not created, private phone stays private', async () => {
     // Continue from previous test's open page state — but be resilient and re-parse if cards missing
     if ((await page.getByTestId('draft-card-2').count()) === 0) {
-      await page.goto('/admin/import', { waitUntil: 'domcontentloaded' });
+      await gotoInteractive(page, '/admin/import');
       const composite = [
         '3 BHK Apartment for Sale in Baner, Pune, price 1.45 Cr, 1250 sq.ft carpet, fully furnished, 6th floor of 12, parking 2, east facing, call 9871122334',
         '2 बीएचके फ्लैट किराया के लिए, लोकेशन: मीरा रोड पूर्व, कीमत ₹२२,०००, डिपॉजिट ₹४४,०००, क्षेत्रफल ९५० वर्ग फीट, सेमी फर्निश्ड, दूसरी मंजिल',
         '2 BHK flat bikri ke liye in Wakad Pune, demand 68 lakh, 980 sqft carpet, semi furnished, 3rd floor, call 9887700123',
       ].join('\n\n---------------------------------\n\n');
-      await page.getByTestId('whatsapp-input').fill(composite);
+      await fillStable(page.getByTestId('whatsapp-input'), composite);
       await page.getByTestId('parse-whatsapp-btn').click();
       await expect(page.getByTestId('draft-card-2')).toBeVisible();
     }
 
     // Edit titles & locality of draft 0 (published sale)
-    await page.locator('#draft-0-title').fill(title0);
-    await page.locator('#draft-0-locality').fill(enLocality);
+    await fillStable(page.locator('#draft-0-title'), title0);
+    await fillStable(page.locator('#draft-0-locality'), enLocality);
     await expect(page.getByTestId('draft-card-0').locator('input[name="is_published"]')).not.toBeChecked();
     await page.getByTestId('draft-card-0').locator('input[name="is_published"]').check();
     await expect(page.getByTestId('draft-card-0').locator('input[name="is_published"]')).toBeChecked();
 
     // Edit title of draft 1 (stays unpublished draft)
-    await page.locator('#draft-1-title').fill(title1);
+    await fillStable(page.locator('#draft-1-title'), title1);
     await expect(page.getByTestId('draft-card-1').locator('input[name="is_published"]')).not.toBeChecked();
 
     // Mark excluded draft 2 title and UNCHECK selection for draft 2
-    await page.locator('#draft-2-title').fill(title2Excluded);
+    await fillStable(page.locator('#draft-2-title'), title2Excluded);
     await page.getByTestId('draft-select-2').uncheck();
 
     await expect(page.getByTestId('drafts-preview-section')).toContainText('2 of 3 selected');
@@ -277,18 +286,18 @@ test.describe.serial('WhatsApp Importer — English, हिन्दी & Hingli
     expect(r1?.status()).toBe(404);
 
     // Admin edit page via imported-link shows the stored private broker phone
-    await page.goto(`/admin/import`, { waitUntil: 'domcontentloaded' });
-    await page.goto(`/admin/properties/${db0!.id}/edit`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/import`);
+    await gotoInteractive(page, `/admin/properties/${db0!.id}/edit`);
     await expect(page.locator('#editor-broker_phone')).toHaveValue(/9871122334/);
   });
 
   test('Importing minimal incomplete preset into DB preserves null/blank fields (never invented) and unpublished', async () => {
-    await page.goto('/admin/import', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/import');
     await page.getByTestId('sample-minimal-partial').click();
     await expect(page.getByTestId('draft-card-0')).toBeVisible();
 
     const minTitle = `[CI] ${runToken} Minimal Only Shop`;
-    await page.locator('#draft-0-title').fill(minTitle);
+    await fillStable(page.locator('#draft-0-title'), minTitle);
     // Only draft is selected by default; keep unpublished & import
     await expect(page.getByTestId('draft-card-0').locator('input[name="is_published"]')).not.toBeChecked();
     await page.getByTestId('import-selected-btn').click();
@@ -315,7 +324,7 @@ test.describe.serial('WhatsApp Importer — English, हिन्दी & Hingli
     expect(m!.property_type).toBe('shop');
 
     // Admin edit page shows blanks (empty string), not invented values
-    await page.goto(`/admin/properties/${m!.id}/edit`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties/${m!.id}/edit`);
     await expect(page.locator('#editor-listing_type')).toHaveValue('');
     await expect(page.locator('#editor-bhk')).toHaveValue('');
     await expect(page.locator('#editor-price')).toHaveValue('');

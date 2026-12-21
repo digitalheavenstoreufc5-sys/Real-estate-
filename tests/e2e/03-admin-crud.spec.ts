@@ -5,7 +5,9 @@ import {
   SUPABASE_URL,
   cleanupRowsByIds,
   expectImageLoads,
+  fillStable,
   getCiAdminClient,
+  gotoInteractive,
   loginAsCiAdmin,
   randomToken,
   seedProperty,
@@ -62,7 +64,7 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
   });
 
   test('Dashboard renders all six status metric cards', async () => {
-    await page.goto('/admin', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin');
     for (const k of ['total', 'available', 'sold', 'rented', 'reserved', 'unavailable']) {
       await expect(page.getByTestId(`stat-${k}-value`)).toBeVisible();
       const n = Number((await page.getByTestId(`stat-${k}-value`).textContent())?.trim());
@@ -71,7 +73,7 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
   });
 
   test('Dashboard status counters increase when properties with specific statuses are inserted', async () => {
-    await page.goto('/admin', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin');
     const readVal = async (k: string) => Number((await page.getByTestId(`stat-${k}-value`).textContent())?.trim() || 0);
     const before = {
       total: await readVal('total'),
@@ -88,7 +90,7 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
     expect(addRes.error).toBeNull();
     createdIds.push(...(addRes.data || []).map((d) => d.id));
 
-    await page.goto('/admin', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin');
     await expect.poll(() => readVal('sold')).toBe(before.sold + 1);
     expect(await readVal('reserved')).toBe(before.reserved + 1);
     expect(await readVal('unavailable')).toBe(before.unavailable + 1);
@@ -96,9 +98,9 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
   });
 
   test('Add form blocks publishing publicly when Sale/Rent/Lease purpose is left blank', async () => {
-    await page.goto('/admin/properties/new', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/properties/new');
     await expect(page.getByTestId('property-editor-form')).toHaveAttribute('data-mode', 'create');
-    await page.locator('#editor-title').fill(`[CI] ${crudLocality} NoPurpose ShouldFail`);
+    await fillStable(page.locator('#editor-title'), `[CI] ${crudLocality} NoPurpose ShouldFail`);
     await expect(page.locator('#editor-listing_type')).toHaveValue('');
     await page.locator('input[name="is_published"]').check();
     await page.getByTestId('save-property-btn').click();
@@ -111,17 +113,17 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
   });
 
   test('Manual create saves unpublished row with blank optional fields left null and private broker fields isolated', async () => {
-    await page.goto('/admin/properties/new', { waitUntil: 'domcontentloaded' });
-    await page.locator('#editor-title').fill(`[CI] ${crudLocality} Main Manual Villa`);
+    await gotoInteractive(page, '/admin/properties/new');
+    await fillStable(page.locator('#editor-title'), `[CI] ${crudLocality} Main Manual Villa`);
     await page.locator('#editor-listing_type').selectOption('sale');
     await page.locator('#editor-property_type').selectOption('villa');
     // Deliberately leave bhk, furnishing, area, deposit blank to prove nothing is invented!
-    await page.locator('#editor-price').fill('4500000');
-    await page.locator('#editor-broker_name').fill('PrivateBrokerAbc');
-    await page.locator('#editor-broker_phone').fill('9222233333');
-    await page.locator('#editor-owner_name').fill('OwnerPrivXyz');
-    await page.locator('#editor-owner_phone').fill('9333344444');
-    await page.locator('#editor-internal_notes').fill('InternalSecretNote123');
+    await fillStable(page.locator('#editor-price'), '4500000');
+    await fillStable(page.locator('#editor-broker_name'), 'PrivateBrokerAbc');
+    await fillStable(page.locator('#editor-broker_phone'), '9222233333');
+    await fillStable(page.locator('#editor-owner_name'), 'OwnerPrivXyz');
+    await fillStable(page.locator('#editor-owner_phone'), '9333344444');
+    await fillStable(page.locator('#editor-internal_notes'), 'InternalSecretNote123');
     await expect(page.locator('input[name="is_published"]')).not.toBeChecked();
 
     await page.getByTestId('save-property-btn').click();
@@ -162,15 +164,15 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
   });
 
   test('Multi-image upload to Supabase Storage property-images works and published listing shows photos & non-null facts publicly', async () => {
-    await page.goto(`/admin/properties/${mainPropertyId}/edit`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties/${mainPropertyId}/edit`);
     await expect(page.locator('#editor-title')).toHaveValue(`[CI] ${crudLocality} Main Manual Villa`);
     await expect(page.locator('#editor-broker_phone')).toHaveValue('9222233333');
 
-    await page.locator('#editor-bhk').fill('4');
-    await page.locator('#editor-area_sqft').fill('1650');
+    await fillStable(page.locator('#editor-bhk'), '4');
+    await fillStable(page.locator('#editor-area_sqft'), '1650');
     await page.locator('#editor-furnishing').selectOption('semi_furnished');
-    await page.locator('#editor-locality').fill(crudLocality);
-    await page.locator('#editor-city').fill('Nagpur');
+    await fillStable(page.locator('#editor-locality'), crudLocality);
+    await fillStable(page.locator('#editor-city'), 'Nagpur');
 
     await page.getByTestId('image-file-input').setInputFiles([
       { name: 'ci-front.png', mimeType: 'image/png', buffer: solidPng(800, 520, [210, 70, 55]) },
@@ -201,7 +203,7 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
     }
 
     // Refresh admin edit page: 3 existing image cards now rendered
-    await page.goto(`/admin/properties/${mainPropertyId}/edit`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties/${mainPropertyId}/edit`);
     await expect(page.locator('[data-testid^="existing-image-"]')).toHaveCount(3);
 
     // Verify on anonymous public detail page
@@ -228,11 +230,11 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
   });
 
   test('Edit listing updates title and price publicly; private phone edited in admin stays hidden publicly', async () => {
-    await page.goto(`/admin/properties/${mainPropertyId}/edit`, { waitUntil: 'domcontentloaded' });
-    await page.locator('#editor-title').fill(`[CI] ${crudLocality} Updated Luxury Villa`);
-    await page.locator('#editor-price').fill('5200000');
+    await gotoInteractive(page, `/admin/properties/${mainPropertyId}/edit`);
+    await fillStable(page.locator('#editor-title'), `[CI] ${crudLocality} Updated Luxury Villa`);
+    await fillStable(page.locator('#editor-price'), '5200000');
     mainPrivateExtra = '9444455555';
-    await page.locator('#editor-broker_phone').fill(mainPrivateExtra);
+    await fillStable(page.locator('#editor-broker_phone'), mainPrivateExtra);
     await page.getByTestId('save-property-btn').click();
     await expect(page.getByTestId('editor-success')).toBeVisible({ timeout: 30_000 });
 
@@ -245,10 +247,10 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
   });
 
   test('Admin search by locality/token filters properties list correctly', async () => {
-    await page.goto(`/admin/properties?q=${crudLocality}`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties?q=${crudLocality}`);
     const trs = page.getByTestId('admin-properties-table').locator('tbody tr');
-    await expect(trs.filter({ hasText: 'Main Manual' })).toHaveCount(1);
-    await expect(page.locator(`tr[data-property-code="${mainCode}"]`)).toBeVisible();
+    await expect(trs).toHaveCount(1);
+    await expect(page.locator(`tr[data-property-code="${mainCode}"]`)).toContainText('Updated Luxury Villa');
 
     // Open edit via edit button from row
     await page.getByTestId(`edit-${mainCode}`).click();
@@ -263,12 +265,13 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
     };
 
     for (const st of ['sold', 'rented', 'reserved', 'unavailable']) {
-      await page.goto(`/admin/properties?q=${crudLocality}`, { waitUntil: 'domcontentloaded' });
+      await gotoInteractive(page, `/admin/properties?q=${crudLocality}`);
       await page.getByTestId(`status-select-${mainCode}`).selectOption(st);
+      await expect(page.getByTestId('admin-feedback')).toContainText('marked', { timeout: 25_000 });
       await expect.poll(dbStatus, { timeout: 20_000 }).toBe(st);
 
       // Still in admin table and DB
-      await page.goto(`/admin/properties?q=${crudLocality}&status=${st}`, { waitUntil: 'domcontentloaded' });
+      await gotoInteractive(page, `/admin/properties?q=${crudLocality}&status=${st}`);
       await expect(page.locator(`tr[data-property-code="${mainCode}"]`)).toBeVisible();
 
       // Hidden from public catalogue
@@ -289,8 +292,9 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
     }
 
     // Revert to available → publicly visible again
-    await page.goto(`/admin/properties?q=${crudLocality}&status=unavailable`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties?q=${crudLocality}&status=unavailable`);
     await page.getByTestId(`status-select-${mainCode}`).selectOption('available');
+    await expect(page.getByTestId('admin-feedback')).toContainText('marked', { timeout: 25_000 });
     await expect.poll(dbStatus, { timeout: 20_000 }).toBe('available');
 
     const okRes = await pubPage.goto(`/properties/${mainSlug}`, { waitUntil: 'domcontentloaded' });
@@ -303,13 +307,14 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
       return data?.is_published;
     };
 
-    await page.goto(`/admin/properties?q=${crudLocality}&published=published`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties?q=${crudLocality}&published=published`);
     await expect(page.locator(`tr[data-property-code="${mainCode}"]`)).toBeVisible();
     await page.getByTestId(`publish-btn-${mainCode}`).click();
+    await expect(page.getByTestId('admin-feedback')).toBeVisible({ timeout: 25_000 });
     await expect.poll(dbPub).toBe(false);
 
     // Filter admin table by published=unpublished → row still present there
-    await page.goto(`/admin/properties?q=${crudLocality}&published=unpublished`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties?q=${crudLocality}&published=unpublished`);
     await expect(page.locator(`tr[data-property-code="${mainCode}"]`)).toBeVisible();
 
     // Hidden on public detail & catalogue
@@ -318,8 +323,10 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
     await pubPage.goto(`/properties?locality=${crudLocality}`, { waitUntil: 'domcontentloaded' });
     await expect(pubPage.locator(`[data-testid="property-results"] article[data-property-code="${mainCode}"]`)).toHaveCount(0);
 
-    // Republish
+    // Republish (reload clean list state first so publish-btn is fresh)
+    await gotoInteractive(page, `/admin/properties?q=${crudLocality}&published=unpublished`);
     await page.getByTestId(`publish-btn-${mainCode}`).click();
+    await expect(page.getByTestId('admin-feedback')).toBeVisible({ timeout: 25_000 });
     await expect.poll(dbPub).toBe(true);
     const r200 = await pubPage.goto(`/properties/${mainSlug}`, { waitUntil: 'domcontentloaded' });
     expect(r200?.status()).toBe(200);
@@ -337,7 +344,7 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
     const [b1, b2] = bRows!;
     createdIds.push(b1.id, b2.id);
 
-    await page.goto(`/admin/properties?q=${bulkToken}`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties?q=${bulkToken}`);
     await expect(page.getByTestId('admin-properties-table').locator('tbody tr')).toHaveCount(2);
     await page.getByTestId(`select-${b1.property_code}`).check();
     await page.getByTestId(`select-${b2.property_code}`).check();
@@ -345,17 +352,21 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
 
     await page.getByTestId('bulk-status-select').selectOption('reserved');
     await page.getByTestId('bulk-status-apply').click();
+    await expect(page.getByTestId('admin-feedback')).toContainText('Updated 2 properties', { timeout: 25_000 });
     await expect
       .poll(async () => {
-        const { data } = await admin.from('properties').select('status').in('id', [b1.id, b2.id]);
+        const { data } = await admin.from('properties').select('status').in('id', [b1.id, b2.id]).order('price');
         return (data || []).map((r) => r.status);
       })
       .toEqual(['reserved', 'reserved']);
+    await expect(page.getByTestId('bulk-bar')).toHaveCount(0);
 
     // Publish them in bulk
+    await gotoInteractive(page, `/admin/properties?q=${bulkToken}`);
     await page.getByTestId(`select-${b1.property_code}`).check();
     await page.getByTestId(`select-${b2.property_code}`).check();
     await page.getByTestId('bulk-publish').click();
+    await expect(page.getByTestId('admin-feedback')).toContainText('Updated 2 properties', { timeout: 25_000 });
     await expect
       .poll(async () => {
         const { data } = await admin.from('properties').select('is_published').in('id', [b1.id, b2.id]);
@@ -368,10 +379,11 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
     expect(await fetchPublicAsAnon(`/properties/${b2.slug}`)).toBe(404);
 
     // Bulk unpublish again so `afterAll` cleanup also sees clean flags
-    await page.goto(`/admin/properties?q=${bulkToken}`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties?q=${bulkToken}`);
     await page.getByTestId(`select-${b1.property_code}`).check();
     await page.getByTestId(`select-${b2.property_code}`).check();
     await page.getByTestId('bulk-unpublish').click();
+    await expect(page.getByTestId('admin-feedback')).toContainText('Updated 2 properties', { timeout: 25_000 });
     await expect
       .poll(async () => {
         const { data } = await admin.from('properties').select('is_published').in('id', [b1.id, b2.id]);
@@ -380,6 +392,7 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
       .toBe(0);
 
     // Single-row Delete via two-step confirmation removes b2 from DB and admin table
+    await gotoInteractive(page, `/admin/properties?q=${bulkToken}`);
     await page.getByTestId(`delete-${b2.property_code}`).click();
     await page.getByTestId(`confirm-delete-${b2.property_code}`).click();
     await expect(page.locator(`tr[data-property-code="${b2.property_code}"]`)).toHaveCount(0, { timeout: 20_000 });
@@ -408,21 +421,21 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
     createdIds.push(...pRows!.map((r) => r.id));
 
     // Total 13 rows with this token (not filtered by status)
-    await page.goto(`/admin/properties?q=${pagerToken}`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties?q=${pagerToken}`);
     await expect(page.getByTestId('admin-properties-table').locator('tbody tr')).toHaveCount(10);
     await page.getByRole('navigation', { name: 'Admin pagination' }).getByRole('link', { name: /Next/ }).click();
     await page.waitForURL(/page=2/);
     await expect(page.getByTestId('admin-properties-table').locator('tbody tr')).toHaveCount(3);
 
     // Status filter via form UI → only 3 sold rows
-    await page.goto(`/admin/properties?q=${pagerToken}`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties?q=${pagerToken}`);
     await page.getByTestId('admin-filter-status').selectOption('sold');
     await page.getByTestId('admin-apply-filters').click();
     await page.waitForURL(/status=sold/);
     await expect(page.getByTestId('admin-properties-table').locator('tbody tr')).toHaveCount(3);
 
     // Sort price_asc → verify codes order matches ascending price
-    await page.goto(`/admin/properties?q=${pagerToken}&sort=price_asc`, { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, `/admin/properties?q=${pagerToken}&sort=price_asc`);
     const expectedFirstPageCodes = [...pRows!]
       .sort((a, b) => Number(a.price) - Number(b.price))
       .slice(0, 10)

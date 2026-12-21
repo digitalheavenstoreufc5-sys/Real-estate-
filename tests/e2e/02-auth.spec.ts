@@ -5,6 +5,8 @@ import {
   CI_USER_EMAIL,
   CI_USER_PASSWORD,
   REAL_ADMIN_EMAIL,
+  fillStable,
+  gotoInteractive,
   loginAsCiAdmin,
   loginRealAdminViaMagicLink,
   loginWithPassword,
@@ -38,18 +40,18 @@ test.describe.serial('Admin authentication, allowlist gating, protected routes a
   });
 
   test('Wrong password shows login error and does not authenticate', async ({ page }) => {
-    await page.goto('/admin/login', { waitUntil: 'domcontentloaded' });
-    await page.getByTestId('login-email').fill(CI_ADMIN_EMAIL);
-    await page.getByTestId('login-password').fill('DefinitelyWrongPass!98765');
+    await gotoInteractive(page, '/admin/login');
+    await fillStable(page.getByTestId('login-email'), CI_ADMIN_EMAIL);
+    await fillStable(page.getByTestId('login-password'), 'DefinitelyWrongPass!98765');
     await page.getByTestId('login-submit').click();
     await expect(page.getByTestId('login-error')).toBeVisible({ timeout: 25_000 });
     expect(new URL(page.url()).pathname).toBe('/admin/login');
   });
 
   test('Non-admin Supabase Auth user CANNOT enter admin panel even with valid credentials', async ({ page }) => {
-    await page.goto('/admin/login', { waitUntil: 'domcontentloaded' });
-    await page.getByTestId('login-email').fill(CI_USER_EMAIL);
-    await page.getByTestId('login-password').fill(CI_USER_PASSWORD);
+    await gotoInteractive(page, '/admin/login');
+    await fillStable(page.getByTestId('login-email'), CI_USER_EMAIL);
+    await fillStable(page.getByTestId('login-password'), CI_USER_PASSWORD);
     await page.getByTestId('login-submit').click();
 
     await expect(page.getByTestId('login-error')).toBeVisible({ timeout: 25_000 });
@@ -71,9 +73,9 @@ test.describe.serial('Admin authentication, allowlist gating, protected routes a
     await expect(page.locator('p[title]').filter({ hasText: REAL_ADMIN_EMAIL }).first()).toBeVisible();
 
     // Navigate main admin pages via real admin session
-    await page.goto('/admin/properties', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/properties');
     await expect(page.getByTestId('admin-filters-form')).toBeVisible();
-    await page.goto('/admin/import', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/import');
     await expect(page.getByTestId('whatsapp-input')).toBeVisible();
 
     await page.getByTestId('logout-btn').click();
@@ -91,7 +93,7 @@ test.describe.serial('Admin authentication, allowlist gating, protected routes a
     await page.waitForURL((url) => url.pathname === '/admin/properties');
     await expect(page.getByTestId('admin-filters-form')).toBeVisible();
 
-    await page.goto('/admin/settings', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/settings');
     await expect(page.getByTestId('settings-whatsapp-number')).toBeVisible();
 
     await page.getByTestId('logout-btn').click();
@@ -102,12 +104,12 @@ test.describe.serial('Admin authentication, allowlist gating, protected routes a
   });
 
   test('Login with ?next= redirect target returns admin to requested protected page', async ({ page }) => {
-    await page.goto('/admin/settings', { waitUntil: 'domcontentloaded' });
+    await gotoInteractive(page, '/admin/settings');
     expect(new URL(page.url()).pathname).toBe('/admin/login');
     expect(new URL(page.url()).searchParams.get('next')).toBe('/admin/settings');
 
-    await page.getByTestId('login-email').fill(CI_ADMIN_EMAIL);
-    await page.getByTestId('login-password').fill(CI_ADMIN_PASSWORD);
+    await fillStable(page.getByTestId('login-email'), CI_ADMIN_EMAIL);
+    await fillStable(page.getByTestId('login-password'), CI_ADMIN_PASSWORD);
     await page.getByTestId('login-submit').click();
     await page.waitForURL((url) => url.pathname === '/admin/settings', { timeout: 35_000 });
     await expect(page.getByTestId('settings-whatsapp-number')).toBeVisible();
