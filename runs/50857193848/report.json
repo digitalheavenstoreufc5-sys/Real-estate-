@@ -1,0 +1,262 @@
+{
+  "outcomes": {
+    "unit": "success",
+    "integration": "success",
+    "e2e": "failure",
+    "cleanup": "success"
+  },
+  "rlsReport": {
+    "passed": 43,
+    "failed": 0,
+    "total": 43,
+    "results": [
+      {
+        "name": "Auth rejects wrong password with HTTP 400",
+        "passed": true,
+        "detail": "status=400"
+      },
+      {
+        "name": "Supabase Auth password login succeeds for CI admin",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Supabase Auth password login succeeds for CI non-admin",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "is_admin() true for admin_users member",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "is_admin() false for non-admin authenticated user",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "is_admin() false for anon",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Anon cannot SELECT admin_users",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Admin JWT INSERT creates 4 properties (RLS is_admin)",
+        "passed": true,
+        "detail": "201 [{\"id\":\"04d7242d-c82a-44f3-8f72-2c48bed1278d\",\"property_code\":\"REP-1083\",\"status\":\"available\",\"is_published\":true,\"slug\":\"ci-rls-published-available-rep-1083\"},"
+      },
+      {
+        "name": "Trigger auto-generates unique REP-xxxx property codes & slugs",
+        "passed": true,
+        "detail": "REP-1083, REP-1084, REP-1085, REP-1086"
+      },
+      {
+        "name": "Admin JWT can save private broker details",
+        "passed": true,
+        "detail": "status=201"
+      },
+      {
+        "name": "Admin JWT can INSERT import_batches row",
+        "passed": true,
+        "detail": "status=201"
+      },
+      {
+        "name": "Admin JWT uploads PNG to property-images storage bucket",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Admin JWT inserts property_images row",
+        "passed": true,
+        "detail": "status=201"
+      },
+      {
+        "name": "Admin JWT uploads image for sold property",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Anon SELECT on seeded rows returns ONLY published+available",
+        "passed": true,
+        "detail": "[{\"id\":\"04d7242d-c82a-44f3-8f72-2c48bed1278d\",\"status\":\"available\",\"is_published\":true}]"
+      },
+      {
+        "name": "URL spoofing ?status=eq.sold as anon still returns [] (RLS enforced)",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "URL spoofing ?is_published=eq.false as anon returns [] for draft",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Anon CAN read property_images for published+available listing",
+        "passed": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "Anon CANNOT read property_images rows of sold/rented/draft listings",
+        "passed": true,
+        "detail": "[]"
+      },
+      {
+        "name": "Anon CANNOT read property_private_details & secrets never leak in body",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon INSERT into properties rejected by RLS",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon UPDATE on properties affects 0 rows",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon DELETE on properties affects 0 rows",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon cannot UPDATE site_settings",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon cannot SELECT import_batches (raw broker messages protected)",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon cannot upload to property-images storage",
+        "passed": true,
+        "detail": "status=400"
+      },
+      {
+        "name": "Target row price unchanged after anon PATCH attempt",
+        "passed": true,
+        "detail": "[{\"price\":7500000}]"
+      },
+      {
+        "name": "Authenticated NON-ADMIN gets ZERO property_private_details rows",
+        "passed": true,
+        "detail": "200 []"
+      },
+      {
+        "name": "Non-admin filtered broker_phone query leaks nothing",
+        "passed": true,
+        "detail": "200 []"
+      },
+      {
+        "name": "Non-admin authenticated sees ONLY published+available properties (sold/draft hidden)",
+        "passed": true,
+        "detail": "[{\"id\":\"04d7242d-c82a-44f3-8f72-2c48bed1278d\"}]"
+      },
+      {
+        "name": "Non-admin INSERT into properties blocked by RLS",
+        "passed": true,
+        "detail": "status=403"
+      },
+      {
+        "name": "Non-admin UPDATE on properties affects 0 rows",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Non-admin cannot read import_batches raw_text",
+        "passed": true,
+        "detail": "200 []"
+      },
+      {
+        "name": "Non-admin cannot INSERT import_batches",
+        "passed": true,
+        "detail": "status=403"
+      },
+      {
+        "name": "Non-admin cannot UPDATE site_settings",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Non-admin cannot upload objects to property-images storage",
+        "passed": true,
+        "detail": "status=400"
+      },
+      {
+        "name": "Status 'sold' (is_published=true) hidden from public RLS, kept in DB for admin",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Status 'rented' (is_published=true) hidden from public RLS, kept in DB for admin",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Status 'reserved' (is_published=true) hidden from public RLS, kept in DB for admin",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Status 'unavailable' (is_published=true) hidden from public RLS, kept in DB for admin",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Unpublished (is_published=false) hidden from public RLS even when available",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Re-publishing available property makes it visible via public RLS again",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Admin cleanup DELETE removes all script-created properties from DB",
+        "passed": true,
+        "detail": "delStatus=204 remaining=0"
+      }
+    ]
+  },
+  "pwStats": {
+    "startTime": "2026-12-21T17:25:00.611Z",
+    "duration": 359244.086,
+    "expected": 40,
+    "skipped": 1,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "pwFailed": [
+    {
+      "title": "05-settings.spec.ts › Settings page loads current values and updates WhatsApp number + hero title reflected publicly and restored cleanly",
+      "status": "unexpected",
+      "error": "Error: Seed insert failed: permission denied for table properties\n\n   at helpers.ts:44\n\n  42 |     .select('id, property_code, slug')\n  43 |     .single();\n> 44 |   if (error || !data) throw new Error(`Seed insert failed: ${error?.message}`);\n     |                             ^\n  45 |   return data as { id: string; property_code: string; slug: string };\n  46 | }\n  47 |\n    at seedProperty (/home/runner/work/Real-estate-/Real-estate-/tests/e2e/helpers.ts:44:29)\n    at /home/runner/work/Real-estate-/Real-estate-/tests/e2e/05-settings.spec.ts:86:20"
+    }
+  ],
+  "cleanupReport": {
+    "status": 200,
+    "ok": true,
+    "deletedUsers": 2,
+    "deletedProperties": 0,
+    "errors": [],
+    "verified": {
+      "remainingCiAuthUsers": 0,
+      "remainingCiProperties": 0,
+      "remainingCiBatches": 0,
+      "adminUsersCount": 1,
+      "realAdminStillAdmin": true,
+      "siteName": "Real Estate Pro",
+      "whatsappNumber": "",
+      "heroTitle": null
+    }
+  }
+}
