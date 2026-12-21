@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Run auth-diag (listUsers filter bisect) and push result to ci-results
+      - name: Run auth-diag (listUsers filter bisect v7) and push result to ci-results
         run: |
           mkdir -p /tmp/diagout
           node -e '
