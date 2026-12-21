@@ -1,0 +1,164 @@
+
+Running 42 tests using 1 worker
+
+  ✓   1 [chromium-desktop] › tests/e2e/01-public.spec.ts:187:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Homepage renders hero, navigation and available-only catalogue sections (2.9s)
+  ✓   2 [chromium-desktop] › tests/e2e/01-public.spec.ts:196:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Public catalogue pagination (12 per page) shows ONLY our 15 available+published rows and none of sold/rented/reserved/unavailable/unpublished (1.5s)
+  ✓   3 [chromium-desktop] › tests/e2e/01-public.spec.ts:218:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Non-available and unpublished slugs & codes return HTTP 404 on public detail URLs (5.4s)
+  ✓   4 [chromium-desktop] › tests/e2e/01-public.spec.ts:232:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › URL spoofing with status=sold and is_published=false cannot override public visibility (666ms)
+  ✓   5 [chromium-desktop] › tests/e2e/01-public.spec.ts:240:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Filters: purpose, category, property_type, BHK, furnishing, price range, area range (5.4s)
+  ✓   6 [chromium-desktop] › tests/e2e/01-public.spec.ts:284:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Interactive filter form UI and quick purpose pills work end-to-end (7.4s)
+  ✓   7 [chromium-desktop] › tests/e2e/01-public.spec.ts:298:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Search by exact property_code returns 1 exact match; gibberish search shows empty state (1.3s)
+  ✓   8 [chromium-desktop] › tests/e2e/01-public.spec.ts:309:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Sort by price ascending, price descending and area descending orders results accurately (5.4s)
+  ✓   9 [chromium-desktop] › tests/e2e/01-public.spec.ts:335:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Grid and List view toggle changes layout while keeping results (4.6s)
+  ✓  10 [chromium-desktop] › tests/e2e/01-public.spec.ts:347:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Detail page shows non-null facts only, renders uploaded gallery photos and WhatsApp deep link with Property ID/type/location/price/area, never broker phone or source_message (3.0s)
+  ✓  11 [chromium-desktop] › tests/e2e/01-public.spec.ts:399:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Minimal listing detail omits null facts cleanly (no invented BHK/price/floor/furnishing) (756ms)
+  ✓  12 [chromium-desktop] › tests/e2e/01-public.spec.ts:416:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Even when an admin is signed into the same browser, public pages stay restricted to published+available (9.4s)
+  ✓  13 [chromium-desktop] › tests/e2e/01-public.spec.ts:426:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Mobile viewport (390x844) renders homepage, catalogue and detail without horizontal overflow (1.5s)
+  ✓  14 [chromium-desktop] › tests/e2e/02-auth.spec.ts:16:3 › Admin authentication, allowlist gating, protected routes and logout › Unauthenticated users are redirected to /admin/login from every protected admin route (2.9s)
+  ✓  15 [chromium-desktop] › tests/e2e/02-auth.spec.ts:35:3 › Admin authentication, allowlist gating, protected routes and logout › Forgot password page is public and renders email recovery form (624ms)
+  ✓  16 [chromium-desktop] › tests/e2e/02-auth.spec.ts:42:3 › Admin authentication, allowlist gating, protected routes and logout › Wrong password shows login error and does not authenticate (2.5s)
+  ✓  17 [chromium-desktop] › tests/e2e/02-auth.spec.ts:51:3 › Admin authentication, allowlist gating, protected routes and logout › Non-admin Supabase Auth user CANNOT enter admin panel even with valid credentials (3.5s)
+  ✘  18 [chromium-desktop] › tests/e2e/02-auth.spec.ts:66:3 › Admin authentication, allowlist gating, protected routes and logout › Real production admin (digitalheavenstoreufc5@gmail.com) can sign in, open admin sections, and logout (2.5s)
+  -  19 [chromium-desktop] › tests/e2e/02-auth.spec.ts:88:3 › Admin authentication, allowlist gating, protected routes and logout › Temporary CI admin can log in with password form via UI, access panel sections, and logout
+  -  20 [chromium-desktop] › tests/e2e/02-auth.spec.ts:106:3 › Admin authentication, allowlist gating, protected routes and logout › Login with ?next= redirect target returns admin to requested protected page
+  -  21 [chromium-desktop] › tests/e2e/02-auth.spec.ts:118:3 › Admin authentication, allowlist gating, protected routes and logout › Unused helper sanity check (loginAsCiAdmin works cleanly for later suites)
+  ✓  22 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:66:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Dashboard renders all six status metric cards (8.3s)
+  ✓  23 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:75:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Dashboard status counters increase when properties with specific statuses are inserted (15.1s)
+  ✓  24 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:100:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Add form blocks publishing publicly when Sale/Rent/Lease purpose is left blank (5.9s)
+  ✓  25 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:115:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Manual create saves unpublished row with blank optional fields left null and private broker fields isolated (11.2s)
+  ✓  26 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:166:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Multi-image upload to Supabase Storage property-images works and published listing shows photos & non-null facts publicly (18.1s)
+  ✓  27 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:232:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Edit listing updates title and price publicly; private phone edited in admin stays hidden publicly (6.6s)
+  ✘  28 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:249:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Admin search by locality/token filters properties list correctly (30.6s)
+  -  29 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:261:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Status changes to sold, rented, reserved, unavailable from admin table hide listing publicly (RLS + 404) while staying in admin & DB; reverting to available restores it
+  -  30 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:304:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Publish / unpublish toggle from admin table controls public visibility independently
+  -  31 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:335:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Bulk actions (status change, publish, unpublish) update selected rows, and published reserved rows are still hidden publicly
+  -  32 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:404:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Admin list filter form (status filter), sort by price and pagination (10 per page) work
+  ✓  33 [chromium-desktop] › tests/e2e/04-importer.spec.ts:55:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Preset: Hinglish mixed batch (3 properties) auto-parses on sample click, phone private, unpublished default (5.1s)
+  ✓  34 [chromium-desktop] › tests/e2e/04-importer.spec.ts:88:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Preset: English commercial batch (2 properties) parses rent 35000 (not 450 sq.ft) and sale ₹1.85 Cr (4.0s)
+  ✓  35 [chromium-desktop] › tests/e2e/04-importer.spec.ts:107:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Preset: Devanagari हिन्दी batch (2 properties) extracts Hindi numerals, लोकेशन and private phone (3.8s)
+  ✓  36 [chromium-desktop] › tests/e2e/04-importer.spec.ts:127:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Preset: minimal incomplete listing never invents listing_type, BHK, furnishing, numeric price or deposit; missing & extracted shown (3.1s)
+  ✓  37 [chromium-desktop] › tests/e2e/04-importer.spec.ts:148:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Per-sqft rate only (120/sqft) is never multiplied into total price, shown in warnings (3.6s)
+  ✓  38 [chromium-desktop] › tests/e2e/04-importer.spec.ts:166:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Composite English + हिन्दी (Devanagari) + Hinglish pasted message previews 3 accurate drafts (4.9s)
+  ✓  39 [chromium-desktop] › tests/e2e/04-importer.spec.ts:200:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › User edits drafts in preview, selects only 2 of 3 (one published, one unpublished), imports — excluded draft not created, private phone stays private (14.1s)
+  ✓  40 [chromium-desktop] › tests/e2e/04-importer.spec.ts:294:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Importing minimal incomplete preset into DB preserves null/blank fields (never invented) and unpublished (12.0s)
+  ✓  41 [chromium-desktop] › tests/e2e/05-settings.spec.ts:85:3 › Settings — WhatsApp number, public site fields & password change › Settings page loads current values and updates WhatsApp number + hero title reflected publicly and restored cleanly (17.6s)
+  ✘  42 [chromium-desktop] › tests/e2e/05-settings.spec.ts:183:3 › Settings — WhatsApp number, public site fields & password change › Password change form validates mismatch, updates temporary CI admin password via Supabase Auth, and can restore it (29.0s)
+
+
+  1) [chromium-desktop] › tests/e2e/02-auth.spec.ts:66:3 › Admin authentication, allowlist gating, protected routes and logout › Real production admin (digitalheavenstoreufc5@gmail.com) can sign in, open admin sections, and logout 
+
+    Error: magic-link failed: 500 {"error":"Database error finding user"}
+
+       at helpers.ts:107
+
+      105 |   const fnData = await fnRes.json();
+      106 |   if (!fnRes.ok || !fnData.hashedToken) {
+    > 107 |     throw new Error(`magic-link failed: ${fnRes.status} ${JSON.stringify(fnData)}`);
+          |           ^
+      108 |   }
+      109 |   await page.goto(
+      110 |     `/auth/callback?token_hash=${encodeURIComponent(fnData.hashedToken)}&type=magiclink&next=/admin`,
+        at loginRealAdminViaMagicLink (/home/runner/work/Real-estate-/Real-estate-/tests/e2e/helpers.ts:107:11)
+        at /home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts:67:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/02-auth-Admin-authenticati-d489f-n-admin-sections-and-logout-chromium-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/02-auth-Admin-authenticati-d489f-n-admin-sections-and-logout-chromium-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/02-auth-Admin-authenticati-d489f-n-admin-sections-and-logout-chromium-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/02-auth-Admin-authenticati-d489f-n-admin-sections-and-logout-chromium-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:249:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Admin search by locality/token filters properties list correctly 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('admin-properties-table').locator('tbody tr')
+    Expected: 1
+    Received: 4
+    Timeout:  25000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('admin-properties-table').locator('tbody tr') with timeout 25000ms
+      - waiting for getByTestId('admin-properties-table').locator('tbody tr')
+        54 × locator resolved to 4 elements
+           - unexpected value "4"
+
+
+      250 |     await gotoInteractive(page, `/admin/properties?q=${crudLocality}`);
+      251 |     const trs = page.getByTestId('admin-properties-table').locator('tbody tr');
+    > 252 |     await expect(trs).toHaveCount(1);
+          |                       ^
+      253 |     await expect(page.locator(`tr[data-property-code="${mainCode}"]`)).toContainText('Updated Luxury Villa');
+      254 |
+      255 |     // Open edit via edit button from row
+        at /home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts:252:23
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/03-admin-crud-Protected-ad-40256-s-properties-list-correctly-chromium-desktop/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/03-admin-crud-Protected-ad-40256-s-properties-list-correctly-chromium-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/03-admin-crud-Protected-ad-40256-s-properties-list-correctly-chromium-desktop/error-context.md
+
+    Error Context: test-results/03-admin-crud-Protected-ad-40256-s-properties-list-correctly-chromium-desktop/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/03-admin-crud-Protected-ad-40256-s-properties-list-correctly-chromium-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/03-admin-crud-Protected-ad-40256-s-properties-list-correctly-chromium-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium-desktop] › tests/e2e/05-settings.spec.ts:183:3 › Settings — WhatsApp number, public site fields & password change › Password change form validates mismatch, updates temporary CI admin password via Supabase Auth, and can restore it 
+
+    TimeoutError: locator.click: Timeout 25000ms exceeded.
+    Call log:
+      - waiting for locator('#password-form button[type="submit"]')
+
+
+      187 |     await fillStable(page.locator('#pwd-new'), 'MismatchPasswordA1!x');
+      188 |     await fillStable(page.locator('#pwd-confirm'), 'MismatchPasswordB2!y');
+    > 189 |     await page.locator('#password-form button[type="submit"]').click();
+          |                                                                ^
+      190 |     await expect(page.locator('#password-form [role="alert"]')).toContainText('Passwords do not match');
+      191 |
+      192 |     // Real password change on temporary CI admin only
+        at /home/runner/work/Real-estate-/Real-estate-/tests/e2e/05-settings.spec.ts:189:64
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/05-settings-Settings-—-Wha-231a6-ase-Auth-and-can-restore-it-chromium-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/05-settings-Settings-—-Wha-231a6-ase-Auth-and-can-restore-it-chromium-desktop/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/05-settings-Settings-—-Wha-231a6-ase-Auth-and-can-restore-it-chromium-desktop/error-context.md
+
+    Error Context: test-results/05-settings-Settings-—-Wha-231a6-ase-Auth-and-can-restore-it-chromium-desktop/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/05-settings-Settings-—-Wha-231a6-ase-Auth-and-can-restore-it-chromium-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/05-settings-Settings-—-Wha-231a6-ase-Auth-and-can-restore-it-chromium-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3 failed
+    [chromium-desktop] › tests/e2e/02-auth.spec.ts:66:3 › Admin authentication, allowlist gating, protected routes and logout › Real production admin (digitalheavenstoreufc5@gmail.com) can sign in, open admin sections, and logout 
+    [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:249:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Admin search by locality/token filters properties list correctly 
+    [chromium-desktop] › tests/e2e/05-settings.spec.ts:183:3 › Settings — WhatsApp number, public site fields & password change › Password change form validates mismatch, updates temporary CI admin password via Supabase Auth, and can restore it 
+  7 did not run
+  32 passed (5.0m)
