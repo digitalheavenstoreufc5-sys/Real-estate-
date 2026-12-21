@@ -1,42 +1,9 @@
 {
-  "status": 200,
-  "raw": {
+  "httpStatus": 200,
+  "summary": {
     "ok": true,
-    "diag": {
-      "A_all_initial": {
-        "status": 500,
-        "summary": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a2999b-5d08-79b6-b3aa-25a10bc18b64\"}"
-      },
-      "B_filter_ci_initial": {
-        "status": 200,
-        "summary": {
-          "count": 0,
-          "emails": []
-        }
-      },
-      "C_created_ci": "54d2b05a-3948-44cb-a937-932258d675f8",
-      "C_all_with_ci": {
-        "status": 500,
-        "summary": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a2999b-68fd-7187-aa0e-17ddec8ba48a\"}"
-      },
-      "C_filter_ci": {
-        "status": 200,
-        "summary": {
-          "count": 1,
-          "emails": [
-            "ci-bisect-e4a0uo85@example.com"
-          ]
-        }
-      },
-      "D_deleted_ci": "deleted",
-      "E_all_after_delete": {
-        "status": 500,
-        "summary": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a2999b-7110-7b2d-b999-da1b9161e1a1\"}"
-      },
-      "F_genlink_ci_now_deleted": {
-        "status": 200,
-        "len": 1284
-      }
-    }
+    "email": "digitalheavenstoreufc5@gmail.com",
+    "hasHashedToken": true,
+    "error": null
   }
 }
