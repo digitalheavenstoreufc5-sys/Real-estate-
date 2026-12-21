@@ -1,0 +1,32 @@
+{
+  "status": 200,
+  "raw": {
+    "ok": true,
+    "diag": {
+      "list": {
+        "status": 500,
+        "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a29996-2b55-704d-be33-1e69524435d6\"}"
+      },
+      "list?page=1&per_page=10": {
+        "status": 500,
+        "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a29996-2fab-72d7-9dbe-a68f3e458db1\"}"
+      },
+      "list?page=1&per_page=1000": {
+        "status": 500,
+        "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a29996-335a-766f-a4c4-0e145b2e1402\"}"
+      },
+      "genLinkMagic": {
+        "status": 500,
+        "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding user\",\"error_id\":\"01a29996-36bf-7ab3-be73-ba9deb4ed111\"}"
+      },
+      "genLinkRecovery": {
+        "status": 500,
+        "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding user\",\"error_id\":\"01a29996-3a27-71d7-8003-5b1571c86029\"}"
+      },
+      "genLinkNewEmail": {
+        "status": 200,
+        "body": "{\"id\":\"ccc828de-af9a-4fea-90c8-ba4202bfd54c\",\"aud\":\"authenticated\",\"role\":\"authenticated\",\"email\":\"ci-nonexistent-diag-12345@example.com\",\"phone\":\"\",\"confirmation_sent_at\":\"2026-12-21T17:11:30.648108312Z\",\"app_metadata\":{\"provider\":\"email\",\"providers\":[\"email\"]},\"user_metadata\":{},\"identities\":[{\"identity_id\":\"6ad69e4e-6736-4141-b0c6-30819754de5f\",\"id\":\"ccc828de-af9a-4fea-90c8-ba4202bfd54c\",\"user_id\":\"ccc828de-af9a-4fea-90c8-ba4202bfd54c\",\"identity_data\":{\"email\":\"ci-nonexistent-diag-12345@example.com\",\"email_verified\":false,\"phone_verified\":false,\"sub\":\"ccc828de-af9a-4fea-90c8-ba4202bfd54c\"},\"provider\":\"email\",\"last_sign_in_at\":\"2026-12-21T17:11:30.74813574Z\",\"created_at\":\"2026-12-21T17:11:30.748193Z\",\"updated_at\":\"2026-12-21T17:11:30.748193Z\",\"email\":\"ci-nonexistent-diag-12345@example.com\"}],\"created_at\":\"2026-12-21T17:11:30.732845Z\",\"updated_at\":\"2026-12-21T17:11:30.751575Z\",\"is_anony"
+      }
+    }
+  }
+}
