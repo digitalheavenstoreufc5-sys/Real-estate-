@@ -12,23 +12,37 @@ export const CI_USER_PASSWORD = process.env.CI_USER_PASSWORD || '';
 
 export const REAL_ADMIN_EMAIL = 'digitalheavenstoreufc5@gmail.com';
 
-let cachedAdminClient: SupabaseClient | null = null;
+let cachedAdminClient: { client: SupabaseClient; mintedAt: number } | null = null;
 
-/** Service-less CI admin client: signs in via Supabase Auth password grant, so every query goes through real RLS as is_admin(). */
+/** Service-less CI admin client: mints a fresh CI admin JWT via Supabase Auth password grant and pins it
+ * in the client's Authorization header so PostgREST/Storage always run as 'authenticated' (is_admin()). */
 export async function getCiAdminClient(): Promise<SupabaseClient> {
-  if (cachedAdminClient) return cachedAdminClient;
+  if (cachedAdminClient && Date.now() - cachedAdminClient.mintedAt < 10 * 60_000) return cachedAdminClient.client;
   if (!PUB_KEY || !CI_ADMIN_EMAIL || !CI_ADMIN_PASSWORD) {
     throw new Error('Missing PUB_KEY / CI_ADMIN_EMAIL / CI_ADMIN_PASSWORD env for E2E');
   }
+  const tokenRes = await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=password`, {
+    method: 'POST',
+    headers: {
+      apikey: PUB_KEY,
+      Authorization: `Bearer ${PUB_KEY}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ email: CI_ADMIN_EMAIL, password: CI_ADMIN_PASSWORD }),
+  });
+  const payload = (await tokenRes.json().catch(() => ({}))) as {
+    access_token?: string;
+    error_description?: string;
+    msg?: string;
+  };
+  if (!tokenRes.ok || !payload.access_token) {
+    throw new Error(`CI admin sign-in failed in helper: HTTP ${tokenRes.status} ${payload.error_description || payload.msg || ''}`);
+  }
   const client = createClient(SUPABASE_URL, PUB_KEY, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+    global: { headers: { Authorization: `Bearer ${payload.access_token}` } },
   });
-  const { error } = await client.auth.signInWithPassword({
-    email: CI_ADMIN_EMAIL,
-    password: CI_ADMIN_PASSWORD,
-  });
-  if (error) throw new Error(`CI admin sign-in failed in helper: ${error.message}`);
-  cachedAdminClient = client;
+  cachedAdminClient = { client, mintedAt: Date.now() };
   return client;
 }
 
