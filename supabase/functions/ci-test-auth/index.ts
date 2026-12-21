@@ -22,7 +22,17 @@ function b64url(input: string): Uint8Array {
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
 }
-const decodeJson = <T>(s: string): T => JSON.parse(new TextDecoder().decode(b64url(s))) as T;
+function asciiBytes(s: string): Uint8Array {
+  const out = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) out[i] = s.charCodeAt(i) & 0xff;
+  return out;
+}
+const decodeJson = <T>(s: string): T => {
+  const bytes = b64url(s);
+  let pct = '';
+  for (let i = 0; i < bytes.length; i++) pct += '%' + bytes[i].toString(16).padStart(2, '0');
+  return JSON.parse(decodeURIComponent(pct)) as T;
+};
 
 async function getJwks(force = false): Promise<Jwk[]> {
   const now = Date.now();
@@ -49,7 +59,7 @@ async function verifyOidc(jwt: string): Promise<void> {
     false,
     ['verify'],
   );
-  const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64url(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+  const ok = await crypto.subtle.verify({ name: 'RSASSA-PKCS1-v1_5' }, key, b64url(parts[2]), asciiBytes(`${parts[0]}.${parts[1]}`));
   if (!ok) throw new Error('Bad signature');
   const p = decodeJson<Record<string, unknown>>(parts[1]);
   const now = Math.floor(Date.now() / 1000);

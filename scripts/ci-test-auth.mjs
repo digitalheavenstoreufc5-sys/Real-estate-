@@ -76,7 +76,7 @@ async function main() {
     });
     const data = await res.json();
     fs.writeFileSync('/tmp/cleanup-report.json', JSON.stringify({ status: res.status, ...data }, null, 2));
-    console.log('Cleanup result:', JSON.stringify({ ok: data.ok, deletedUsers: data.deletedUsers, deletedProperties: data.deletedProperties, errors: data.errors }));
+    console.log('Cleanup result:', JSON.stringify({ status: res.status, ok: data.ok, deletedUsers: data.deletedUsers, deletedProperties: data.deletedProperties, errors: data.errors }));
     if (!res.ok || !data.ok) process.exit(1);
     return;
   }
@@ -86,5 +86,8 @@ async function main() {
 
 main().catch((err) => {
   console.error(err);
+  if (process.argv[2] === 'cleanup') {
+    try { fs.writeFileSync('/tmp/cleanup-report.json', JSON.stringify({ ok: false, fatalError: String(err?.message || err), errors: [String(err?.message || err)] })); } catch {}
+  }
   process.exit(1);
 });
