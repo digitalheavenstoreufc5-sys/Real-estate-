@@ -1,0 +1,25 @@
+=== https://real-estate-pro-three.vercel.app/api/health ===
+final_code=200 final_url=https://real-estate-pro-three.vercel.app/api/health
+{"ok":true,"service":"real-estate-pro"}
+
+=== https://real-estate-pro-three.vercel.app/ ===
+final_code=200 final_url=https://real-estate-pro-three.vercel.app/
+<!DOCTYPE html><html lang="en"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="/_next/static/immutable/chunks/10meqy2wyctfc.css" data-precedence="next"/><link rel="preload" as="script" fetchPriority="low" href="/_next/static/immutable/chunks/1p9uu9nf5-a1r.js"/><script src="/_next/static/immutable/chunks/2z6n81chw9yez.js" async=""></script><script src="/_next/static/immutable/chunks/16m-hko4xl9xu.js" async=""></script>
+
+=== https://real-estate-pro-nommyyy.vercel.app/ ===
+final_code=200 final_url=https://vercel.com/login?next=%2Fsso-api%3Furl%3Dhttps%253A%252F%252Freal-estate-pro-nommyyy.vercel.app%252F%26nonce%3D69ffd76b469fae9f75c7e167a1feb5dd33e038b0df0f758a379fc76e045a437c
+<!DOCTYPE html><html data-dpl-id="dpl_7v6Rmxo3UvZrDUHkX7hJpupspQiy" class="VEU71W_className nb-jMq_className VEU71W_variable nb-jMq_variable dash" lang="en-US"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/><link rel="stylesheet" href="/_next/static/immutable/chunks/2-n5wk00j_maa.css" data-precedence="next"/><link rel="stylesheet" href="/_next/static/immutable/chunks/19d527vd47jsv.css" data-precedence="next"/><link rel="styleshe
+
+=== https://real-estate-pro.vercel.app/ ===
+final_code=404 final_url=https://real-estate-pro.vercel.app/
+The deployment could not be found on Vercel.
+
+DEPLOYMENT_NOT_FOUND
+
+iad1::97f2t-1797870215494-8ea181ae7aab
+
+
+=== https://real-estate-pro-git-arena-cdaf3f98-real-estate-nommyyy.vercel.app/ ===
+final_code=200 final_url=https://vercel.com/login?next=%2Fsso-api%3Furl%3Dhttps%253A%252F%252Freal-estate-pro-git-arena-cdaf3f98-real-estate-nommyyy.vercel.app%252F%26nonce%3D2bba97b4ccdca2ee263a554c2fa74e99eeee03cf60c8abac4babfae762162c69
+<!DOCTYPE html><html data-dpl-id="dpl_7v6Rmxo3UvZrDUHkX7hJpupspQiy" class="VEU71W_className nb-jMq_className VEU71W_variable nb-jMq_variable dash" lang="en-US"><head><meta charSet="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1"/><link rel="stylesheet" href="/_next/static/immutable/chunks/2-n5wk00j_maa.css" data-precedence="next"/><link rel="stylesheet" href="/_next/static/immutable/chunks/19d527vd47jsv.css" data-precedence="next"/><link rel="styleshe
+
