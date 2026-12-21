@@ -186,14 +186,14 @@ test.describe.serial('Settings — WhatsApp number, public site fields & passwor
     // Mismatch validation
     await fillStable(page.locator('#pwd-new'), 'MismatchPasswordA1!x');
     await fillStable(page.locator('#pwd-confirm'), 'MismatchPasswordB2!y');
-    await page.locator('#password-form button[type="submit"]').click();
-    await expect(page.locator('#password-form [role="alert"]')).toContainText('Passwords do not match');
+    await page.getByTestId('password-form').locator('button[type="submit"]').click();
+    await expect(page.getByTestId('password-form').locator('[role="alert"]')).toContainText('Passwords do not match');
 
     // Real password change on temporary CI admin only
     const newTempPassword = `Tmp${randomToken('pwd')}Xy!9`;
     await fillStable(page.locator('#pwd-new'), newTempPassword);
     await fillStable(page.locator('#pwd-confirm'), newTempPassword);
-    await page.locator('#password-form button[type="submit"]').click();
+    await page.getByTestId('password-form').locator('button[type="submit"]').click();
     await expect(page.getByTestId('password-success')).toBeVisible({ timeout: 30_000 });
 
     // Sign out and verify NEW password logs in via Supabase Auth
@@ -207,7 +207,7 @@ test.describe.serial('Settings — WhatsApp number, public site fields & passwor
     await gotoInteractive(page, '/admin/settings');
     await fillStable(page.locator('#pwd-new'), CI_ADMIN_PASSWORD);
     await fillStable(page.locator('#pwd-confirm'), CI_ADMIN_PASSWORD);
-    await page.locator('#password-form button[type="submit"]').click();
+    await page.getByTestId('password-form').locator('button[type="submit"]').click();
     await expect(page.getByTestId('password-success')).toBeVisible({ timeout: 30_000 });
   });
 });

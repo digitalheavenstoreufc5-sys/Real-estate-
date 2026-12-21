@@ -31,6 +31,7 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
   const trackedStoragePaths: string[] = [];
 
   const crudLocality = randomToken('CrudLoc');
+  const dashToken = randomToken('DashStat');
   const bulkToken = randomToken('BulkQ');
   const pagerToken = randomToken('PageQ');
   let mainPropertyId = '';
@@ -83,9 +84,9 @@ test.describe.serial('Protected admin CRUD, multi-image storage, statuses, bulk 
     };
 
     const addRes = await admin.from('properties').insert([
-      { title: `[CI] DashStat ${crudLocality} S1`, status: 'sold', is_published: true, listing_type: 'sale' },
-      { title: `[CI] DashStat ${crudLocality} R1`, status: 'reserved', is_published: true, listing_type: 'sale' },
-      { title: `[CI] DashStat ${crudLocality} U1`, status: 'unavailable', is_published: false, listing_type: 'sale' },
+      { title: `[CI] ${dashToken} S1`, status: 'sold', is_published: true, listing_type: 'sale' },
+      { title: `[CI] ${dashToken} R1`, status: 'reserved', is_published: true, listing_type: 'sale' },
+      { title: `[CI] ${dashToken} U1`, status: 'unavailable', is_published: false, listing_type: 'sale' },
     ]).select('id');
     expect(addRes.error).toBeNull();
     createdIds.push(...(addRes.data || []).map((d) => d.id));
