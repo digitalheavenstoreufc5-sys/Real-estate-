@@ -1,0 +1,140 @@
+name: Live E2E & RLS Verification
+
+on:
+  push:
+    branches: [arena/cdaf3f98-real-estate]
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Live public URL to test (e.g. https://real-estate-pro-three.vercel.app)'
+        required: true
+        default: 'https://real-estate-pro-three.vercel.app'
+        type: string
+
+permissions:
+  contents: write
+  issues: write
+  id-token: write
+
+concurrency:
+  group: live-e2e-verification
+  cancel-in-progress: false
+
+env:
+  NEXT_PUBLIC_SUPABASE_URL: https://eumtjbckdtqkaaakoamu.supabase.co
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_1V2Cpe2yIvJCCPl_xNOEXg_D5QmnPC6
+  E2E_LIVE: '1'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        timeout-minutes: 15
+        run: npx playwright install --with-deps chromium
+
+      - name: Wait for target deployment health endpoint
+        shell: bash
+        run: |
+          BASE="${{ inputs.base_url || 'https://real-estate-pro-three.vercel.app' }}"
+          echo "Testing target: $BASE"
+          ok=0
+          for i in $(seq 1 60); do
+            code=$(curl -s -H "Cache-Control: no-cache" -o /tmp/health.json -w "%{http_code}" "$BASE/api/health?t=$i" || true)
+            echo "Attempt $i: HTTP $code $(cat /tmp/health.json | head -c 200)"
+            if [ "$code" = "200" ]; then
+              LIVE_SHA=$(node -e "try{console.log(JSON.parse(require('fs').readFileSync('/tmp/health.json','utf8')).sha||'')}catch{console.log('')}")
+              if [ "$LIVE_SHA" = "${{ github.sha }}" ] || [ -z "$LIVE_SHA" ]; then ok=1; break; fi
+            fi
+            sleep 5
+          done
+          if [ "$ok" != "1" ]; then echo "Target URL never became healthy"; exit 1; fi
+
+      - name: Run unit tests (parser, filters, WhatsApp)
+        id: unit
+        continue-on-error: true
+        shell: bash
+        run: npm test 2>&1 | tee unit-output.log
+
+      - name: Snapshot original site_settings via public RLS
+        run: node scripts/ci-test-auth.mjs backup-settings
+
+      - name: Provision temporary CI admin & non-admin users via GitHub OIDC
+        shell: bash
+        run: node scripts/ci-test-auth.mjs provision
+
+      - name: Run live RLS, Storage and Auth integration matrix
+        id: integration
+        continue-on-error: true
+        shell: bash
+        run: node scripts/integration-tests.mjs 2>&1 | tee integration-output.log
+
+      - name: Run live Playwright browser E2E tests
+        id: e2e
+        continue-on-error: true
+        timeout-minutes: 45
+        shell: bash
+        env:
+          PLAYWRIGHT_BASE_URL: ${{ inputs.base_url || 'https://real-estate-pro-three.vercel.app' }}
+        run: npx playwright test 2>&1 | tee playwright-output.log
+
+      - name: Cleanup CI users, [CI] properties, storage and restore settings
+        id: cleanup
+        if: always()
+        shell: bash
+        run: node scripts/ci-test-auth.mjs cleanup
+
+      - name: Build and post summary report to issue #1
+        if: always()
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PLAYWRIGHT_BASE_URL: ${{ inputs.base_url || 'https://real-estate-pro-three.vercel.app' }}
+          UNIT_OUTCOME: ${{ steps.unit.outcome }}
+          INTEGRATION_OUTCOME: ${{ steps.integration.outcome }}
+          E2E_OUTCOME: ${{ steps.e2e.outcome }}
+          CLEANUP_OUTCOME: ${{ steps.cleanup.outcome }}
+        run: node scripts/report-ci.mjs
+
+      - name: Archive full logs & Playwright traces to ci-results branch
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /tmp/rep
+          cd /tmp/rep
+          git init -q
+          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git config user.email "ci@users.noreply.github.com"
+          git config user.name "GitHub Actions CI"
+          (git fetch -q origin ci-results && git checkout -q -b ci-results FETCH_HEAD) || git checkout -q --orphan ci-results
+          ls -1 runs 2>/dev/null | sort -n | head -n -8 | xargs -r -I{} rm -rf "runs/{}" || true
+          mkdir -p "runs/${{ github.run_id }}"
+          if [ -d "$GITHUB_WORKSPACE/.ci-output" ]; then cp -r "$GITHUB_WORKSPACE/.ci-output/." "runs/${{ github.run_id }}/"; fi
+          rm -rf test-results-traces
+          git add -A
+          (git commit -q -m "Live CI results run ${{ github.run_id }} (${{ github.sha }})" && git push -q origin ci-results) || echo "ci-results push skipped/failed"
+
+      - name: Fail job unless unit, RLS integration, Playwright E2E and cleanup ALL succeeded
+        if: always()
+        shell: bash
+        run: |
+          echo "unit=${{ steps.unit.outcome }} integration=${{ steps.integration.outcome }} e2e=${{ steps.e2e.outcome }} cleanup=${{ steps.cleanup.outcome }}"
+          if [ "${{ steps.unit.outcome }}" = "success" ] && [ "${{ steps.integration.outcome }}" = "success" ] && [ "${{ steps.e2e.outcome }}" = "success" ] && [ "${{ steps.cleanup.outcome }}" = "success" ]; then
+            echo "ALL VERIFICATION STAGES PASSED"
+            exit 0
+          fi
+          echo "One or more stages FAILED"
+          exit 1
