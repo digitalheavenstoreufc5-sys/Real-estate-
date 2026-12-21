@@ -4,7 +4,7 @@ on:
     branches: [arena/cdaf3f98-real-estate]
     paths: ['.github/workflows/diag.yml']
 permissions:
-  contents: read
+  contents: write
   id-token: write
 jobs:
   diag:
@@ -13,17 +13,22 @@ jobs:
     steps:
       - name: Run auth-diag and push result to ci-results
         run: |
-          set -e
           mkdir -p /tmp/diagout
           node -e '
           (async()=>{
-            const r = await fetch(process.env.ACTIONS_ID_TOKEN_REQUEST_URL + "&audience=real-estate-pro-ci", { headers: { Authorization: "bearer " + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN } });
-            const t = (await r.json()).value;
-            const fr = await fetch("https://eumtjbckdtqkaaakoamu.supabase.co/functions/v1/ci-test-auth", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + t }, body: JSON.stringify({ action: "auth-diag" }) });
-            const txt = await fr.text();
-            require("fs").writeFileSync("/tmp/diagout/auth-diag.json", txt);
-            console.log("diag status", fr.status, txt.slice(0, 3500));
-          })().catch(e=>{console.error(e);process.exit(1)});
+            try {
+              const reqUrl = process.env.ACTIONS_ID_TOKEN_REQUEST_URL;
+              const u = reqUrl + (reqUrl.includes("?") ? "&" : "?") + "audience=real-estate-pro-ci";
+              const r = await fetch(u, { headers: { Authorization: "bearer " + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN } });
+              const j = await r.json();
+              if (!j.value) throw new Error("No oidc value: " + JSON.stringify(j).slice(0,300));
+              const fr = await fetch("https://eumtjbckdtqkaaakoamu.supabase.co/functions/v1/ci-test-auth", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + j.value }, body: JSON.stringify({ action: "auth-diag" }) });
+              const txt = await fr.text();
+              require("fs").writeFileSync("/tmp/diagout/auth-diag.json", JSON.stringify({ status: fr.status, raw: JSON.parse(txt) }, null, 2));
+            } catch (e) {
+              require("fs").writeFileSync("/tmp/diagout/auth-diag.json", JSON.stringify({ scriptError: String(e && e.stack || e) }, null, 2));
+            }
+          })();
           '
           mkdir -p /tmp/rep && cd /tmp/rep
           git init -q
@@ -34,4 +39,5 @@ jobs:
           cp /tmp/diagout/auth-diag.json auth-diag-latest.json
           git add auth-diag-latest.json
           git commit -q -m "auth diag for ${{ github.sha }}"
+          git pull -q --rebase origin ci-results || true
           git push -q origin ci-results
