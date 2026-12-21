@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Run auth-diag (listUsers filter bisect v7) and push result to ci-results
+      - name: Verify real admin magic-link after email_change fix
         run: |
           mkdir -p /tmp/diagout
           node -e '
@@ -22,9 +22,11 @@ jobs:
               const r = await fetch(u, { headers: { Authorization: "bearer " + process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN } });
               const j = await r.json();
               if (!j.value) throw new Error("No oidc value: " + JSON.stringify(j).slice(0,300));
-              const fr = await fetch("https://eumtjbckdtqkaaakoamu.supabase.co/functions/v1/ci-test-auth", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + j.value }, body: JSON.stringify({ action: "auth-diag" }) });
+              const fr = await fetch("https://eumtjbckdtqkaaakoamu.supabase.co/functions/v1/ci-test-auth", { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + j.value }, body: JSON.stringify({ action: "magic-link" }) });
               const txt = await fr.text();
-              require("fs").writeFileSync("/tmp/diagout/auth-diag.json", JSON.stringify({ status: fr.status, raw: JSON.parse(txt) }, null, 2));
+              let summary;
+              try { const p = JSON.parse(txt); summary = { ok: p.ok || null, email: p.email || null, hasHashedToken: typeof p.hashedToken === "string" && p.hashedToken.length > 10, error: p.error || null }; } catch { summary = txt.slice(0, 300); }
+              require("fs").writeFileSync("/tmp/diagout/auth-diag.json", JSON.stringify({ httpStatus: fr.status, summary }, null, 2));
             } catch (e) {
               require("fs").writeFileSync("/tmp/diagout/auth-diag.json", JSON.stringify({ scriptError: String(e && e.stack || e) }, null, 2));
             }
@@ -38,6 +40,6 @@ jobs:
           (git fetch -q origin ci-results && git checkout -q -b ci-results FETCH_HEAD) || git checkout -q --orphan ci-results
           cp /tmp/diagout/auth-diag.json auth-diag-latest.json
           git add auth-diag-latest.json
-          git commit -q -m "auth diag bisect for ${{ github.sha }}"
+          git commit -q -m "magic-link precheck for ${{ github.sha }}"
           git pull -q --rebase origin ci-results || true
           git push -q origin ci-results
