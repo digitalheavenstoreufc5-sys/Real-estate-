@@ -1,0 +1,2457 @@
+{
+  "config": {
+    "argv": [
+      "/opt/hostedtoolcache/node/22.24.0/x64/bin/node",
+      "/home/runner/work/Real-estate-/Real-estate-/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/runner/work/Real-estate-/Real-estate-/playwright.config.ts",
+    "rootDir": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "ci": {
+        "commitHref": "https://github.com/digitalheavenstoreufc5-sys/Real-estate-/commit/10723bf0255c36a135a24cb82e77f6478f710ab4",
+        "commitHash": "10723bf0255c36a135a24cb82e77f6478f710ab4",
+        "buildHref": "https://github.com/digitalheavenstoreufc5-sys/Real-estate-/actions/runs/50861219765"
+      },
+      "gitCommit": {
+        "shortHash": "10723bf",
+        "hash": "10723bf0255c36a135a24cb82e77f6478f710ab4",
+        "subject": "Merge pull request #2 from digitalheavenstoreufc5-sys/arena/cdaf3f98-real-estate",
+        "body": "Merge pull request #2 from digitalheavenstoreufc5-sys/arena/cdaf3f98-real-estate\n\nRelease Real Estate Pro — live E2E & RLS verified",
+        "author": {
+          "name": "digitalheavenstoreufc5-sys",
+          "email": "digitalheavenstoreufc5@gmail.com",
+          "time": 1797875020000
+        },
+        "committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "time": 1797875020000
+        },
+        "branch": "main"
+      },
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/runner/work/Real-estate-/Real-estate-/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/digitalheavenstoreufc5-sys/Real-estate-/commit/10723bf0255c36a135a24cb82e77f6478f710ab4",
+            "commitHash": "10723bf0255c36a135a24cb82e77f6478f710ab4",
+            "buildHref": "https://github.com/digitalheavenstoreufc5-sys/Real-estate-/actions/runs/50861219765"
+          },
+          "gitCommit": {
+            "shortHash": "10723bf",
+            "hash": "10723bf0255c36a135a24cb82e77f6478f710ab4",
+            "subject": "Merge pull request #2 from digitalheavenstoreufc5-sys/arena/cdaf3f98-real-estate",
+            "body": "Merge pull request #2 from digitalheavenstoreufc5-sys/arena/cdaf3f98-real-estate\n\nRelease Real Estate Pro — live E2E & RLS verified",
+            "author": {
+              "name": "digitalheavenstoreufc5-sys",
+              "email": "digitalheavenstoreufc5@gmail.com",
+              "time": 1797875020000
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1797875020000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/runner/work/Real-estate-/Real-estate-/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "ci": {
+            "commitHref": "https://github.com/digitalheavenstoreufc5-sys/Real-estate-/commit/10723bf0255c36a135a24cb82e77f6478f710ab4",
+            "commitHash": "10723bf0255c36a135a24cb82e77f6478f710ab4",
+            "buildHref": "https://github.com/digitalheavenstoreufc5-sys/Real-estate-/actions/runs/50861219765"
+          },
+          "gitCommit": {
+            "shortHash": "10723bf",
+            "hash": "10723bf0255c36a135a24cb82e77f6478f710ab4",
+            "subject": "Merge pull request #2 from digitalheavenstoreufc5-sys/arena/cdaf3f98-real-estate",
+            "body": "Merge pull request #2 from digitalheavenstoreufc5-sys/arena/cdaf3f98-real-estate\n\nRelease Real Estate Pro — live E2E & RLS verified",
+            "author": {
+              "name": "digitalheavenstoreufc5-sys",
+              "email": "digitalheavenstoreufc5@gmail.com",
+              "time": 1797875020000
+            },
+            "committer": {
+              "name": "GitHub",
+              "email": "noreply@github.com",
+              "time": 1797875020000
+            },
+            "branch": "main"
+          },
+          "actualWorkers": 1
+        },
+        "name": "chromium-desktop",
+        "testDir": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e",
+        "snapshotDir": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 90000,
+        "use": {
+          "baseURL": "https://real-estate-pro-three.vercel.app",
+          "navigationTimeout": 45000,
+          "actionTimeout": 25000,
+          "trace": "retain-on-failure",
+          "screenshot": "only-on-failure",
+          "headless": true,
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.8219.4 Safari/537.36",
+          "viewport": {
+            "width": 1366,
+            "height": 900
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "webServer": [],
+        "__projectId": "chromium-desktop"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "test-results/results.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.66.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "01-public.spec.ts",
+      "file": "01-public.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Public catalogue, filters, detail, WhatsApp & RLS visibility",
+          "file": "01-public.spec.ts",
+          "line": 29,
+          "column": 15,
+          "specs": [
+            {
+              "title": "Homepage renders hero, navigation and available-only catalogue sections",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2757,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:03.313Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-aaa1d90ebe2f975bb6f8",
+              "file": "01-public.spec.ts",
+              "line": 187,
+              "column": 3
+            },
+            {
+              "title": "Public catalogue pagination (12 per page) shows ONLY our 15 available+published rows and none of sold/rented/reserved/unavailable/unpublished",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2165,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:13.397Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-5172b8383f96a033e09b",
+              "file": "01-public.spec.ts",
+              "line": 196,
+              "column": 3
+            },
+            {
+              "title": "Non-available and unpublished slugs & codes return HTTP 404 on public detail URLs",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5700,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:15.566Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-76daf9faaf267f9a9f33",
+              "file": "01-public.spec.ts",
+              "line": 218,
+              "column": 3
+            },
+            {
+              "title": "URL spoofing with status=sold and is_published=false cannot override public visibility",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1388,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:21.269Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-da61d894c3597bcc7e5f",
+              "file": "01-public.spec.ts",
+              "line": 232,
+              "column": 3
+            },
+            {
+              "title": "Filters: purpose, category, property_type, BHK, furnishing, price range, area range",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5595,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:22.661Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-f744f70bbabf999d4be5",
+              "file": "01-public.spec.ts",
+              "line": 240,
+              "column": 3
+            },
+            {
+              "title": "Interactive filter form UI and quick purpose pills work end-to-end",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 8098,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:28.261Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-3d1f7a4c6899953429af",
+              "file": "01-public.spec.ts",
+              "line": 284,
+              "column": 3
+            },
+            {
+              "title": "Search by exact property_code returns 1 exact match; gibberish search shows empty state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1250,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:36.362Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-0a51e5741f7a59f42ae6",
+              "file": "01-public.spec.ts",
+              "line": 298,
+              "column": 3
+            },
+            {
+              "title": "Sort by price ascending, price descending and area descending orders results accurately",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5219,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:37.618Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-aa2ff246ba95d8344a25",
+              "file": "01-public.spec.ts",
+              "line": 309,
+              "column": 3
+            },
+            {
+              "title": "Grid and List view toggle changes layout while keeping results",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4787,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:42.841Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-67233b0397a6184f8fd9",
+              "file": "01-public.spec.ts",
+              "line": 335,
+              "column": 3
+            },
+            {
+              "title": "Detail page shows non-null facts only, renders uploaded gallery photos and WhatsApp deep link with Property ID/type/location/price/area, never broker phone or source_message",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3576,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:47.632Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-bad79509ddca80938f21",
+              "file": "01-public.spec.ts",
+              "line": 347,
+              "column": 3
+            },
+            {
+              "title": "Minimal listing detail omits null facts cleanly (no invented BHK/price/floor/furnishing)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 841,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:51.211Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-a6563df8208baf960e8c",
+              "file": "01-public.spec.ts",
+              "line": 399,
+              "column": 3
+            },
+            {
+              "title": "Even when an admin is signed into the same browser, public pages stay restricted to published+available",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 10213,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:46:52.056Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-8f2dde2cb9fbc8b316a8",
+              "file": "01-public.spec.ts",
+              "line": 416,
+              "column": 3
+            },
+            {
+              "title": "Mobile viewport (390x844) renders homepage, catalogue and detail without horizontal overflow",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                        "line": 29,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1907,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:47:02.276Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts",
+                            "line": 29,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "457ed5db543c36f71108-2bab291b898556ad6dcc",
+              "file": "01-public.spec.ts",
+              "line": 426,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-auth.spec.ts",
+      "file": "02-auth.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Admin authentication, allowlist gating, protected routes and logout",
+          "file": "02-auth.spec.ts",
+          "line": 15,
+          "column": 15,
+          "specs": [
+            {
+              "title": "Unauthenticated users are redirected to /admin/login from every protected admin route",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                        "line": 15,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3103,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:47:06.290Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                            "line": 15,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-ea019d1d27c51dff9ee5",
+              "file": "02-auth.spec.ts",
+              "line": 16,
+              "column": 3
+            },
+            {
+              "title": "Forgot password page is public and renders email recovery form",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                        "line": 15,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 659,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:47:09.399Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                            "line": 15,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-4486e0f490114ab48534",
+              "file": "02-auth.spec.ts",
+              "line": 35,
+              "column": 3
+            },
+            {
+              "title": "Wrong password shows login error and does not authenticate",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                        "line": 15,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2722,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:47:10.060Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                            "line": 15,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-0060240c9e752100045b",
+              "file": "02-auth.spec.ts",
+              "line": 42,
+              "column": 3
+            },
+            {
+              "title": "Non-admin Supabase Auth user CANNOT enter admin panel even with valid credentials",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                        "line": 15,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3959,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:47:12.788Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                            "line": 15,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-7b14edaacc82dcef33aa",
+              "file": "02-auth.spec.ts",
+              "line": 51,
+              "column": 3
+            },
+            {
+              "title": "Real production admin (digitalheavenstoreufc5@gmail.com) can sign in, open admin sections, and logout",
+              "ok": true,
+              "tags": [
+                "gmail.com)"
+              ],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                        "line": 15,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 16621,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:47:16.750Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                            "line": 15,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-de39cc185ade8108ce0d",
+              "file": "02-auth.spec.ts",
+              "line": 66,
+              "column": 3
+            },
+            {
+              "title": "Temporary CI admin can log in with password form via UI, access panel sections, and logout",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                        "line": 15,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 14114,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:47:33.379Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                            "line": 15,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-d284ad4f00ce9baaccdf",
+              "file": "02-auth.spec.ts",
+              "line": 88,
+              "column": 3
+            },
+            {
+              "title": "Login with ?next= redirect target returns admin to requested protected page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                        "line": 15,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5335,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:47:47.498Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                            "line": 15,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-2188e7dcaec11c5b71e4",
+              "file": "02-auth.spec.ts",
+              "line": 106,
+              "column": 3
+            },
+            {
+              "title": "Unused helper sanity check (loginAsCiAdmin works cleanly for later suites)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                        "line": 15,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6842,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:47:52.837Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts",
+                            "line": 15,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42ee48a5561f1ffbe298-bff0747ce76ad9cc1781",
+              "file": "02-auth.spec.ts",
+              "line": 118,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "03-admin-crud.spec.ts",
+      "file": "03-admin-crud.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy",
+          "file": "03-admin-crud.spec.ts",
+          "line": 23,
+          "column": 15,
+          "specs": [
+            {
+              "title": "Dashboard renders all six status metric cards",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                        "line": 23,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6897,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:47:59.694Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                            "line": 23,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "80c7dd0e085836c4c2e9-b474d86159c105e6f175",
+              "file": "03-admin-crud.spec.ts",
+              "line": 67,
+              "column": 3
+            },
+            {
+              "title": "Dashboard status counters increase when properties with specific statuses are inserted",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                        "line": 23,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13274,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:48:12.192Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                            "line": 23,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "80c7dd0e085836c4c2e9-0ce285a0e8170026f2eb",
+              "file": "03-admin-crud.spec.ts",
+              "line": 76,
+              "column": 3
+            },
+            {
+              "title": "Add form blocks publishing publicly when Sale/Rent/Lease purpose is left blank",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                        "line": 23,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6556,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:48:25.477Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                            "line": 23,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "80c7dd0e085836c4c2e9-75c98ed9223f1057eca6",
+              "file": "03-admin-crud.spec.ts",
+              "line": 101,
+              "column": 3
+            },
+            {
+              "title": "Manual create saves unpublished row with blank optional fields left null and private broker fields isolated",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                        "line": 23,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9575,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:48:32.048Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                            "line": 23,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "80c7dd0e085836c4c2e9-3088727078ed349de8d4",
+              "file": "03-admin-crud.spec.ts",
+              "line": 116,
+              "column": 3
+            },
+            {
+              "title": "Multi-image upload to Supabase Storage property-images works and published listing shows photos & non-null facts publicly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                        "line": 23,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17182,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:48:41.639Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                            "line": 23,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "80c7dd0e085836c4c2e9-5a9d3f0c9d24607ddc91",
+              "file": "03-admin-crud.spec.ts",
+              "line": 167,
+              "column": 3
+            },
+            {
+              "title": "Edit listing updates title and price publicly; private phone edited in admin stays hidden publicly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                        "line": 23,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7448,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:48:58.836Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                            "line": 23,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "80c7dd0e085836c4c2e9-4a68c8e94181c8ff0b5f",
+              "file": "03-admin-crud.spec.ts",
+              "line": 233,
+              "column": 3
+            },
+            {
+              "title": "Admin search by locality/token filters properties list correctly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                        "line": 23,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5072,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:49:06.301Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                            "line": 23,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "80c7dd0e085836c4c2e9-c2b162c5e7076aea1dcc",
+              "file": "03-admin-crud.spec.ts",
+              "line": 250,
+              "column": 3
+            },
+            {
+              "title": "Status changes to sold, rented, reserved, unavailable from admin table hide listing publicly (RLS + 404) while staying in admin & DB; reverting to available restores it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                        "line": 23,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 49676,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:49:11.392Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                            "line": 23,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "80c7dd0e085836c4c2e9-6f95fffbc752752623c8",
+              "file": "03-admin-crud.spec.ts",
+              "line": 262,
+              "column": 3
+            },
+            {
+              "title": "Publish / unpublish toggle from admin table controls public visibility independently",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                        "line": 23,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 18437,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:50:01.087Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                            "line": 23,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "80c7dd0e085836c4c2e9-256afb4df43c79d4e02b",
+              "file": "03-admin-crud.spec.ts",
+              "line": 305,
+              "column": 3
+            },
+            {
+              "title": "Bulk actions (status change, publish, unpublish) update selected rows, and published reserved rows are still hidden publicly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                        "line": 23,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 26786,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:50:19.549Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                            "line": 23,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "80c7dd0e085836c4c2e9-32f7febff70500ffd6e1",
+              "file": "03-admin-crud.spec.ts",
+              "line": 336,
+              "column": 3
+            },
+            {
+              "title": "Admin list filter form (status filter), sort by price and pagination (10 per page) work",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                        "line": 23,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 22526,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:50:46.355Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts",
+                            "line": 23,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "80c7dd0e085836c4c2e9-58653a163eef5e8e4a43",
+              "file": "03-admin-crud.spec.ts",
+              "line": 405,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "04-importer.spec.ts",
+      "file": "04-importer.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts",
+          "file": "04-importer.spec.ts",
+          "line": 11,
+          "column": 15,
+          "specs": [
+            {
+              "title": "Preset: Hinglish mixed batch (3 properties) auto-parses on sample click, phone private, unpublished default",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3347,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:51:12.388Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ef83dfb46f1792cdb89-a3b55254011da9d3b205",
+              "file": "04-importer.spec.ts",
+              "line": 55,
+              "column": 3
+            },
+            {
+              "title": "Preset: English commercial batch (2 properties) parses rent 35000 (not 450 sq.ft) and sale ₹1.85 Cr",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3356,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:51:22.576Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ef83dfb46f1792cdb89-9ba5d97d6222b9a9b59d",
+              "file": "04-importer.spec.ts",
+              "line": 88,
+              "column": 3
+            },
+            {
+              "title": "Preset: Devanagari हिन्दी batch (2 properties) extracts Hindi numerals, लोकेशन and private phone",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3175,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:51:25.945Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ef83dfb46f1792cdb89-bf45ec715dcbe9c24015",
+              "file": "04-importer.spec.ts",
+              "line": 107,
+              "column": 3
+            },
+            {
+              "title": "Preset: minimal incomplete listing never invents listing_type, BHK, furnishing, numeric price or deposit; missing & extracted shown",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3917,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:51:29.137Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ef83dfb46f1792cdb89-50e7ef4362373ee34980",
+              "file": "04-importer.spec.ts",
+              "line": 127,
+              "column": 3
+            },
+            {
+              "title": "Per-sqft rate only (120/sqft) is never multiplied into total price, shown in warnings",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3253,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:51:33.067Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ef83dfb46f1792cdb89-ecf2377a560facf93a71",
+              "file": "04-importer.spec.ts",
+              "line": 148,
+              "column": 3
+            },
+            {
+              "title": "Composite English + हिन्दी (Devanagari) + Hinglish pasted message previews 3 accurate drafts",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3822,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:51:36.337Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ef83dfb46f1792cdb89-580eee4133ba660faf7b",
+              "file": "04-importer.spec.ts",
+              "line": 166,
+              "column": 3
+            },
+            {
+              "title": "User edits drafts in preview, selects only 2 of 3 (one published, one unpublished), imports — excluded draft not created, private phone stays private",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12777,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:51:40.171Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ef83dfb46f1792cdb89-12b3c3028ee102d9f334",
+              "file": "04-importer.spec.ts",
+              "line": 200,
+              "column": 3
+            },
+            {
+              "title": "Importing minimal incomplete preset into DB preserves null/blank fields (never invented) and unpublished",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                        "line": 11,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 9269,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:51:52.961Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts",
+                            "line": 11,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "7ef83dfb46f1792cdb89-1bbe054be17ffa8b9751",
+              "file": "04-importer.spec.ts",
+              "line": 294,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "05-settings.spec.ts",
+      "file": "05-settings.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Settings — WhatsApp number, public site fields & password change",
+          "file": "05-settings.spec.ts",
+          "line": 15,
+          "column": 15,
+          "specs": [
+            {
+              "title": "Settings page loads current values and updates WhatsApp number + hero title reflected publicly and restored cleanly",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/05-settings.spec.ts",
+                        "line": 15,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 17546,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:52:04.922Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/05-settings.spec.ts",
+                            "line": 15,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c779a39932beb0ea163e-49fa39fb6093bb249a0e",
+              "file": "05-settings.spec.ts",
+              "line": 85,
+              "column": 3
+            },
+            {
+              "title": "Password change form validates mismatch, updates temporary CI admin password via Supabase Auth, and can restore it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 90000,
+                  "annotations": [
+                    {
+                      "type": "serial",
+                      "location": {
+                        "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/05-settings.spec.ts",
+                        "line": 15,
+                        "column": 15
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-desktop",
+                  "projectName": "chromium-desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 12946,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T17:52:27.472Z",
+                      "annotations": [
+                        {
+                          "type": "serial",
+                          "location": {
+                            "file": "/home/runner/work/Real-estate-/Real-estate-/tests/e2e/05-settings.spec.ts",
+                            "line": 15,
+                            "column": 15
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "c779a39932beb0ea163e-c7eb3980d6170c8b978a",
+              "file": "05-settings.spec.ts",
+              "line": 183,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T17:46:02.397Z",
+    "duration": 398964.9,
+    "expected": 42,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
