@@ -1,0 +1,4 @@
+project_id = "eumtjbckdtqkaaakoamu"
+
+[functions.ci-test-auth]
+verify_jwt = false
