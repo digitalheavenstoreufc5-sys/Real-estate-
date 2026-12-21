@@ -57,6 +57,7 @@ export default function PropertyCard({
       className={`card group overflow-hidden transition hover:shadow-md ${isList ? 'flex flex-col sm:flex-row' : 'flex flex-col'}`}
       data-property-code={property.property_code}
       data-status={property.status}
+      data-price={toNumber(property.price) ?? ""}
     >
       <Link
         href={detailUrl}

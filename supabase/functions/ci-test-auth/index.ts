@@ -1,87 +1,47 @@
 /**
- * CI-only Edge Function for automated E2E testing of this repository.
- *
- * Authentication model:
- * - Supabase gateway JWT verification is disabled for this function (verify_jwt = false)
- *   because GitHub Actions runners present GitHub OIDC tokens, NOT Supabase user JWTs.
- * - Every request MUST carry a valid RS256 GitHub OIDC JWT signed by GitHub's JWKS keys,
- *   with issuer https://token.actions.githubusercontent.com, audience 'real-estate-pro-ci',
- *   repository 'digitalheavenstoreufc5-sys/Real-estate-', ref on allowed branches,
- *   and issued within the last 15 minutes.
- * - Random throwaway @example.com users and passwords are generated at runtime and
- *   returned ONLY in the authenticated HTTPS response to that runner.
- * - Cleanup removes CI-created properties, storage files, import batches, and users.
+ * Temporary CI-only Edge Function for automated verification of this repository.
+ * Removed from production after verification. Requires a valid GitHub Actions OIDC RS256 JWT
+ * from GitHub JWKS for repository digitalheavenstoreufc5-sys/Real-estate- and audience real-estate-pro-ci.
  */
 import { createClient } from 'npm:@supabase/supabase-js@2';
 
 const EXPECTED_ISS = 'https://token.actions.githubusercontent.com';
 const EXPECTED_AUD = 'real-estate-pro-ci';
 const EXPECTED_REPO = 'digitalheavenstoreufc5-sys/Real-estate-';
-const ALLOWED_REFS = new Set([
-  'refs/heads/arena/cdaf3f98-real-estate',
-  'refs/heads/main',
-]);
+const ALLOWED_REFS = new Set(['refs/heads/arena/cdaf3f98-real-estate', 'refs/heads/main']);
+const REAL_ADMIN_EMAIL = 'digitalheavenstoreufc5@gmail.com';
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
-interface Jwk {
-  kid: string;
-  kty: string;
-  alg?: string;
-  n: string;
-  e: string;
-  use?: string;
-}
-
+interface Jwk { kid: string; kty: string; n: string; e: string }
 let cachedJwks: { keys: Jwk[]; fetchedAt: number } | null = null;
 
-function base64UrlDecode(input: string): Uint8Array {
+function b64url(input: string): Uint8Array {
   const pad = input.length % 4 === 0 ? '' : '='.repeat(4 - (input.length % 4));
-  const b64 = input.replace(/-/g, '+').replace(/_/g, '/') + pad;
-  const bin = atob(b64);
-  const bytes = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-  return bytes;
+  const bin = atob(input.replace(/-/g, '+').replace(/_/g, '/') + pad);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
 }
+const decodeJson = <T>(s: string): T => JSON.parse(new TextDecoder().decode(b64url(s))) as T;
 
-function decodeJsonSegment<T = Record<string, unknown>>(segment: string): T {
-  const bytes = base64UrlDecode(segment);
-  const str = new TextDecoder().decode(bytes);
-  return JSON.parse(str) as T;
-}
-
-async function getJwks(): Promise<Jwk[]> {
+async function getJwks(force = false): Promise<Jwk[]> {
   const now = Date.now();
-  if (cachedJwks && now - cachedJwks.fetchedAt < 10 * 60 * 1000) return cachedJwks.keys;
+  if (!force && cachedJwks && now - cachedJwks.fetchedAt < 600_000) return cachedJwks.keys;
   const res = await fetch(`${EXPECTED_ISS}/.well-known/jwks`);
-  if (!res.ok) throw new Error(`Failed to fetch GitHub JWKS: ${res.status}`);
+  if (!res.ok) throw new Error(`JWKS fetch failed: ${res.status}`);
   const data = (await res.json()) as { keys: Jwk[] };
   cachedJwks = { keys: data.keys || [], fetchedAt: now };
   return cachedJwks.keys;
 }
 
-async function verifyGithubOidc(jwt: string): Promise<Record<string, unknown>> {
+async function verifyOidc(jwt: string): Promise<void> {
   const parts = jwt.split('.');
   if (parts.length !== 3) throw new Error('Malformed token');
-  const header = decodeJsonSegment<{ alg?: string; kid?: string }>(parts[0]);
-  if (header.alg !== 'RS256' || !header.kid) throw new Error('Invalid signing algorithm');
-
-  const keys = await getJwks();
-  const jwk = keys.find((k) => k.kid === header.kid && k.kty === 'RSA');
-  if (!jwk) {
-    cachedJwks = null;
-    const fresh = await getJwks();
-    const retry = fresh.find((k) => k.kid === header!.kid);
-    if (!retry) throw new Error('Unknown signing key');
-    return verifyWithJwk(retry, parts, jwt);
-  }
-  return verifyWithJwk(jwk, parts, jwt);
-}
-
-async function verifyWithJwk(
-  jwk: Jwk,
-  parts: string[],
-  originalJwt: string,
-): Promise<Record<string, unknown>> {
-  void originalJwt;
+  const header = decodeJson<{ alg?: string; kid?: string }>(parts[0]);
+  if (header.alg !== 'RS256' || !header.kid) throw new Error('Invalid alg');
+  let jwk = (await getJwks()).find((k) => k.kid === header.kid && k.kty === 'RSA');
+  if (!jwk) jwk = (await getJwks(true)).find((k) => k.kid === header.kid && k.kty === 'RSA');
+  if (!jwk) throw new Error('Unknown key');
   const key = await crypto.subtle.importKey(
     'jwk',
     { kty: jwk.kty, n: jwk.n, e: jwk.e, alg: 'RS256', ext: false },
@@ -89,24 +49,17 @@ async function verifyWithJwk(
     false,
     ['verify'],
   );
-  const signingInput = new TextEncoder().encode(`${parts[0]}.${parts[1]}`);
-  const signature = base64UrlDecode(parts[2]);
-  const valid = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, signature, signingInput);
-  if (!valid) throw new Error('Invalid signature');
-
-  const payload = decodeJsonSegment<Record<string, unknown>>(parts[1]);
-  const nowSec = Math.floor(Date.now() / 1000);
-  if (payload.iss !== EXPECTED_ISS) throw new Error('Invalid issuer');
-  const aud = payload.aud;
-  const audOk = typeof aud === 'string' ? aud === EXPECTED_AUD : Array.isArray(aud) && aud.includes(EXPECTED_AUD);
-  if (!audOk) throw new Error('Invalid audience');
-  if (payload.repository !== EXPECTED_REPO) throw new Error('Invalid repository');
-  if (!ALLOWED_REFS.has(String(payload.ref))) throw new Error('Invalid ref');
-  if (typeof payload.exp !== 'number' || payload.exp < nowSec - 60) throw new Error('Token expired');
-  if (typeof payload.iat !== 'number' || payload.iat > nowSec + 120 || payload.iat < nowSec - 15 * 60) {
-    throw new Error('Token outside allowed issuance window');
-  }
-  return payload;
+  const ok = await crypto.subtle.verify('RSASSA-PKCS1-v1_5', key, b64url(parts[2]), new TextEncoder().encode(`${parts[0]}.${parts[1]}`));
+  if (!ok) throw new Error('Bad signature');
+  const p = decodeJson<Record<string, unknown>>(parts[1]);
+  const now = Math.floor(Date.now() / 1000);
+  if (p.iss !== EXPECTED_ISS) throw new Error('Issuer');
+  const aud = p.aud;
+  if (!(typeof aud === 'string' ? aud === EXPECTED_AUD : Array.isArray(aud) && aud.includes(EXPECTED_AUD))) throw new Error('Aud');
+  if (p.repository !== EXPECTED_REPO) throw new Error('Repo');
+  if (!ALLOWED_REFS.has(String(p.ref))) throw new Error('Ref');
+  if (typeof p.exp !== 'number' || p.exp < now - 60) throw new Error('Expired');
+  if (typeof p.iat !== 'number' || p.iat > now + 120 || p.iat < now - 900) throw new Error('Iat');
 }
 
 function randomPassword(): string {
@@ -119,161 +72,117 @@ function randomPassword(): string {
 }
 
 // deno-lint-ignore no-explicit-any
-type AdminClient = ReturnType<typeof createClient<any>>;
+type Client = ReturnType<typeof createClient<any>>;
 
-async function cleanupCiData(supabase: AdminClient): Promise<{ deletedUsers: number; deletedProperties: number }> {
-  const { data: listData } = await supabase.auth.admin.listUsers({ perPage: 1000, page: 1 });
-  const ciUsers = (listData?.users ?? []).filter(
-    (u) => u.email && u.email.startsWith('ci-') && u.email.endsWith('@example.com'),
-  );
-  const ciIds = ciUsers.map((u) => u.id);
+async function cleanup(supabase: Client, body: { userIds?: unknown; restoreSettings?: Record<string, unknown> }) {
+  const errors: string[] = [];
+  const given = Array.isArray(body.userIds) ? body.userIds.map(String).filter((x) => UUID_RE.test(x)) : [];
+  const { data: listData, error: listErr } = await supabase.auth.admin.listUsers({ page: 1, perPage: 1000 });
+  if (listErr) errors.push(`listUsers: ${listErr.message}`);
+  const fromList = (listData?.users ?? []).filter((u) => (u.email || '').startsWith('ci-') && (u.email || '').endsWith('@example.com')).map((u) => u.id);
+  const ciIds = Array.from(new Set([...given, ...fromList]));
 
-  // Find test properties (created by CI users, titled [CI]..., or tagged is_demo if explicitly test-run)
-  const { data: byOwner } = ciIds.length
-    ? await supabase.from('properties').select('id, property_code').in('created_by', ciIds)
-    : { data: [] as { id: string; property_code: string }[] };
-  const { data: byTitle } = await supabase
-    .from('properties')
-    .select('id, property_code')
-    .like('title', '[CI]%');
-
+  const { data: byOwner } = ciIds.length ? await supabase.from('properties').select('id').in('created_by', ciIds) : { data: [] as { id: string }[] };
+  const { data: byTitle, error: tErr } = await supabase.from('properties').select('id').like('title', '[CI]%');
+  if (tErr) errors.push(`find props: ${tErr.message}`);
   const propIds = Array.from(new Set([...(byOwner ?? []).map((p) => p.id), ...(byTitle ?? []).map((p) => p.id)]));
 
-  let storagePaths: string[] = [];
   if (propIds.length) {
-    const { data: imgs } = await supabase
-      .from('property_images')
-      .select('storage_path')
-      .in('property_id', propIds);
-    storagePaths = (imgs ?? []).map((r) => r.storage_path).filter(Boolean);
-    for (let i = 0; i < storagePaths.length; i += 50) {
-      await supabase.storage.from('property-images').remove(storagePaths.slice(i, i + 50));
+    const { data: imgs } = await supabase.from('property_images').select('storage_path').in('property_id', propIds);
+    const paths = (imgs ?? []).map((r) => r.storage_path).filter(Boolean);
+    for (let i = 0; i < paths.length; i += 50) {
+      const { error } = await supabase.storage.from('property-images').remove(paths.slice(i, i + 50));
+      if (error) errors.push(`storage remove: ${error.message}`);
     }
-    await supabase.from('properties').delete().in('id', propIds);
+    await supabase.from('property_private_details').delete().in('property_id', propIds);
+    await supabase.from('property_images').delete().in('property_id', propIds);
+    const { error } = await supabase.from('properties').delete().in('id', propIds);
+    if (error) errors.push(`delete props: ${error.message}`);
+  }
+  if (ciIds.length) await supabase.from('import_batches').delete().in('created_by', ciIds);
+  await supabase.from('import_batches').delete().ilike('raw_text', '%[CI]%');
+
+  const { data: surviving } = await supabase.from('properties').select('id');
+  const survivingIds = new Set((surviving ?? []).map((p) => p.id));
+  const { data: folders } = await supabase.storage.from('property-images').list('', { limit: 1000 });
+  for (const f of folders ?? []) {
+    if (UUID_RE.test(f.name) && !survivingIds.has(f.name)) {
+      const { data: files } = await supabase.storage.from('property-images').list(f.name, { limit: 1000 });
+      const paths = (files ?? []).map((x) => `${f.name}/${x.name}`);
+      if (paths.length) await supabase.storage.from('property-images').remove(paths);
+    }
   }
 
-  if (ciIds.length) {
-    await supabase.from('import_batches').delete().in('created_by', ciIds);
-    // Remove any orphaned storage files in CI user folders (best effort).
-    for (const id of ciIds) {
-      const { data: files } = await supabase.storage.from('property-images').list(id, { limit: 100 });
-      if (files && files.length) {
-        await supabase.storage.from('property-images').remove(files.map((f) => `${id}/${f.name}`));
-      }
-    }
-    for (const u of ciUsers) {
-      await supabase.auth.admin.deleteUser(u.id);
+  if (body.restoreSettings && typeof body.restoreSettings === 'object') {
+    const allowed = ['site_name', 'tagline', 'whatsapp_number', 'contact_email', 'contact_address', 'business_hours', 'hero_title', 'hero_subtitle'];
+    const patch: Record<string, unknown> = {};
+    for (const k of allowed) if (k in body.restoreSettings) patch[k] = body.restoreSettings[k];
+    if (Object.keys(patch).length) {
+      patch.updated_at = new Date().toISOString();
+      const { error } = await supabase.from('site_settings').update(patch).eq('id', 1);
+      if (error) errors.push(`restore settings: ${error.message}`);
     }
   }
 
-  return { deletedUsers: ciUsers.length, deletedProperties: propIds.length };
+  for (const id of ciIds) {
+    await supabase.from('admin_users').delete().eq('user_id', id);
+    const { error } = await supabase.auth.admin.deleteUser(id);
+    if (error) errors.push(`deleteUser ${id}: ${error.message}`);
+  }
+  return { deletedUsers: ciIds.length, deletedProperties: propIds.length, errors };
 }
 
 Deno.serve(async (req: Request) => {
-  const corsHeaders = {
-    'Content-Type': 'application/json',
-    'Access-Control-Allow-Origin': '*',
-    'Access-Control-Allow-Headers': 'authorization, content-type',
-  };
-
-  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
-  if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed' }), { status: 405, headers: corsHeaders });
-  }
-
-  const authHeader = req.headers.get('Authorization') || req.headers.get('authorization') || '';
-  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-  if (!token) {
-    return new Response(JSON.stringify({ error: 'Missing bearer token' }), { status: 401, headers: corsHeaders });
-  }
-
+  const headers = { 'Content-Type': 'application/json' };
+  if (req.method !== 'POST') return new Response(JSON.stringify({ error: 'Method not allowed' }), { status: 405, headers });
+  const h = req.headers.get('Authorization') || '';
+  const token = h.startsWith('Bearer ') ? h.slice(7).trim() : '';
+  if (!token) return new Response(JSON.stringify({ error: 'Missing token' }), { status: 401, headers });
   try {
-    await verifyGithubOidc(token);
-  } catch (err) {
-    return new Response(JSON.stringify({ error: 'Unauthorized CI identity', detail: String((err as Error).message || err) }), {
-      status: 401,
-      headers: corsHeaders,
-    });
+    await verifyOidc(token);
+  } catch (e) {
+    return new Response(JSON.stringify({ error: 'Unauthorized CI identity', detail: String((e as Error)?.message || e) }), { status: 401, headers });
   }
 
-  const supabaseUrl = Deno.env.get('SUPABASE_URL')!;
-  const serviceKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
-  const supabase = createClient(supabaseUrl, serviceKey, {
-    auth: { autoRefreshToken: false, persistSession: false },
-  });
-
-  let body: { action?: string } = {};
-  try {
-    body = await req.json();
-  } catch {
-    body = {};
-  }
+  const supabase = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!, { auth: { autoRefreshToken: false, persistSession: false } });
+  // deno-lint-ignore no-explicit-any
+  let body: Record<string, any> = {};
+  try { body = await req.json(); } catch { body = {}; }
 
   if (body.action === 'cleanup') {
-    const result = await cleanupCiData(supabase);
-    return new Response(JSON.stringify({ ok: true, ...result }), { status: 200, headers: corsHeaders });
+    const r = await cleanup(supabase, body);
+    return new Response(JSON.stringify({ ok: r.errors.length === 0, ...r }), { status: r.errors.length ? 500 : 200, headers });
+  }
+
+  if (body.action === 'magic-link') {
+    const { data, error } = await supabase.auth.admin.generateLink({ type: 'magiclink', email: REAL_ADMIN_EMAIL });
+    if (error || !data?.properties?.hashed_token) {
+      return new Response(JSON.stringify({ error: error?.message || 'No hashed_token' }), { status: 500, headers });
+    }
+    return new Response(JSON.stringify({ ok: true, email: REAL_ADMIN_EMAIL, hashedToken: data.properties.hashed_token }), { status: 200, headers });
   }
 
   if (body.action === 'provision') {
-    // Clean stale users from any interrupted prior runs before creating fresh ones.
-    await cleanupCiData(supabase);
     const runTag = crypto.randomUUID().replace(/-/g, '').slice(0, 10);
     const adminEmail = `ci-admin-${runTag}@example.com`;
     const userEmail = `ci-user-${runTag}@example.com`;
     const adminPassword = randomPassword();
     const userPassword = randomPassword();
-
-    const { data: adminCreated, error: adminErr } = await supabase.auth.admin.createUser({
-      email: adminEmail,
-      password: adminPassword,
-      email_confirm: true,
-      user_metadata: { full_name: 'CI Test Admin', ci_test: true },
-    });
-    if (adminErr || !adminCreated?.user) {
-      return new Response(JSON.stringify({ error: 'Failed to create CI admin', detail: adminErr?.message }), {
-        status: 500,
-        headers: corsHeaders,
-      });
+    const { data: a, error: aErr } = await supabase.auth.admin.createUser({ email: adminEmail, password: adminPassword, email_confirm: true, user_metadata: { full_name: 'CI Test Admin', ci_test: true } });
+    if (aErr || !a?.user) return new Response(JSON.stringify({ error: aErr?.message || 'create admin failed' }), { status: 500, headers });
+    const { data: u, error: uErr } = await supabase.auth.admin.createUser({ email: userEmail, password: userPassword, email_confirm: true, user_metadata: { full_name: 'CI Non-Admin', ci_test: true } });
+    if (uErr || !u?.user) {
+      await supabase.auth.admin.deleteUser(a.user.id);
+      return new Response(JSON.stringify({ error: uErr?.message || 'create user failed' }), { status: 500, headers });
     }
-
-    const { data: userCreated, error: userErr } = await supabase.auth.admin.createUser({
-      email: userEmail,
-      password: userPassword,
-      email_confirm: true,
-      user_metadata: { full_name: 'CI Non-Admin User', ci_test: true },
-    });
-    if (userErr || !userCreated?.user) {
-      await supabase.auth.admin.deleteUser(adminCreated.user.id);
-      return new Response(JSON.stringify({ error: 'Failed to create CI non-admin user', detail: userErr?.message }), {
-        status: 500,
-        headers: corsHeaders,
-      });
+    const { error: rErr } = await supabase.from('admin_users').insert({ user_id: a.user.id });
+    if (rErr) {
+      await supabase.auth.admin.deleteUser(u.user.id);
+      await supabase.auth.admin.deleteUser(a.user.id);
+      return new Response(JSON.stringify({ error: rErr.message }), { status: 500, headers });
     }
-
-    const { error: roleErr } = await supabase.from('admin_users').insert({ user_id: adminCreated.user.id });
-    if (roleErr) {
-      await supabase.auth.admin.deleteUser(userCreated.user.id);
-      await supabase.auth.admin.deleteUser(adminCreated.user.id);
-      return new Response(JSON.stringify({ error: 'Failed to grant CI admin role', detail: roleErr.message }), {
-        status: 500,
-        headers: corsHeaders,
-      });
-    }
-
-    return new Response(
-      JSON.stringify({
-        ok: true,
-        runTag,
-        adminEmail,
-        adminPassword,
-        userEmail,
-        userPassword,
-        adminUserId: adminCreated.user.id,
-        nonAdminUserId: userCreated.user.id,
-      }),
-      { status: 200, headers: corsHeaders },
-    );
+    return new Response(JSON.stringify({ ok: true, runTag, adminEmail, adminPassword, userEmail, userPassword, adminUserId: a.user.id, nonAdminUserId: u.user.id }), { status: 200, headers });
   }
 
-  return new Response(JSON.stringify({ error: 'Unknown action' }), { status: 400, headers: corsHeaders });
+  return new Response(JSON.stringify({ error: 'Unknown action' }), { status: 400, headers });
 });

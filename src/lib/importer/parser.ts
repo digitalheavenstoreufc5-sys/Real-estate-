@@ -312,6 +312,13 @@ function extractMoneyAt(
     return null;
   }
 
+  // Guard: a number directly followed by area/floor config units (450 sq.ft, 950 sqft, 2 bhk) is a
+  // physical dimension, NEVER a rupee price even when it appears after words like "Rent:".
+  const afterUnits = slice.slice(m[0].length, m[0].length + 24);
+  if (/^\s*(?:sq\.?\s*(?:ft\.?|m\b|yards?)|sqft|sft|वर्ग\s*(?:फीट|मीटर)|bhk|बीएचके)(?![a-zA-Zऀ-ॿ])/i.test(afterUnits)) {
+    return null;
+  }
+
   const value = convertNumberWithSuffix(m[1], suffix);
   if (value === null || value <= 0) return null;
   return { value, end: start + m[0].length };
@@ -543,6 +550,7 @@ function extractLocation(text: string, spansToMask: [number, number][]): Locatio
         'near ', 'nearby', 'opp ', 'opposite', 'close to', 'walk', 'min ', 'mins ',
         'for rent', 'for sale', 'for lease', 'rent ', 'rent:', 'rent-', 'price', 'deposit',
         'contact', 'call', 'available', 'furnished', 'carpet', 'built up', ' sqft', 'sq.ft',
+        'कीमत', 'दाम', 'किराया', 'डिपॉजिट', 'जमा', 'मंजिल', 'संपर्क', 'फर्निश्ड', 'क्षेत्रफल', 'वर्ग',
       ]),
     );
 
@@ -587,7 +595,7 @@ function extractLocation(text: string, spansToMask: [number, number][]): Locatio
   };
 
   // 1. Explicit Location / Locality label — NOT bare "Area:" when Area means area measurement!
-  const locLabelRe = /(?:^|\n)\s*(?:location|locality|लोकेशन|इलाका|मोहल्ला)\s*[:\-]\s*(.+)$/gim;
+  const locLabelRe = /(?:^|[\n,;•|।])\s*(?:location|locality|लोकेशन|इलाका|मोहल्ला)\s*[:\-–]\s*(.+)$/gim;
   const locMatches = [...text.matchAll(locLabelRe)];
   if (locMatches.length) {
     const rawVal = locMatches[0][1];
