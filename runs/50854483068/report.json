@@ -1,0 +1,28 @@
+{
+  "outcomes": {
+    "unit": "skipped",
+    "integration": "skipped",
+    "e2e": "skipped",
+    "cleanup": "success"
+  },
+  "rlsReport": null,
+  "pwStats": null,
+  "pwFailed": [],
+  "cleanupReport": {
+    "status": 200,
+    "ok": true,
+    "deletedUsers": 0,
+    "deletedProperties": 0,
+    "errors": [],
+    "verified": {
+      "remainingCiAuthUsers": 0,
+      "remainingCiProperties": 0,
+      "remainingCiBatches": 0,
+      "adminUsersCount": 1,
+      "realAdminStillAdmin": true,
+      "siteName": "Real Estate Pro",
+      "whatsappNumber": "",
+      "heroTitle": null
+    }
+  }
+}
