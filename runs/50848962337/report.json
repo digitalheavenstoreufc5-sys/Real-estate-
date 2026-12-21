@@ -1,0 +1,16 @@
+{
+  "outcomes": {
+    "unit": "success",
+    "integration": "skipped",
+    "e2e": "skipped",
+    "cleanup": "failure"
+  },
+  "rlsReport": null,
+  "pwStats": null,
+  "pwFailed": [],
+  "cleanupReport": {
+    "status": 401,
+    "error": "Unauthorized CI identity",
+    "detail": "(intermediate value).encode is not a function"
+  }
+}
