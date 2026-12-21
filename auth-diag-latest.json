@@ -3,29 +3,39 @@
   "raw": {
     "ok": true,
     "diag": {
-      "list": {
+      "A_all_initial": {
         "status": 500,
-        "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a2999a-353f-7c9a-ae87-8c9b9d21f1ca\"}"
+        "summary": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a2999b-5d08-79b6-b3aa-25a10bc18b64\"}"
       },
-      "list?page=1&per_page=10": {
-        "status": 500,
-        "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a2999a-3a77-73d4-9edd-cf8f99f278b1\"}"
-      },
-      "list?page=1&per_page=1000": {
-        "status": 500,
-        "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a2999a-3f0c-722f-ab26-6d412191789a\"}"
-      },
-      "genLinkMagic": {
-        "status": 500,
-        "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding user\",\"error_id\":\"01a2999a-4378-7aed-94e0-b1c1809b0d02\"}"
-      },
-      "genLinkRecovery": {
-        "status": 500,
-        "body": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding user\",\"error_id\":\"01a2999a-47d9-7f8c-9394-5900747c9ddd\"}"
-      },
-      "genLinkNewEmail": {
+      "B_filter_ci_initial": {
         "status": 200,
-        "body": "{\"id\":\"bddba941-3c47-49df-a63c-a52b2ac8c1dc\",\"aud\":\"authenticated\",\"role\":\"authenticated\",\"email\":\"ci-nonexistent-diag-12345@example.com\",\"phone\":\"\",\"confirmation_sent_at\":\"2026-12-21T17:15:56.934392451Z\",\"app_metadata\":{\"provider\":\"email\",\"providers\":[\"email\"]},\"user_metadata\":{},\"identities\":[{\"identity_id\":\"0e287795-715e-48e7-b247-bd20e27d788f\",\"id\":\"bddba941-3c47-49df-a63c-a52b2ac8c1dc\",\"user_id\":\"bddba941-3c47-49df-a63c-a52b2ac8c1dc\",\"identity_data\":{\"email\":\"ci-nonexistent-diag-12345@example.com\",\"email_verified\":false,\"phone_verified\":false,\"sub\":\"bddba941-3c47-49df-a63c-a52b2ac8c1dc\"},\"provider\":\"email\",\"last_sign_in_at\":\"2026-12-21T17:15:57.045706144Z\",\"created_at\":\"2026-12-21T17:15:57.045758Z\",\"updated_at\":\"2026-12-21T17:15:57.045758Z\",\"email\":\"ci-nonexistent-diag-12345@example.com\"}],\"created_at\":\"2026-12-21T17:15:57.017938Z\",\"updated_at\":\"2026-12-21T17:15:57.048415Z\",\"is_anon"
+        "summary": {
+          "count": 0,
+          "emails": []
+        }
+      },
+      "C_created_ci": "54d2b05a-3948-44cb-a937-932258d675f8",
+      "C_all_with_ci": {
+        "status": 500,
+        "summary": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a2999b-68fd-7187-aa0e-17ddec8ba48a\"}"
+      },
+      "C_filter_ci": {
+        "status": 200,
+        "summary": {
+          "count": 1,
+          "emails": [
+            "ci-bisect-e4a0uo85@example.com"
+          ]
+        }
+      },
+      "D_deleted_ci": "deleted",
+      "E_all_after_delete": {
+        "status": 500,
+        "summary": "{\"code\":500,\"error_code\":\"unexpected_failure\",\"msg\":\"Database error finding users\",\"error_id\":\"01a2999b-7110-7b2d-b999-da1b9161e1a1\"}"
+      },
+      "F_genlink_ci_now_deleted": {
+        "status": 200,
+        "len": 1284
       }
     }
   }
