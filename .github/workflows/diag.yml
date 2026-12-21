@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 4
     steps:
-      - name: Run auth-diag and push result to ci-results
+      - name: Run auth-diag (listUsers filter bisect) and push result to ci-results
         run: |
           mkdir -p /tmp/diagout
           node -e '
@@ -38,6 +38,6 @@ jobs:
           (git fetch -q origin ci-results && git checkout -q -b ci-results FETCH_HEAD) || git checkout -q --orphan ci-results
           cp /tmp/diagout/auth-diag.json auth-diag-latest.json
           git add auth-diag-latest.json
-          git commit -q -m "auth diag for ${{ github.sha }}"
+          git commit -q -m "auth diag bisect for ${{ github.sha }}"
           git pull -q --rebase origin ci-results || true
           git push -q origin ci-results
