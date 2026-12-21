@@ -1,0 +1,43 @@
+name: Probe deployed environment
+on:
+  push:
+    branches: [arena/cdaf3f98-real-estate]
+    paths:
+      - '.github/workflows/probe.yml'
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check public reachability of Vercel URLs
+        run: |
+          for u in https://real-estate-pro-three.vercel.app/api/health https://real-estate-pro-three.vercel.app/ https://real-estate-pro-nommyyy.vercel.app/ https://real-estate-pro.vercel.app/; do
+            echo "=== $u ==="
+            curl -sS -m 20 -L -o /tmp/body.html -w "final_code=%{http_code} redirect=%{redirect_url} final_url=%{url_effective}\n" "$u" || echo "curl failed $?"
+            head -c 400 /tmp/body.html || true
+            echo ""
+          done
+      - name: Test OIDC provisioning on ci-test-auth and Supabase login
+        run: |
+          set -e
+          URL="https://eumtjbckdtqkaaakoamu.supabase.co/functions/v1/ci-test-auth"
+          echo "Bad token check:"
+          curl -sS -X POST "$URL" -H "Authorization: Bearer invalid.token.value" -H "Content-Type: application/json" -d '{"action":"provision"}' -w "\ncode=%{http_code}\n" | head -c 500
+          echo ""
+          TOKEN=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=real-estate-pro-ci" | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).value))")
+          echo "Provision via real GitHub OIDC:"
+          RESP=$(curl -sSf -X POST "$URL" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"action":"provision"}')
+          echo "$RESP" | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const j=JSON.parse(d); console.log({ok:j.ok, adminEmail:j.adminEmail, adminUserId:j.adminUserId, nonAdminUserId:j.nonAdminUserId, error:j.error})})"
+          ADMIN_EMAIL=$(echo "$RESP" | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).adminEmail))")
+          ADMIN_PW=$(echo "$RESP" | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>console.log(JSON.parse(d).adminPassword))")
+          echo "Supabase password grant sign-in for provisioned CI admin:"
+          curl -sSf -X POST "https://eumtjbckdtqkaaakoamu.supabase.co/auth/v1/token?grant_type=password" \
+            -H "apikey: sb_publishable_1V2Cpe2yIvJCCPl_xNOEXg_D5QmnPC6" \
+            -H "Content-Type: application/json" \
+            -d "{\"email\":\"$ADMIN_EMAIL\",\"password\":\"$ADMIN_PW\"}" | node -e "let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const j=JSON.parse(d); console.log({gotAccessToken: !!j.access_token, userEmail: j.user?.email})})"
+          echo "Cleanup:"
+          curl -sSf -X POST "$URL" -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{"action":"cleanup"}'
+          echo ""
