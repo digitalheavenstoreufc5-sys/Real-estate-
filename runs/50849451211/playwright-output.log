@@ -1,0 +1,244 @@
+
+Running 42 tests using 1 worker
+
+  ✓   1 [chromium-desktop] › tests/e2e/01-public.spec.ts:185:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Homepage renders hero, navigation and available-only catalogue sections (2.8s)
+  ✓   2 [chromium-desktop] › tests/e2e/01-public.spec.ts:194:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Public catalogue pagination (12 per page) shows ONLY our 15 available+published rows and none of sold/rented/reserved/unavailable/unpublished (1.9s)
+  ✓   3 [chromium-desktop] › tests/e2e/01-public.spec.ts:216:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Non-available and unpublished slugs & codes return HTTP 404 on public detail URLs (5.6s)
+  ✓   4 [chromium-desktop] › tests/e2e/01-public.spec.ts:230:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › URL spoofing with status=sold and is_published=false cannot override public visibility (892ms)
+  ✓   5 [chromium-desktop] › tests/e2e/01-public.spec.ts:238:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Filters: purpose, category, property_type, BHK, furnishing, price range, area range (4.7s)
+  ✓   6 [chromium-desktop] › tests/e2e/01-public.spec.ts:282:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Interactive filter form UI and quick purpose pills work end-to-end (2.6s)
+  ✓   7 [chromium-desktop] › tests/e2e/01-public.spec.ts:296:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Search by exact property_code returns 1 exact match; gibberish search shows empty state (1.3s)
+  ✘   8 [chromium-desktop] › tests/e2e/01-public.spec.ts:307:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Sort by price ascending, price descending and area descending orders results accurately (45.9s)
+  -   9 [chromium-desktop] › tests/e2e/01-public.spec.ts:325:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Grid and List view toggle changes layout while keeping results
+  -  10 [chromium-desktop] › tests/e2e/01-public.spec.ts:337:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Detail page shows non-null facts only, renders uploaded gallery photos and WhatsApp deep link with Property ID/type/location/price/area, never broker phone or source_message
+  -  11 [chromium-desktop] › tests/e2e/01-public.spec.ts:389:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Minimal listing detail omits null facts cleanly (no invented BHK/price/floor/furnishing)
+  -  12 [chromium-desktop] › tests/e2e/01-public.spec.ts:406:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Even when an admin is signed into the same browser, public pages stay restricted to published+available
+  -  13 [chromium-desktop] › tests/e2e/01-public.spec.ts:416:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Mobile viewport (390x844) renders homepage, catalogue and detail without horizontal overflow
+  ✓  14 [chromium-desktop] › tests/e2e/02-auth.spec.ts:14:3 › Admin authentication, allowlist gating, protected routes and logout › Unauthenticated users are redirected to /admin/login from every protected admin route (3.2s)
+  ✓  15 [chromium-desktop] › tests/e2e/02-auth.spec.ts:33:3 › Admin authentication, allowlist gating, protected routes and logout › Forgot password page is public and renders email recovery form (860ms)
+  ✘  16 [chromium-desktop] › tests/e2e/02-auth.spec.ts:40:3 › Admin authentication, allowlist gating, protected routes and logout › Wrong password shows login error and does not authenticate (25.7s)
+  -  17 [chromium-desktop] › tests/e2e/02-auth.spec.ts:49:3 › Admin authentication, allowlist gating, protected routes and logout › Non-admin Supabase Auth user CANNOT enter admin panel even with valid credentials
+  -  18 [chromium-desktop] › tests/e2e/02-auth.spec.ts:64:3 › Admin authentication, allowlist gating, protected routes and logout › Real production admin (digitalheavenstoreufc5@gmail.com) can sign in, open admin sections, and logout
+  -  19 [chromium-desktop] › tests/e2e/02-auth.spec.ts:86:3 › Admin authentication, allowlist gating, protected routes and logout › Temporary CI admin can log in with password form via UI, access panel sections, and logout
+  -  20 [chromium-desktop] › tests/e2e/02-auth.spec.ts:104:3 › Admin authentication, allowlist gating, protected routes and logout › Login with ?next= redirect target returns admin to requested protected page
+  -  21 [chromium-desktop] › tests/e2e/02-auth.spec.ts:116:3 › Admin authentication, allowlist gating, protected routes and logout › Unused helper sanity check (loginAsCiAdmin works cleanly for later suites)
+  ✓  22 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:64:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Dashboard renders all six status metric cards (1.4s)
+  ✓  23 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:73:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Dashboard status counters increase when properties with specific statuses are inserted (3.3s)
+  ✘  24 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:98:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Add form blocks publishing publicly when Sale/Rent/Lease purpose is left blank (26.5s)
+  -  25 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:113:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Manual create saves unpublished row with blank optional fields left null and private broker fields isolated
+  -  26 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:164:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Multi-image upload to Supabase Storage property-images works and published listing shows photos & non-null facts publicly
+  -  27 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:230:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Edit listing updates title and price publicly; private phone edited in admin stays hidden publicly
+  -  28 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:247:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Admin search by locality/token filters properties list correctly
+  -  29 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:259:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Status changes to sold, rented, reserved, unavailable from admin table hide listing publicly (RLS + 404) while staying in admin & DB; reverting to available restores it
+  -  30 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:300:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Publish / unpublish toggle from admin table controls public visibility independently
+  -  31 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:328:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Bulk actions (status change, publish, unpublish) update selected rows, and published reserved rows are still hidden publicly
+  -  32 [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:391:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Admin list filter form (status filter), sort by price and pagination (10 per page) work
+  ✘  33 [chromium-desktop] › tests/e2e/04-importer.spec.ts:46:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Preset: Hinglish mixed batch (3 properties) auto-parses on sample click, phone private, unpublished default (0ms)
+  -  34 [chromium-desktop] › tests/e2e/04-importer.spec.ts:79:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Preset: English commercial batch (2 properties) parses rent 35000 (not 450 sq.ft) and sale ₹1.85 Cr
+  -  35 [chromium-desktop] › tests/e2e/04-importer.spec.ts:98:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Preset: Devanagari हिन्दी batch (2 properties) extracts Hindi numerals, लोकेशन and private phone
+  -  36 [chromium-desktop] › tests/e2e/04-importer.spec.ts:118:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Preset: minimal incomplete listing never invents listing_type, BHK, furnishing, numeric price or deposit; missing & extracted shown
+  -  37 [chromium-desktop] › tests/e2e/04-importer.spec.ts:139:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Per-sqft rate only (120/sqft) is never multiplied into total price, shown in warnings
+  -  38 [chromium-desktop] › tests/e2e/04-importer.spec.ts:157:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Composite English + हिन्दी (Devanagari) + Hinglish pasted message previews 3 accurate drafts
+  -  39 [chromium-desktop] › tests/e2e/04-importer.spec.ts:191:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › User edits drafts in preview, selects only 2 of 3 (one published, one unpublished), imports — excluded draft not created, private phone stays private
+  -  40 [chromium-desktop] › tests/e2e/04-importer.spec.ts:285:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Importing minimal incomplete preset into DB preserves null/blank fields (never invented) and unpublished
+  ✘  41 [chromium-desktop] › tests/e2e/05-settings.spec.ts:69:3 › Settings — WhatsApp number, public site fields & password change › Settings page loads current values and updates WhatsApp number + hero title reflected publicly and restored cleanly (0ms)
+  -  42 [chromium-desktop] › tests/e2e/05-settings.spec.ts:170:3 › Settings — WhatsApp number, public site fields & password change › Password change form validates mismatch, updates temporary CI admin password via Supabase Auth, and can restore it
+
+
+  1) [chromium-desktop] › tests/e2e/01-public.spec.ts:307:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Sort by price ascending, price descending and area descending orders results accurately 
+
+    TimeoutError: page.waitForURL: Timeout 45000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+      navigated to "https://real-estate-pro-three.vercel.app/properties?locality=CiLoc5kmspi2"
+    ============================================================
+
+      312 |     await page.goto(`/properties?locality=${locality}`, { waitUntil: 'domcontentloaded' });
+      313 |     await page.getByTestId('sort-select').selectOption('price_asc');
+    > 314 |     await page.waitForURL(/sort=price_asc/);
+          |                ^
+      315 |     await expect.poll(() => cardCodes(page)).toEqual(sortedPriceAscCodes.slice(0, 12));
+      316 |
+      317 |     await page.getByTestId('sort-select').selectOption('price_desc');
+        at /home/runner/work/Real-estate-/Real-estate-/tests/e2e/01-public.spec.ts:314:16
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/01-public-Public-catalogue-fcbb1-g-orders-results-accurately-chromium-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/01-public-Public-catalogue-fcbb1-g-orders-results-accurately-chromium-desktop/error-context.md
+
+    Error Context: test-results/01-public-Public-catalogue-fcbb1-g-orders-results-accurately-chromium-desktop/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/01-public-Public-catalogue-fcbb1-g-orders-results-accurately-chromium-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/01-public-Public-catalogue-fcbb1-g-orders-results-accurately-chromium-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium-desktop] › tests/e2e/02-auth.spec.ts:40:3 › Admin authentication, allowlist gating, protected routes and logout › Wrong password shows login error and does not authenticate 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('login-error')
+    Expected: visible
+    Timeout: 25000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('login-error') with timeout 25000ms
+      - waiting for getByTestId('login-error')
+        - waiting for "https://real-estate-pro-three.vercel.app/admin/login?email=ci-admin-27f87896e7%40example.com&password=DefinitelyWrongPass%2198765" navigation to finish...
+        - navigated to "https://real-estate-pro-three.vercel.app/admin/login?email=ci-admin-27f87896e7%40example.com&password=DefinitelyWrongPass%2198765"
+
+
+      43 |     await page.getByTestId('login-password').fill('DefinitelyWrongPass!98765');
+      44 |     await page.getByTestId('login-submit').click();
+    > 45 |     await expect(page.getByTestId('login-error')).toBeVisible({ timeout: 25_000 });
+         |                                                   ^
+      46 |     expect(new URL(page.url()).pathname).toBe('/admin/login');
+      47 |   });
+      48 |
+        at /home/runner/work/Real-estate-/Real-estate-/tests/e2e/02-auth.spec.ts:45:51
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/02-auth-Admin-authenticati-d8e27-r-and-does-not-authenticate-chromium-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/02-auth-Admin-authenticati-d8e27-r-and-does-not-authenticate-chromium-desktop/error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/02-auth-Admin-authenticati-d8e27-r-and-does-not-authenticate-chromium-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/02-auth-Admin-authenticati-d8e27-r-and-does-not-authenticate-chromium-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:98:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Add form blocks publishing publicly when Sale/Rent/Lease purpose is left blank 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('editor-error')
+    Expected substring: "choose Sale, Rent or Lease"
+    Received string:    "Validation error (title): Title is required (at least 2 characters)"
+    Timeout: 25000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('editor-error') with timeout 25000ms
+      - waiting for getByTestId('editor-error')
+        54 × locator resolved to <div role="alert" data-testid="editor-error" class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-semibold text-rose-900">Validation error (title): Title is required (at l…</div>
+           - unexpected value "Validation error (title): Title is required (at least 2 characters)"
+
+
+      104 |     await page.getByTestId('save-property-btn').click();
+      105 |     await expect(page.getByTestId('editor-error')).toBeVisible();
+    > 106 |     await expect(page.getByTestId('editor-error')).toContainText('choose Sale, Rent or Lease');
+          |                                                    ^
+      107 |     expect(page.url()).toContain('/admin/properties/new');
+      108 |
+      109 |     const { data } = await admin.from('properties').select('id').like('title', `%${crudLocality} NoPurpose ShouldFail%`);
+        at /home/runner/work/Real-estate-/Real-estate-/tests/e2e/03-admin-crud.spec.ts:106:52
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/03-admin-crud-Protected-ad-eed74-Lease-purpose-is-left-blank-chromium-desktop/test-failed-2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/03-admin-crud-Protected-ad-eed74-Lease-purpose-is-left-blank-chromium-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/03-admin-crud-Protected-ad-eed74-Lease-purpose-is-left-blank-chromium-desktop/error-context.md
+
+    Error Context: test-results/03-admin-crud-Protected-ad-eed74-Lease-purpose-is-left-blank-chromium-desktop/error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/03-admin-crud-Protected-ad-eed74-Lease-purpose-is-left-blank-chromium-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/03-admin-crud-Protected-ad-eed74-Lease-purpose-is-left-blank-chromium-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium-desktop] › tests/e2e/04-importer.spec.ts:46:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Preset: Hinglish mixed batch (3 properties) auto-parses on sample click, phone private, unpublished default 
+
+    TimeoutError: page.waitForURL: Timeout 35000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+    ============================================================
+
+       at helpers.ts:62
+
+      60 |   await page.getByTestId('login-password').fill(password);
+      61 |   await page.getByTestId('login-submit').click();
+    > 62 |   await page.waitForURL(
+         |              ^
+      63 |     (url) => url.pathname.startsWith('/admin') && !url.pathname.startsWith('/admin/login'),
+      64 |     { timeout: 35_000 },
+      65 |   );
+        at loginWithPassword (/home/runner/work/Real-estate-/Real-estate-/tests/e2e/helpers.ts:62:14)
+        at loginAsCiAdmin (/home/runner/work/Real-estate-/Real-estate-/tests/e2e/helpers.ts:69:3)
+        at /home/runner/work/Real-estate-/Real-estate-/tests/e2e/04-importer.spec.ts:27:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/04-importer-WhatsApp-Impor-afa4d-private-unpublished-default-chromium-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/04-importer-WhatsApp-Impor-afa4d-private-unpublished-default-chromium-desktop/error-context.md
+
+    Error Context: test-results/04-importer-WhatsApp-Impor-afa4d-private-unpublished-default-chromium-desktop/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/04-importer-WhatsApp-Impor-afa4d-private-unpublished-default-chromium-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/04-importer-WhatsApp-Impor-afa4d-private-unpublished-default-chromium-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium-desktop] › tests/e2e/05-settings.spec.ts:69:3 › Settings — WhatsApp number, public site fields & password change › Settings page loads current values and updates WhatsApp number + hero title reflected publicly and restored cleanly 
+
+    TimeoutError: page.waitForURL: Timeout 35000ms exceeded.
+    =========================== logs ===========================
+    waiting for navigation until "load"
+    ============================================================
+
+       at helpers.ts:62
+
+      60 |   await page.getByTestId('login-password').fill(password);
+      61 |   await page.getByTestId('login-submit').click();
+    > 62 |   await page.waitForURL(
+         |              ^
+      63 |     (url) => url.pathname.startsWith('/admin') && !url.pathname.startsWith('/admin/login'),
+      64 |     { timeout: 35_000 },
+      65 |   );
+        at loginWithPassword (/home/runner/work/Real-estate-/Real-estate-/tests/e2e/helpers.ts:62:14)
+        at loginAsCiAdmin (/home/runner/work/Real-estate-/Real-estate-/tests/e2e/helpers.ts:69:3)
+        at /home/runner/work/Real-estate-/Real-estate-/tests/e2e/05-settings.spec.ts:38:5
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results/05-settings-Settings-—-Wha-5addc-blicly-and-restored-cleanly-chromium-desktop/test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results/05-settings-Settings-—-Wha-5addc-blicly-and-restored-cleanly-chromium-desktop/error-context.md
+
+    Error Context: test-results/05-settings-Settings-—-Wha-5addc-blicly-and-restored-cleanly-chromium-desktop/error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/05-settings-Settings-—-Wha-5addc-blicly-and-restored-cleanly-chromium-desktop/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/05-settings-Settings-—-Wha-5addc-blicly-and-restored-cleanly-chromium-desktop/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    [chromium-desktop] › tests/e2e/01-public.spec.ts:307:3 › Public catalogue, filters, detail, WhatsApp & RLS visibility › Sort by price ascending, price descending and area descending orders results accurately 
+    [chromium-desktop] › tests/e2e/02-auth.spec.ts:40:3 › Admin authentication, allowlist gating, protected routes and logout › Wrong password shows login error and does not authenticate 
+    [chromium-desktop] › tests/e2e/03-admin-crud.spec.ts:98:3 › Protected admin CRUD, multi-image storage, statuses, bulk ops & public privacy › Add form blocks publishing publicly when Sale/Rent/Lease purpose is left blank 
+    [chromium-desktop] › tests/e2e/04-importer.spec.ts:46:3 › WhatsApp Importer — English, हिन्दी & Hinglish, preview/edit, never-invented fields, private contacts › Preset: Hinglish mixed batch (3 properties) auto-parses on sample click, phone private, unpublished default 
+    [chromium-desktop] › tests/e2e/05-settings.spec.ts:69:3 › Settings — WhatsApp number, public site fields & password change › Settings page loads current values and updates WhatsApp number + hero title reflected publicly and restored cleanly 
+  26 did not run
+  11 passed (3.7m)

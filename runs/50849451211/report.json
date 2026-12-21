@@ -1,0 +1,274 @@
+{
+  "outcomes": {
+    "unit": "success",
+    "integration": "success",
+    "e2e": "failure",
+    "cleanup": "failure"
+  },
+  "rlsReport": {
+    "passed": 43,
+    "failed": 0,
+    "total": 43,
+    "results": [
+      {
+        "name": "Auth rejects wrong password with HTTP 400",
+        "passed": true,
+        "detail": "status=400"
+      },
+      {
+        "name": "Supabase Auth password login succeeds for CI admin",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Supabase Auth password login succeeds for CI non-admin",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "is_admin() true for admin_users member",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "is_admin() false for non-admin authenticated user",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "is_admin() false for anon",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Anon cannot SELECT admin_users",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Admin JWT INSERT creates 4 properties (RLS is_admin)",
+        "passed": true,
+        "detail": "201 [{\"id\":\"29c8ebc2-47bb-467e-8a62-67f2b69a8858\",\"property_code\":\"REP-1020\",\"status\":\"available\",\"is_published\":true,\"slug\":\"ci-rls-published-available-rep-1020\"},"
+      },
+      {
+        "name": "Trigger auto-generates unique REP-xxxx property codes & slugs",
+        "passed": true,
+        "detail": "REP-1020, REP-1021, REP-1022, REP-1023"
+      },
+      {
+        "name": "Admin JWT can save private broker details",
+        "passed": true,
+        "detail": "status=201"
+      },
+      {
+        "name": "Admin JWT can INSERT import_batches row",
+        "passed": true,
+        "detail": "status=201"
+      },
+      {
+        "name": "Admin JWT uploads PNG to property-images storage bucket",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Admin JWT inserts property_images row",
+        "passed": true,
+        "detail": "status=201"
+      },
+      {
+        "name": "Admin JWT uploads image for sold property",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Anon SELECT on seeded rows returns ONLY published+available",
+        "passed": true,
+        "detail": "[{\"id\":\"29c8ebc2-47bb-467e-8a62-67f2b69a8858\",\"status\":\"available\",\"is_published\":true}]"
+      },
+      {
+        "name": "URL spoofing ?status=eq.sold as anon still returns [] (RLS enforced)",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "URL spoofing ?is_published=eq.false as anon returns [] for draft",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Anon CAN read property_images for published+available listing",
+        "passed": true,
+        "detail": "count=1"
+      },
+      {
+        "name": "Anon CANNOT read property_images rows of sold/rented/draft listings",
+        "passed": true,
+        "detail": "[]"
+      },
+      {
+        "name": "Anon CANNOT read property_private_details & secrets never leak in body",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon INSERT into properties rejected by RLS",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon UPDATE on properties affects 0 rows",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon DELETE on properties affects 0 rows",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon cannot UPDATE site_settings",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon cannot SELECT import_batches (raw broker messages protected)",
+        "passed": true,
+        "detail": "status=401"
+      },
+      {
+        "name": "Anon cannot upload to property-images storage",
+        "passed": true,
+        "detail": "status=400"
+      },
+      {
+        "name": "Target row price unchanged after anon PATCH attempt",
+        "passed": true,
+        "detail": "[{\"price\":7500000}]"
+      },
+      {
+        "name": "Authenticated NON-ADMIN gets ZERO property_private_details rows",
+        "passed": true,
+        "detail": "200 []"
+      },
+      {
+        "name": "Non-admin filtered broker_phone query leaks nothing",
+        "passed": true,
+        "detail": "200 []"
+      },
+      {
+        "name": "Non-admin authenticated sees ONLY published+available properties (sold/draft hidden)",
+        "passed": true,
+        "detail": "[{\"id\":\"29c8ebc2-47bb-467e-8a62-67f2b69a8858\"}]"
+      },
+      {
+        "name": "Non-admin INSERT into properties blocked by RLS",
+        "passed": true,
+        "detail": "status=403"
+      },
+      {
+        "name": "Non-admin UPDATE on properties affects 0 rows",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Non-admin cannot read import_batches raw_text",
+        "passed": true,
+        "detail": "200 []"
+      },
+      {
+        "name": "Non-admin cannot INSERT import_batches",
+        "passed": true,
+        "detail": "status=403"
+      },
+      {
+        "name": "Non-admin cannot UPDATE site_settings",
+        "passed": true,
+        "detail": "status=200"
+      },
+      {
+        "name": "Non-admin cannot upload objects to property-images storage",
+        "passed": true,
+        "detail": "status=400"
+      },
+      {
+        "name": "Status 'sold' (is_published=true) hidden from public RLS, kept in DB for admin",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Status 'rented' (is_published=true) hidden from public RLS, kept in DB for admin",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Status 'reserved' (is_published=true) hidden from public RLS, kept in DB for admin",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Status 'unavailable' (is_published=true) hidden from public RLS, kept in DB for admin",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Unpublished (is_published=false) hidden from public RLS even when available",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Re-publishing available property makes it visible via public RLS again",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "Admin cleanup DELETE removes all script-created properties from DB",
+        "passed": true,
+        "detail": "delStatus=204 remaining=0"
+      }
+    ]
+  },
+  "pwStats": {
+    "startTime": "2026-12-21T16:45:38.120Z",
+    "duration": 219989.21500000003,
+    "expected": 11,
+    "skipped": 26,
+    "unexpected": 5,
+    "flaky": 0
+  },
+  "pwFailed": [
+    {
+      "title": "01-public.spec.ts › Sort by price ascending, price descending and area descending orders results accurately",
+      "status": "unexpected",
+      "error": "TimeoutError: page.waitForURL: Timeout 45000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n  navigated to \"https://real-estate-pro-three.vercel.app/properties?locality=CiLoc5kmspi2\"\n============================================================\n\n  312 |     await page.goto(`/properties?locality=${locality}`, { waitUntil: 'domcontentloaded' });\n  313 |     await page.getByTestId('sort-select').selectOption('price_asc');\n> 314 |     await page.waitForURL(/sort=price_asc/);\n      |                ^\n  315 |     await expect.poll(() => ca"
+    },
+    {
+      "title": "02-auth.spec.ts › Wrong password shows login error and does not authenticate",
+      "status": "unexpected",
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('login-error')\nExpected: visible\nTimeout: 25000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('login-error') with timeout 25000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('login-error')\u001b[22m\n\u001b[2m    - waiting for \"https://real-estate-pro-three.vercel.app/admin/login?email=ci-admin-27f87896e7%40example.com&password=DefinitelyWrongPass%2198765\" navigation to finish...\u001b[22m\n\u001b[2m    - navigated to \"https://real-estate-pro-three.vercel.app/admin/login?email"
+    },
+    {
+      "title": "03-admin-crud.spec.ts › Add form blocks publishing publicly when Sale/Rent/Lease purpose is left blank",
+      "status": "unexpected",
+      "error": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('editor-error')\nExpected substring: \u001b[32m\"choose Sale, Rent or Lease\"\u001b[39m\nReceived string:    \u001b[31m\"Validation error (title): Title is required (at least 2 characters)\"\u001b[39m\nTimeout: 25000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('editor-error') with timeout 25000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('editor-error')\u001b[22m\n\u001b[2m    54 × locator resolved to <div role=\"alert\" data-testid=\"editor-error\" class=\"rounded-xl border border-rose-200 bg-rose-"
+    },
+    {
+      "title": "04-importer.spec.ts › Preset: Hinglish mixed batch (3 properties) auto-parses on sample click, phone private, unpublished default",
+      "status": "unexpected",
+      "error": "TimeoutError: page.waitForURL: Timeout 35000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at helpers.ts:62\n\n  60 |   await page.getByTestId('login-password').fill(password);\n  61 |   await page.getByTestId('login-submit').click();\n> 62 |   await page.waitForURL(\n     |              ^\n  63 |     (url) => url.pathname.startsWith('/admin') && !url.pathname.startsWith('/admin/login'),\n  64 |     { timeout: 35_000 },\n  65 |   );\n    at loginWithPassword (/home/runner/work"
+    },
+    {
+      "title": "05-settings.spec.ts › Settings page loads current values and updates WhatsApp number + hero title reflected publicly and restored cleanly",
+      "status": "unexpected",
+      "error": "TimeoutError: page.waitForURL: Timeout 35000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================\n\n   at helpers.ts:62\n\n  60 |   await page.getByTestId('login-password').fill(password);\n  61 |   await page.getByTestId('login-submit').click();\n> 62 |   await page.waitForURL(\n     |              ^\n  63 |     (url) => url.pathname.startsWith('/admin') && !url.pathname.startsWith('/admin/login'),\n  64 |     { timeout: 35_000 },\n  65 |   );\n    at loginWithPassword (/home/runner/work"
+    }
+  ],
+  "cleanupReport": {
+    "status": 500,
+    "ok": false,
+    "deletedUsers": 2,
+    "deletedProperties": 0,
+    "errors": [
+      "listUsers: Database error finding users"
+    ]
+  }
+}
