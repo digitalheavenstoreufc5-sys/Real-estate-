@@ -3,6 +3,7 @@ name: Live E2E & RLS Verification
 on:
   push:
     branches: [arena/cdaf3f98-real-estate]
+    paths-ignore: ['.github/workflows/diag.yml']
   workflow_dispatch:
     inputs:
       base_url:
