@@ -241,6 +241,12 @@ export default function PropertyEditor({
         </div>
       ) : null}
 
+      <section className={`rounded-xl border p-4 text-sm ${fields.is_published && fields.status === 'available' ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-amber-200 bg-amber-50 text-amber-950'}`} data-testid="publication-guidance">
+        <p className="font-bold">{fields.is_published && fields.status === 'available' ? 'Public when saved' : 'Not visible on the public website'}</p>
+        <p className="mt-1">To publish, choose Sale, Rent or Lease, set status to Available, check “Publish on public website” below, and save. Imported properties start as drafts so you can review them first.</p>
+        {!fields.listing_type ? <p className="mt-1 font-semibold">Sale / Rent / Lease still needs to be selected.</p> : null}
+      </section>
+
       {/* Multi-image upload */}
       <section className="card p-5 sm:p-6" data-testid="images-section">
         <div className="flex flex-wrap items-center justify-between gap-3">

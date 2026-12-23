@@ -189,8 +189,9 @@ export async function togglePropertyPublishedAction(
 ): Promise<{ ok: boolean; error?: string }> {
   const auth = await getAdminContext();
   if (!auth.ok) return { ok: false, error: auth.error };
-  const { error } = await auth.supabase.from('properties').update({ is_published: Boolean(isPublished) }).eq('id', propertyId);
+  const { data, error } = await auth.supabase.from('properties').update({ is_published: Boolean(isPublished) }).eq('id', propertyId).select('id').maybeSingle();
   if (error) return { ok: false, error: error.message };
+  if (!data) return { ok: false, error: 'Property was not updated. Refresh the page and check your admin permissions.' };
   revalidateAll();
   return { ok: true };
 }

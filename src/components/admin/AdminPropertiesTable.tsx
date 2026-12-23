@@ -52,7 +52,7 @@ export default function AdminPropertiesTable({ properties }: { properties: Prope
     const res = await togglePropertyPublishedAction(p.id, !p.is_published);
     setBusyRow(null);
     if (!res.ok) setFeedback({ type: 'err', text: res.error || 'Could not update publish state' });
-    else setFeedback({ type: 'ok', text: `${p.property_code} ${!p.is_published ? 'published' : 'unpublished'}` });
+    else setFeedback({ type: 'ok', text: `${p.property_code} ${!p.is_published ? (p.status === 'available' ? 'published and visible publicly' : 'published but hidden until status is Available') : 'unpublished and hidden from the public'}` });
     router.refresh();
   }
 
@@ -222,8 +222,9 @@ export default function AdminPropertiesTable({ properties }: { properties: Prope
                         data-testid={`publish-btn-${p.property_code}`}
                         title="Click to toggle public publication"
                       >
-                        {p.is_published ? 'Published ✓' : 'Unpublished'}
+                        {p.is_published ? 'Published ✓' : 'Publish'}
                       </button>
+                      <p className="mt-1 text-[11px] text-stone-600">{!p.is_published ? 'Hidden · click to publish' : p.status === 'available' ? 'Visible publicly' : 'Hidden · not Available'}</p>
                     </td>
                     <td className="px-3 py-3">
                       <div className="flex flex-wrap items-center justify-end gap-1.5">

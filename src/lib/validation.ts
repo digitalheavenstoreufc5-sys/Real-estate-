@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { LISTING_TYPES, PROPERTY_STATUSES } from './constants';
 import { isValidWhatsAppNumber } from './whatsapp';
+import { safeReelUrl } from './reel';
 
 const optionalNonNegativeNumber = z
   .string()
@@ -22,6 +23,7 @@ const optionalIntegerRange = (min: number, max: number, label: string) =>
 export const propertyFormSchema = z.object({
   title: z.string().trim().min(2, 'Title is required (at least 2 characters)'),
   description: z.string().max(5000),
+  reel_url: z.string().refine((v) => !v.trim() || Boolean(safeReelUrl(v)), 'Enter a valid HTTPS reel or video link'),
   listing_type: z
     .string()
     .refine((v) => v === '' || (LISTING_TYPES as readonly string[]).includes(v), 'Choose Sale, Rent, Lease, or leave blank if not stated'),

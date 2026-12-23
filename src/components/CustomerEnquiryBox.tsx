@@ -1,20 +1,25 @@
 'use client';
 
 import { useState } from 'react';
-import { buildEnquiryMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
+import { buildEnquiryMessage, buildWhatsAppUrl, normalizeWhatsAppNumber } from '@/lib/whatsapp';
+import { safeReelUrl } from '@/lib/reel';
 import { formatArea, formatCompactINR, locationForMessage, toNumber } from '@/lib/format';
 import type { MessageProperty } from '@/lib/whatsapp';
 
 export default function CustomerEnquiryBox({
   property,
   whatsappNumber,
+  reelUrl,
 }: {
   property: MessageProperty;
   whatsappNumber: string;
+  reelUrl?: string | null;
 }) {
   const [note, setNote] = useState('');
   const message = buildEnquiryMessage(property, note.trim() || undefined);
   const url = buildWhatsAppUrl(whatsappNumber, message);
+  const callNumber = normalizeWhatsAppNumber(whatsappNumber);
+  const reel = safeReelUrl(reelUrl);
 
   return (
     <div className="card p-5 sm:p-6" data-testid="enquiry-box">
@@ -59,6 +64,10 @@ export default function CustomerEnquiryBox({
         Send Enquiry on WhatsApp
       </a>
 
+      <div className="mt-3 flex gap-2">
+        {callNumber.length >= 8 && callNumber.length <= 15 ? <a className="btn-secondary btn-md flex-1" href={`tel:+${callNumber}`} data-testid="detail-call">Call</a> : null}
+        {reel ? <a className="btn-secondary btn-md flex-1" href={reel} target="_blank" rel="noopener noreferrer" data-testid="detail-reel">▶ Watch reel</a> : null}
+      </div>
       <details className="mt-4">
         <summary className="cursor-pointer text-xs font-semibold text-stone-500">Preview message text</summary>
         <pre className="mt-2 overflow-x-auto rounded-xl bg-stone-50 p-3 text-[11px] leading-relaxed whitespace-pre-wrap text-stone-700" data-testid="wa-message-preview">

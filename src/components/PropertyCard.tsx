@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { MapPin, Maximize2, Sparkles } from 'lucide-react';
-import { buildEnquiryMessage, buildWhatsAppUrl } from '@/lib/whatsapp';
+import { buildEnquiryMessage, buildWhatsAppUrl, normalizeWhatsAppNumber } from '@/lib/whatsapp';
+import { safeReelUrl } from '@/lib/reel';
 import {
   areaTypeLabel,
   categoryLabel,
@@ -42,6 +43,8 @@ export default function PropertyCard({
   const cover = imgs[0]?.url;
   const detailUrl = `/properties/${encodeURIComponent(property.slug || property.property_code)}`;
   const waUrl = buildWhatsAppUrl(whatsappNumber, buildEnquiryMessage(property));
+  const callNumber = normalizeWhatsAppNumber(whatsappNumber);
+  const reelUrl = safeReelUrl(property.reel_url);
   const bhk = formatBhk(property.bhk);
   const typeLabel = propertyTypeLabel(property.property_type);
   const areaText = property.area_sqft !== null && property.area_sqft !== undefined && property.area_sqft !== ''
@@ -169,6 +172,12 @@ export default function PropertyCard({
             </a>
           </div>
         </div>
+        {(callNumber.length >= 8 && callNumber.length <= 15 || reelUrl) ? (
+          <div className="mt-3 flex flex-wrap gap-2">
+            {callNumber.length >= 8 && callNumber.length <= 15 ? <a href={`tel:+${callNumber}`} className="btn-secondary btn-sm" data-testid={`call-${property.property_code}`}>Call</a> : null}
+            {reelUrl ? <a href={reelUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-sm" data-testid={`reel-${property.property_code}`}>▶ Watch reel</a> : null}
+          </div>
+        ) : null}
       </div>
     </article>
   );

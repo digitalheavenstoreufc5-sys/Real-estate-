@@ -595,6 +595,12 @@ export default function PropertyFieldsForm({
         </div>
       </details>
 
+      <section className="card p-4 sm:p-5">
+        <label className="label" htmlFor={id('reel_url')}>Property reel / video link (optional)</label>
+        <input id={id('reel_url')} name="reel_url" type="url" className="input" value={value.reel_url} onChange={(e) => set('reel_url', e.target.value)} placeholder="https://www.instagram.com/reel/..." />
+        <p className="mt-2 text-xs text-stone-600">Add a public HTTPS link to show a Watch reel button on this listing.</p>
+      </section>
+
       {/* Publication flags */}
       <section className="flex flex-wrap items-center gap-6 rounded-xl border border-brand-100 bg-brand-50/60 px-4 py-3">
         <label className="flex items-center gap-2.5 text-sm font-semibold text-brand-900 cursor-pointer">

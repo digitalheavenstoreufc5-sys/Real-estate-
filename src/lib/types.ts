@@ -33,6 +33,7 @@ export interface Property {
   slug: string | null;
   title: string;
   description: string | null;
+  reel_url: string | null;
   listing_type: ListingType | null;
   category: PropertyCategory | null;
   property_type: PropertyTypeValue | string | null;
@@ -109,6 +110,7 @@ export interface PrivateDraftFields {
 export interface PropertyFieldsData {
   title: string;
   description: string;
+  reel_url: string;
   listing_type: ListingType | '';
   category: PropertyCategory | '';
   property_type: PropertyTypeValue | '';

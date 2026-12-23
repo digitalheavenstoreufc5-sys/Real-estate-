@@ -10,6 +10,7 @@ export function emptyPropertyFields(defaults?: { published?: boolean }): Propert
   return {
     title: '',
     description: '',
+    reel_url: '',
     listing_type: '',
     category: '',
     property_type: '',
@@ -64,6 +65,7 @@ export function propertyToFields(p: Property): PropertyFieldsData {
   return {
     title: s(p.title),
     description: s(p.description),
+    reel_url: s(p.reel_url),
     listing_type: (p.listing_type as ListingType | null) ?? '',
     category: (p.category as PropertyFieldsData['category']) ?? '',
     property_type: (p.property_type as PropertyFieldsData['property_type']) ?? '',
@@ -128,6 +130,7 @@ export function fieldsToPropertyRow(fields: PropertyFieldsData): Record<string, 
   return {
     title: fields.title.trim(),
     description: strOrNull(fields.description),
+    reel_url: strOrNull(fields.reel_url),
     listing_type: fields.listing_type || null,
     category: fields.category || null,
     property_type: fields.property_type || null,

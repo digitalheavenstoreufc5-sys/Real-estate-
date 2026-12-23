@@ -135,6 +135,10 @@ export default function ImporterClient({
         </p>
       </div>
 
+      <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+        <strong>Imported listings are drafts by default.</strong> Review each listing, select Sale / Rent / Lease where known, and choose “Publish on public website” before importing, or publish it later from All Properties. Only published listings marked Available appear publicly.
+      </div>
+
       {/* Input card */}
       <section className="card p-5 sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">

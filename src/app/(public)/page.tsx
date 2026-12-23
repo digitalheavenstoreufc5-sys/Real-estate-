@@ -44,68 +44,88 @@ export default async function HomePage() {
 
   return (
     <div>
-      <section className="relative overflow-hidden bg-brand-950 text-white">
-        <div className="pointer-events-none absolute inset-0 opacity-15" aria-hidden="true">
-          <div className="absolute -top-24 -right-20 h-96 w-96 rounded-full bg-brand-400 blur-3xl" />
-          <div className="absolute -bottom-32 -left-20 h-96 w-96 rounded-full bg-amber-300 blur-3xl" />
-        </div>
+      <section className="relative overflow-hidden bg-[#f3eee4] text-stone-900">
         <div className="container-site relative py-14 sm:py-20 lg:py-24">
-          <div className="max-w-3xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-200/25 bg-white/10 px-3 py-1 text-xs font-semibold tracking-wide text-brand-100">
-              <ShieldCheck className="h-3.5 w-3.5" /> Only currently available properties listed below
-            </span>
-            <h1 className="mt-4 text-3xl leading-tight font-extrabold tracking-tight sm:text-5xl" data-testid="hero-title">
-              {heroTitle}
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-brand-100/90 sm:text-lg">
-              {heroSubtitle}
-            </p>
+          <div className="grid gap-10 lg:grid-cols-[1.15fr_.85fr] lg:items-end">
+            <div>
+              <span className="inline-flex items-center gap-2 rounded-full border border-brand-700/20 bg-white/70 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-brand-800">
+                <ShieldCheck className="h-4 w-4" /> Properties for real life
+              </span>
+              <h1 className="mt-6 max-w-3xl text-4xl leading-[1.08] font-extrabold tracking-tight sm:text-6xl lg:text-7xl" data-testid="hero-title">
+                {settings.hero_title || <>Find a place <span className="text-brand-700">that feels right.</span></>}
+              </h1>
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">{heroSubtitle}</p>
+              <p className="mt-5 text-sm font-semibold text-brand-800">{heroTitle} · Buy, rent or lease with confidence</p>
+            </div>
+            <div className="rounded-[2rem] bg-brand-950 p-6 text-white shadow-xl sm:p-8">
+              <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-200">Your next move starts here</p>
+              <p className="mt-3 text-2xl font-bold tracking-tight">Find your kind of space.</p>
+              <p className="mt-2 text-sm leading-relaxed text-brand-100">Search available listings and enquire directly on WhatsApp.</p>
+              <form action="/properties" method="get" className="mt-6 space-y-3">
+                <select name="listing_type" aria-label="Purpose" className="w-full rounded-xl bg-white px-4 py-3 text-sm font-semibold text-stone-800" defaultValue="">
+                  <option value="">Buy / Rent / Lease</option><option value="sale">For Sale</option><option value="rent">For Rent</option><option value="lease">For Lease</option>
+                </select>
+                <div className="flex items-center gap-2 rounded-xl bg-white px-4 py-3 text-stone-500">
+                  <Search className="h-4 w-4 shrink-0" />
+                  <input type="search" name="q" placeholder="Search locality, city or property ID" aria-label="Search properties" className="w-full bg-transparent text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none" />
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  <select name="category" aria-label="Property category" defaultValue="" className="w-full rounded-xl bg-white px-3 py-3 text-sm text-stone-800">
+                    <option value="">All categories</option><option value="residential">Residential</option><option value="commercial">Commercial</option><option value="industrial">Industrial</option>
+                  </select>
+                  <select name="bhk" aria-label="Bedrooms" defaultValue="" className="w-full rounded-xl bg-white px-3 py-3 text-sm text-stone-800">
+                    <option value="">Any BHK</option><option value="1">1 BHK</option><option value="2">2 BHK</option><option value="3">3 BHK</option><option value="4">4 BHK</option><option value="5">5+ BHK</option>
+                  </select>
+                </div>
+                <button type="submit" className="btn-lg w-full rounded-xl bg-[#c9e9b5] font-bold text-brand-950 transition hover:bg-white" data-testid="hero-search-submit">Search Properties</button>
+                <Link href="/properties" className="block text-center text-xs font-semibold text-brand-100 underline underline-offset-4">More filters: type, location, price, area &amp; furnishing</Link>
+              </form>
+            </div>
+          </div>
+          <div className="mt-10 grid grid-cols-3 gap-4 border-t border-brand-900/10 pt-6 sm:max-w-xl">
+            <div><p className="text-2xl font-extrabold" data-testid="count-total">{counts.total}</p><p className="text-xs text-stone-600 sm:text-sm">Available listings</p></div>
+            <div><p className="text-2xl font-extrabold">{counts.residential}</p><p className="text-xs text-stone-600 sm:text-sm">Residential</p></div>
+            <div><p className="text-2xl font-extrabold">{counts.commercial + counts.industrial}</p><p className="text-xs text-stone-600 sm:text-sm">Commercial & industrial</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-sand-100/70 py-12 sm:py-14">
+        <div className="container-site">
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">Find your next property</h2>
+              <p className="mt-1 text-sm text-stone-600">Explore available homes and spaces for sale, rent and lease.</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/properties?listing_type=sale" className="btn-secondary btn-sm">Sale</Link>
+              <Link href="/properties?listing_type=rent" className="btn-secondary btn-sm">Rent</Link>
+              <Link href="/properties?listing_type=lease" className="btn-secondary btn-sm">Lease</Link>
+            </div>
           </div>
 
-          <form
-            action="/properties"
-            method="get"
-            className="mt-8 flex flex-col gap-3 rounded-2xl bg-white p-3 shadow-xl sm:flex-row sm:items-center"
-          >
-            <select
-              name="listing_type"
-              aria-label="Purpose"
-              className="rounded-xl bg-sand-100 px-3.5 py-3 text-sm font-semibold text-stone-800 focus:outline-2 focus:outline-brand-600 sm:w-40"
-              defaultValue=""
-            >
-              <option value="">Buy / Rent / Lease</option>
-              <option value="sale">For Sale</option>
-              <option value="rent">For Rent</option>
-              <option value="lease">For Lease</option>
-            </select>
-            <div className="flex flex-1 items-center gap-2 rounded-xl bg-sand-100 px-3.5 py-3">
-              <Search className="h-4 w-4 text-stone-500" />
-              <input
-                type="search"
-                name="q"
-                placeholder="Search locality, city, 2 BHK, shop, office..."
-                aria-label="Search properties"
-                className="w-full bg-transparent text-sm text-stone-900 placeholder:text-stone-500 focus:outline-none"
-              />
+          {latest.error ? (
+            <div className="card p-8 text-center text-sm text-rose-800" role="alert">{latest.error}</div>
+          ) : latest.properties.length > 0 ? (
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" data-testid="home-latest-grid">
+              {latest.properties.map((p) => (
+                <PropertyCard key={p.id} property={p} whatsappNumber={settings.whatsapp_number} />
+              ))}
             </div>
-            <button type="submit" className="btn-primary btn-lg w-full sm:w-auto" data-testid="hero-search-submit">
-              Search Properties
-            </button>
-          </form>
+          ) : (
+            <div className="card p-10 text-center" data-testid="home-empty">
+              <Building2 className="mx-auto h-12 w-12 text-brand-300" />
+              <h3 className="mt-3 text-lg font-bold text-stone-800">No published available properties right now</h3>
+              <p className="mt-1 text-sm text-stone-600">
+                Our team is adding fresh inventory. Published and available listings will appear here automatically.
+              </p>
+            </div>
+          )}
 
-          <div className="mt-8 grid grid-cols-3 gap-4 text-center sm:max-w-xl sm:text-left">
-            <div>
-              <p className="text-2xl font-extrabold text-white sm:text-3xl" data-testid="count-total">{counts.total}</p>
-              <p className="text-xs text-brand-100/80 sm:text-sm">Available listings</p>
-            </div>
-            <div>
-              <p className="text-2xl font-extrabold text-white sm:text-3xl">{counts.residential}</p>
-              <p className="text-xs text-brand-100/80 sm:text-sm">Residential</p>
-            </div>
-            <div>
-              <p className="text-2xl font-extrabold text-white sm:text-3xl">{counts.commercial + counts.industrial}</p>
-              <p className="text-xs text-brand-100/80 sm:text-sm">Comm. & Industrial</p>
-            </div>
+          <div className="mt-8 text-center">
+            <Link href="/properties" className="btn-primary btn-lg">
+              Browse All Available Properties <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>
@@ -163,44 +183,6 @@ export default async function HomePage() {
               <span className="mt-3 inline-block text-xs font-bold text-amber-800">{counts.industrial} available →</span>
             </div>
           </Link>
-        </div>
-      </section>
-
-      <section className="bg-sand-100/70 py-12 sm:py-14">
-        <div className="container-site">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">Latest Available Properties</h2>
-              <p className="mt-1 text-sm text-stone-600">Freshly listed and available homes and spaces for sale, rent and lease.</p>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Link href="/properties?listing_type=sale" className="btn-secondary btn-sm">Sale</Link>
-              <Link href="/properties?listing_type=rent" className="btn-secondary btn-sm">Rent</Link>
-              <Link href="/properties?listing_type=lease" className="btn-secondary btn-sm">Lease</Link>
-            </div>
-          </div>
-
-          {latest.properties.length > 0 ? (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" data-testid="home-latest-grid">
-              {latest.properties.map((p) => (
-                <PropertyCard key={p.id} property={p} whatsappNumber={settings.whatsapp_number} />
-              ))}
-            </div>
-          ) : (
-            <div className="card p-10 text-center" data-testid="home-empty">
-              <Building2 className="mx-auto h-12 w-12 text-brand-300" />
-              <h3 className="mt-3 text-lg font-bold text-stone-800">No published available properties right now</h3>
-              <p className="mt-1 text-sm text-stone-600">
-                Our team is adding fresh inventory. Published and available listings will appear here automatically.
-              </p>
-            </div>
-          )}
-
-          <div className="mt-8 text-center">
-            <Link href="/properties" className="btn-primary btn-lg">
-              Browse All Available Properties <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
         </div>
       </section>
 

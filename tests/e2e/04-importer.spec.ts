@@ -54,6 +54,7 @@ test.describe.serial('WhatsApp Importer — English, हिन्दी & Hingli
 
   test('Preset: Hinglish mixed batch (3 properties) auto-parses on sample click, phone private, unpublished default', async () => {
     await gotoInteractive(page, '/admin/import');
+    await expect(page.getByText('Imported listings are drafts by default.')).toBeVisible();
     await page.getByTestId('sample-hinglish-mixed').click();
 
     await expect(page.getByTestId('draft-card-0')).toBeVisible();

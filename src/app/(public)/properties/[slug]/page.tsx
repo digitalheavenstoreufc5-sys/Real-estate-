@@ -274,6 +274,7 @@ export default async function PropertyDetailPage({
                 area_type: property.area_type,
               }}
               whatsappNumber={settings.whatsapp_number}
+              reelUrl={property.reel_url}
             />
           </div>
         </aside>
