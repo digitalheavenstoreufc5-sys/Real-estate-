@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08090c" />
+  <meta name="description" content="Aura 3XO — a personal home screen for the Mahindra XUV 3XO. Your car, your name, live-style gauges, maps and music." />
+  <title>Aura 3XO — the home screen your XUV 3XO deserves</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="ice">
+
+<!-- ============ TOP NAV ============ -->
+<header class="site-nav" id="top">
+  <a class="brand" href="#top" aria-label="Aura 3XO home">
+    <svg class="brand-mark" viewBox="0 0 40 26" aria-hidden="true">
+      <path d="M2 24 L12 3 L20 16 L28 3 L38 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 3 L20 24 L28 3" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55" stroke-linejoin="round"/>
+    </svg>
+    <span>AURA <em>3XO</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#live">Live screen</a>
+    <a href="#make-yours">Make it yours</a>
+    <a href="#screens">Screens</a>
+    <a href="#faq">Questions</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="btn btn-ghost btn-sm" id="navPersonalise" type="button">Personalise</button>
+    <button class="btn btn-primary btn-sm" id="navFullscreen" type="button">Open fullscreen</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <p class="eyebrow"><span class="dot"></span> Made for the Mahindra XUV 3XO</p>
+      <h1>Every start,<br><span>a welcome.</span></h1>
+      <p class="lead">Aura replaces the plain home screen on your Android head unit with your own 3XO, your name, a dark map and the numbers that matter — then says goodbye when you park.</p>
+      <div class="hero-buttons">
+        <a class="btn btn-primary" href="#live">Try the live screen</a>
+        <button class="btn btn-secondary" id="heroPersonalise" type="button">Make it yours</button>
+      </div>
+      <div class="hero-meta">
+        <span>Runs in your browser</span><i></i>
+        <span>Fullscreen on an Android head unit</span><i></i>
+        <span>Works offline</span>
+      </div>
+    </div>
+    <div class="hero-car" aria-hidden="true">
+      <img id="heroCarImg" src="assets/xuv3xo-revx-studio.png" alt="" />
+    </div>
+  </section>
+
+  <!-- ============ LIVE HEAD UNIT ============ -->
+  <section class="section live-section" id="live">
+    <div class="section-head">
+      <p class="kicker">The actual thing, not a mock-up</p>
+      <h2>Turn the key. See your 3XO.</h2>
+      <p class="section-sub">Tap around — change the screen, the music, the colour, the name. Everything you set is saved on this device.</p>
+    </div>
+
+    <div class="hu-toolbar">
+      <div class="segmented" role="group" aria-label="Head unit screen size">
+        <button type="button" class="seg is-active" data-layout="wide">12.3″ wide</button>
+        <button type="button" class="seg" data-layout="standard">9″ / 10″</button>
+        <button type="button" class="seg" data-layout="compact">7″</button>
+        <button type="button" class="seg" data-layout="portrait">Portrait</button>
+      </div>
+      <div class="toolbar-actions">
+        <button type="button" class="tool-btn" id="btnWelcome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="4"/></svg> Play welcome</button>
+        <button type="button" class="tool-btn" id="btnGoodbye"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Play goodbye</button>
+        <button type="button" class="tool-btn" id="btnCustomise"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg> Personalise</button>
+        <button type="button" class="tool-btn" id="btnFullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg> Fullscreen</button>
+      </div>
+    </div>
+
+    <!-- HEAD UNIT FRAME -->
+    <div class="hu-bezel" id="huBezel" data-layout="wide" data-screen="home">
+      <div class="hu-screen" id="huScreen">
+
+        <!-- OVERLAY: WELCOME -->
+        <div class="hu-overlay welcome-overlay" id="welcomeOverlay" aria-hidden="true">
+          <div class="welcome-emblem">
+            <svg viewBox="0 0 120 76" aria-hidden="true">
+              <path d="M8 68 L34 8 L60 46 L86 8 L112 68" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M34 8 L60 68 L86 8" fill="none" stroke="currentColor" stroke-width="2" opacity=".5" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="welcome-line"></div>
+          <div class="welcome-text">
+            <p class="welcome-small">Welcome back</p>
+            <p class="welcome-name" id="welcomeName">Noamaan Shaikh</p>
+          </div>
+        </div>
+
+        <!-- OVERLAY: GOODBYE -->
+        <div class="hu-overlay goodbye-overlay" id="goodbyeOverlay" aria-hidden="true">
+          <div class="goodbye-car">
+            <img src="assets/xuv3xo-revx-night.png" alt="" id="goodbyeCarImg" />
+            <div class="headlight-flash"></div>
+          </div>
+          <div class="goodbye-text">
+            <p class="goodbye-name" id="goodbyeName">Goodbye, Noamaan Shaikh</p>
+            <p class="goodbye-drive" id="goodbyeDrive">TODAY'S DRIVE · 24 MIN · 18.4 KM</p>
+          </div>
+        </div>
+
+        <!-- OVERLAY: IGNITION OFF / BLACK -->
+        <div class="hu-overlay black-overlay" id="blackOverlay" aria-hidden="true"></div>
+
+        <!-- ========== SCREEN: HOME ========== -->
+        <div class="hu-view view-home is-active" data-view="home">
+          <aside class="hu-dock">
+            <div class="dock-top">
+              <div class="dock-clock" id="dockClock">12:52</div>
+              <div class="dock-meta"><span id="dockDate">MON 29 DEC</span><span class="dock-weather" id="dockWeather">27° · Clear</span></div>
+            </div>
+            <div class="dock-nav">
+              <button type="button" class="dock-btn is-active" data-go="home" title="Home">
+                <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span>
+              </button>
+              <button type="button" class="dock-btn" data-go="maps" title="Navigation">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 5.8-5.8 2.2 2.2-5.8Z"/></svg><span>Navigation</span>
+              </button>
+              <button type="button" class="dock-btn" data-go="music" title="Music">
+                <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Music</span>
+              </button>
+              <button type="button" class="dock-btn" data-go="sport" title="Sport">
+                <svg viewBox="0 0 24 24"><path d="M12 20a8 8 0 1 0-8-8"/><path d="M12 12 17 7"/><path d="m12 4 1 2 2-1"/><path d="M4 12H2m2 4-1 1"/></svg><span>Sport</span>
+              </button>
+              <button type="button" class="dock-btn" data-go="engine" title="Engine">
+                <svg viewBox="0 0 24 24"><path d="M4 10h3l2-3h6l2 3h3v7h-3l-2 3H9l-2-3H4Z"/><path d="M9 10v5m6-5v5"/></svg><span>Engine</span>
+              </button>
+              <button type="button" class="dock-btn" data-go="settings" title="Personalise">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg><span>Settings</span>
+              </button>
+            </div>
+            <div class="dock-bottom">
+              <button type="button" class="dock-mini" id="btnBrightness" title="Cycle brightness">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+              </button>
+              <button type="button" class="dock-mini" id="btnVoice" title="Voice greeting">
+                <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              </button>
+            </div>
+          </aside>
+
+          <section class="hu-stage">
+            <div class="stage-head">
+              <p class="car-variant" id="carVariant">REVX EDGE (O) · Dual-Tone</p>
+              <h3 class="car-title" id="carTitle">XUV 3XO</h3>
+            </div>
+            <div class="car-figure" id="carFigure">
+              <div class="car-aura" aria-hidden="true"></div>
+              <img class="car-img" id="carImg" src="assets/xuv3xo-revx-studio.png" alt="Mahindra XUV 3XO in studio lighting" />
+              <div class="number-plate" id="numberPlate" aria-hidden="true">
+                <span class="plate-state" id="plateState">MH</span>
+                <span class="plate-num" id="plateNum">•• •• ••••</span>
+              </div>
+            </div>
+            <div class="widget-row" id="widgetRow" aria-label="Live vehicle tiles"></div>
+            <div class="hu-status"><span class="demo-chip" id="demoChip">DEMO TELEMETRY</span></div>
+          </section>
+
+          <aside class="hu-rail">
+            <button type="button" class="map-card" data-go="maps">
+              <div class="map-canvas" id="homeMap"></div>
+              <div class="map-overlay">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2.2 5.8-5.8 2.2 2.2-5.8Z"/></svg>
+                <div><strong>Tap to open</strong><span>Aura Maps</span></div>
+              </div>
+            </button>
+            <div class="music-card">
+              <div class="music-top">
+                <div class="album-art" id="homeAlbum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+                <div class="track-meta"><strong id="homeTrack">Midnight Drive</strong><span id="homeArtist">Aura Sessions</span></div>
+              </div>
+              <div class="progress-track"><div class="progress-fill" id="homeProgress"></div></div>
+              <div class="music-controls">
+                <button type="button" class="m-btn" id="homePrev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5v14m13-14-9 7 9 7Z"/></svg></button>
+                <button type="button" class="m-btn m-play" id="homePlay" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="homePlayIcon"><path d="m8 5 11 7-11 7Z"/></svg></button>
+                <button type="button" class="m-btn" id="homeNext" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7Z"/></svg></button>
+                <div class="vol-wrap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9Zm12-1a5 5 0 0 1 0 8"/></svg><input type="range" id="homeVolume" min="0" max="100" value="65" aria-label="Volume" /></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- ========== SCREEN: MUSIC ========== -->
+        <div class="hu-view view-music" data-view="music">
+          <div class="music-bg"><canvas id="waveCanvas"></canvas></div>
+          <div class="music-screen-top">
+            <button type="button" class="hu-back" data-go="home"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg> Home</button>
+            <span class="screen-label">MUSIC · AURA SOUND</span>
+            <button type="button" class="hu-back" id="micToggle" title="Listen with microphone (nothing recorded or sent)"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg> <span id="micLabel">Mic off</span></button>
+          </div>
+          <div class="music-hero">
+            <p class="music-eyebrow">NOW PLAYING</p>
+            <h2 id="musicTitle">Midnight Drive</h2>
+            <p id="musicSubtitle">Aura Sessions · Ambient Drive</p>
+          </div>
+          <div class="music-screen-bottom">
+            <div class="progress-track big"><div class="progress-fill" id="musicProgress"></div></div>
+            <div class="music-times"><span id="timeElapsed">0:00</span><span id="timeTotal">3:24</span></div>
+            <div class="music-controls big-controls">
+              <button type="button" class="m-btn" id="musicPrev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5v14m13-14-9 7 9 7Z"/></svg></button>
+              <button type="button" class="m-btn m-play" id="musicPlay" aria-label="Play or pause"><svg viewBox="0 0 24 24" id="musicPlayIcon"><path d="m8 5 11 7-11 7Z"/></svg></button>
+              <button type="button" class="m-btn" id="musicNext" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l9 7-9 7Z"/></svg></button>
+            </div>
+            <p class="music-footnote">No OBD needed · <button type="button" class="link-btn" id="uploadAudioBtn">Play your own track</button> <input type="file" id="audioInput" accept="audio/*" hidden /></p>
+          </div>
+        </div>
+
+        <!-- ========== SCREEN: SPORT ========== -->
+        <div class="hu-view view-sport" data-view="sport">
+          <div class="music-screen-top">
+            <button type="button" class="hu-back" data-go="home"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg> Home</button>
+            <span class="screen-label">SPORT · DEMO</span>
+            <span class="demo-chip">SIMULATED</span>
+          </div>
+          <div class="sport-body">
+            <div class="dial-wrap">
+              <svg class="dial" viewBox="0 0 240 240" aria-hidden="true">
+                <circle class="dial-track" cx="120" cy="120" r="98"/>
+                <circle class="dial-fill" id="speedArc" cx="120" cy="120" r="98"/>
+              </svg>
+              <div class="dial-center"><strong id="sportSpeed">0</strong><span>KM/H</span></div>
+            </div>
+            <div class="sport-center">
+              <p class="sport-tag">XUV 3XO · SPORT MODE</p>
+              <div class="timer-display" id="timerDisplay">0.00<span>s</span></div>
+              <div class="timer-picker" role="group" aria-label="Target speed">
+                <button type="button" class="seg is-active" data-target="60">0–60</button>
+                <button type="button" class="seg" data-target="80">0–80</button>
+                <button type="button" class="seg" data-target="100">0–100</button>
+              </div>
+              <button type="button" class="btn btn-primary timer-btn" id="startRun">Start timed run</button>
+              <p class="sport-note" id="sportNote">Closed road or track only. Let a passenger watch the screen.</p>
+              <p class="sport-best" id="sportBest"></p>
+            </div>
+            <div class="dial-wrap">
+              <svg class="dial" viewBox="0 0 240 240" aria-hidden="true">
+                <circle class="dial-track" cx="120" cy="120" r="98"/>
+                <circle class="dial-fill rpm" id="rpmArc" cx="120" cy="120" r="98"/>
+              </svg>
+              <div class="dial-center"><strong id="sportRpm">0.8</strong><span>×1000 RPM</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== SCREEN: ENGINE ========== -->
+        <div class="hu-view view-engine" data-view="engine">
+          <div class="music-screen-top">
+            <button type="button" class="hu-back" data-go="home"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg> Home</button>
+            <span class="screen-label">ENGINE · LIVE GAUGES</span>
+            <button type="button" class="hu-back" id="engineConnect">Connect OBD</button>
+          </div>
+          <div class="engine-body">
+            <div class="engine-grid" id="engineGrid"></div>
+            <div class="dtc-panel">
+              <div class="dtc-head"><strong>Diagnostic codes</strong><span>ELM327 · OBD-II</span></div>
+              <div class="dtc-row"><span class="dtc-code">P0420</span><div><strong>Catalyst efficiency below threshold</strong><p>Often a worn catalytic converter or an exhaust leak. Usually safe to drive, but get it checked soon.</p></div></div>
+              <div class="dtc-row clean" id="dtcClean"><span class="dtc-code">OK</span><div><strong>Demo fault-code view</strong><p>Tap “Connect OBD” with a Bluetooth or Wi-Fi ELM327 plugged into the XUV 3XO's OBD port to read real live data and fault codes.</p></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========== SCREEN: MAPS ========== -->
+        <div class="hu-view view-maps" data-view="maps">
+          <div class="full-map" id="fullMap"></div>
+          <div class="map-hud">
+            <button type="button" class="hu-back" data-go="home"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg> Home</button>
+            <div class="route-card">
+              <div class="route-row"><span class="route-dot start"></span><div><strong>Bandra West</strong><span>Current location</span></div></div>
+              <div class="route-line"></div>
+              <div class="route-row"><span class="route-dot end"></span><div><strong>Worli Sea Link</strong><span>Destination · 14 km</span></div></div>
+              <div class="route-foot"><span>26 min</span><span>·</span><span>via Western Express Hwy</span><span>·</span><span>DEMO MAP</span></div>
+              <div class="obd-buttons" style="margin:12px 0 0"><button type="button" class="btn btn-secondary btn-sm" id="openNavApp">Open navigation</button><button type="button" class="btn btn-ghost btn-sm" id="openCarPlay">CarPlay (DiPlay)</button></div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /hu-screen -->
+    </div><!-- /hu-bezel -->
+    <p class="hu-caption">Interactive preview of the XUV 3XO home screen. Gauges and map shown here are simulated demo data — real OBD readings and ignition-triggered startup need the native Android app.</p>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section class="section features-section">
+    <div class="section-head left">
+      <p class="kicker">The moment you turn the key</p>
+      <h2>Your car glows in.<br>It says your name.</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-visual visual-badge">
+          <svg viewBox="0 0 120 76" aria-hidden="true"><path d="M8 68 L34 8 L60 46 L86 8 L112 68" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 8 L60 68 L86 8" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".5" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>A welcome made for you</h3>
+        <p>The twin-peaks mark glows into a line of light, your 3XO rises out of the dark, and your name appears. Pick a chime, a spoken welcome or your own audio file.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-visual visual-plate">
+          <div class="mini-plate"><span>MH</span><strong>•• •• ••••</strong></div>
+        </div>
+        <h3>Your exact 3XO</h3>
+        <p>Choose your paint, add your own MH number plate, or upload a photo of your actual car — with your own rims, wrap or accessories — and set it in a dark studio look.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-visual visual-tiles">
+          <div class="mini-tile"><strong>2400</strong><span>RPM</span></div>
+          <div class="mini-tile"><strong>84°C</strong><span>COOLANT</span></div>
+          <div class="mini-tile"><strong>12.6 V</strong><span>BATTERY</span></div>
+        </div>
+        <h3>Numbers under your car</h3>
+        <p>Pick the tiles you want: RPM, coolant, battery, fuel, speed, outside temperature or drive time. With a real OBD adapter, the native app reads them straight from the engine — and leaves a tile blank if your car doesn't report it.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ MAKE IT YOURS ============ -->
+  <section class="section custom-section" id="make-yours">
+    <div class="custom-grid">
+      <div class="custom-copy">
+        <p class="kicker">Make it yours</p>
+        <h2>Your paint. Your plate.<br>Your name.</h2>
+        <p>Every change here updates the live screen above instantly and is saved in your browser. Nothing is uploaded anywhere.</p>
+        <div class="setting-block">
+          <label for="inputName">Your name</label>
+          <input id="inputName" type="text" maxlength="24" placeholder="Noamaan Shaikh" autocomplete="off" />
+        </div>
+        <div class="setting-block">
+          <label>Paint finish</label>
+          <div class="swatch-row" id="paintSwatches"></div>
+        </div>
+        <div class="setting-block">
+          <label>Accent theme</label>
+          <div class="swatch-row" id="themeSwatches"></div>
+        </div>
+        <div class="setting-block two-col">
+          <div><label for="inputPlateState">State code</label><select id="inputPlateState"></select></div>
+          <div><label for="inputPlateNum">Plate number</label><input id="inputPlateNum" type="text" maxlength="14" placeholder="•• •• ••••" /></div>
+        </div>
+        <div class="setting-block">
+          <label>Home widgets <span class="hint">tap to add or remove</span></label>
+          <div class="chip-row" id="widgetChips"></div>
+        </div>
+        <div class="custom-actions">
+          <button type="button" class="btn btn-secondary" id="uploadCarBtn">Upload your car photo</button>
+          <input type="file" id="carInput" accept="image/*" hidden />
+          <button type="button" class="btn btn-ghost" id="resetBtn">Reset to defaults</button>
+        </div>
+      </div>
+      <div class="custom-preview">
+        <p class="preview-label">YOUR 3XO</p>
+        <div class="preview-frame">
+          <img id="previewCar" src="assets/xuv3xo-revx-studio.png" alt="Your customised XUV 3XO" />
+          <div class="number-plate" id="previewPlate" aria-hidden="true"><span class="plate-state" id="previewPlateState">MH</span><span class="plate-num" id="previewPlateNum">•• •• ••••</span></div>
+        </div>
+        <div class="preview-meta"><span id="previewVariant">REVX EDGE (O) · Dual-Tone</span><span id="previewThemeName">Ice blue</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SCREENS ============ -->
+  <section class="section screens-section" id="screens">
+    <div class="section-head">
+      <p class="kicker">More than a wallpaper</p>
+      <h2>Every screen, laid out for your unit.</h2>
+      <p class="section-sub">Tap any card to open it on the live head unit above.</p>
+    </div>
+    <div class="screen-cards">
+      <button type="button" class="screen-card" data-go="music"><span class="sc-num">01</span><strong>Music</strong><p>Your song floating over glowing waves that move with the beat. Works without OBD.</p><span class="sc-arrow">Open →</span></button>
+      <button type="button" class="screen-card" data-go="sport"><span class="sc-num">02</span><strong>Sport</strong><p>Big speed and RPM dials, plus a 0–60, 0–80 or 0–100 timer that remembers your best.</p><span class="sc-arrow">Open →</span></button>
+      <button type="button" class="screen-card" data-go="engine"><span class="sc-num">03</span><strong>Engine</strong><p>Live gauges and plain-English explanations for check-engine codes, with an ELM327 adapter.</p><span class="sc-arrow">Open →</span></button>
+      <button type="button" class="screen-card" data-go="maps"><span class="sc-num">04</span><strong>Navigation</strong><p>A dark map that fits the dash, with one tap into your navigation or CarPlay app.</p><span class="sc-arrow">Open →</span></button>
+    </div>
+  </section>
+
+  <!-- ============ GOODBYE ============ -->
+  <section class="section goodbye-section">
+    <div class="goodbye-inner">
+      <p class="kicker">The moment you switch off</p>
+      <h2>And a goodbye when you park.</h2>
+      <p>Your 3XO comes up one last time with its headlights on. They blink, like locking the doors, then everything fades to black. Today's drive time and distance stay on screen for a moment.</p>
+      <button type="button" class="btn btn-secondary" id="btnGoodbyeLower">Preview the goodbye</button>
+    </div>
+    <div class="goodbye-art" aria-hidden="true"><img id="goodbyeSectionImg" src="assets/xuv3xo-revx-night.png" alt="" /></div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq-section" id="faq">
+    <div class="section-head left"><p class="kicker">Good to know</p><h2>Questions</h2></div>
+    <div class="faq-list">
+      <details open><summary>Does this actually run on my car's Android head unit?</summary><p>Yes, as a web app: open this page in the head unit's browser and tap Fullscreen, or "Add to Home screen" to launch it like an app. It remembers your settings offline. What it cannot do on its own is replace the unit's Android launcher or wake up the instant you turn the key — that needs the native Android app.</p></details>
+      <details><summary>Can it read real RPM, coolant and fault codes from my XUV 3XO?</summary><p>The XUV 3XO's OBD-II port can supply this through an ELM327 adapter. A browser cannot talk to a Bluetooth or Wi-Fi ELM327 on an Android head unit reliably, so the gauges you see here are clearly marked demo data. Real OBD readings belong in the native Android companion app — we can build that next.</p></details>
+      <details><summary>Does it change anything in my car?</summary><p>No. It is just an app on the screen. Your radio, Bluetooth calls, reverse camera and steering-wheel controls keep working as before. On a head unit, you can always go back to its own home screen.</p></details>
+      <details><summary>Where do my photo, audio and name go?</summary><p>Everything stays in this browser's local storage on your device. Nothing is uploaded to a server, and you can reset it any time.</p></details>
+      <details><summary>Will it work without internet?</summary><p>Once loaded, the home screen, welcome animation, custom car picture, welcome sound, music, sport and engine screens work offline. A live map and weather need a connection (or a phone hotspot).</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-brand"><svg class="brand-mark" viewBox="0 0 40 26" aria-hidden="true"><path d="M2 24 L12 3 L20 16 L28 3 L38 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AURA <em>3XO</em></span></div>
+  <p>Made for the Mahindra XUV 3XO. Independent concept — not affiliated with Mahindra &amp; Mahindra.</p>
+</footer>
+
+<!-- ============ PERSONALISE DRAWER ============ -->
+<div class="drawer-scrim" id="drawerScrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Personalise your XUV 3XO" aria-hidden="true">
+  <div class="drawer-head">
+    <div><p class="kicker">Personalise</p><h3>Make it yours</h3></div>
+    <button type="button" class="icon-btn" id="closeDrawer" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="drawer-body">
+    <div class="setting-block"><label for="drawerName">Your name</label><input id="drawerName" type="text" maxlength="24" placeholder="Noamaan Shaikh" /></div>
+    <div class="setting-block"><label for="drawerVariant">Variant line</label><input id="drawerVariant" type="text" maxlength="36" placeholder="REVX EDGE (O) · Dual-Tone" /></div>
+    <div class="setting-block"><label for="drawerTitle">Head unit title</label><input id="drawerTitle" type="text" maxlength="20" placeholder="XUV 3XO" /></div>
+
+    <div class="setting-block">
+      <label>Welcome sound</label>
+      <div class="radio-list" id="soundOptions">
+        <label><input type="radio" name="sound" value="chime" checked /><span>Soft chime</span></label>
+        <label><input type="radio" name="sound" value="voice" /><span>Spoken welcome with your name</span></label>
+        <label><input type="radio" name="sound" value="custom" /><span>Your own audio file <em id="customAudioName"></em></span></label>
+        <label><input type="radio" name="sound" value="off" /><span>Silent</span></label>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm full" id="uploadSoundBtn">Choose audio file (up to 20s)</button>
+      <input type="file" id="soundInput" accept="audio/*" hidden />
+    </div>
+
+    <div class="setting-block">
+      <label>Toggle features</label>
+      <label class="switch-row"><span>Show your number plate</span><input type="checkbox" id="togglePlate" checked /><i></i></label>
+      <label class="switch-row"><span>Goodbye when you switch off</span><input type="checkbox" id="toggleGoodbye" checked /><i></i></label>
+      <label class="switch-row"><span>Simulated live gauges</span><input type="checkbox" id="toggleDemo" checked /><i></i></label>
+    </div>
+
+    <div class="setting-block" id="obdDrawerBlock" hidden>
+      <label>OBD-II adapter (ELM327)</label>
+      <div class="obd-panel">
+        <div class="obd-status" id="obdStatus"><span class="led"></span><span id="obdStatusText">No OBD adapter connected · demo gauges</span></div>
+        <div class="obd-buttons">
+          <button type="button" class="btn btn-secondary btn-sm" id="obdScanBt">Bluetooth devices</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="obdReadCodes">Read fault codes</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="obdDisconnect">Disconnect</button>
+        </div>
+        <div class="obd-devices" id="obdDevices" hidden></div>
+        <div class="obd-wifi"><input id="obdWifiHost" type="text" placeholder="192.168.0.10:35000" /><button type="button" class="btn btn-secondary btn-sm" id="obdWifiConnect">Connect Wi-Fi</button></div>
+        <p class="obd-hint">Plug a Bluetooth or Wi-Fi ELM327 into the XUV 3XO's OBD port under the dash. Any PID your car doesn't report stays blank.</p>
+      </div>
+    </div>
+
+    <div class="setting-block" id="apkExtras" hidden>
+      <label>Head unit</label>
+      <button type="button" class="btn btn-ghost btn-sm full" id="btnStockLauncher">Back to head unit's own home screen</button>
+      <button type="button" class="btn btn-ghost btn-sm full" id="btnImportDownloads" style="margin-top:8px">Import photo / sound from Downloads</button>
+      <button type="button" class="btn btn-ghost btn-sm full" id="btnPlayWelcomeNative" style="margin-top:8px">Replay ignition welcome</button>
+      <button type="button" class="btn btn-ghost btn-sm full" id="btnPlayGoodbyeNative" style="margin-top:8px">Preview goodbye</button>
+    </div>
+
+    <div class="setting-block">
+      <label>Your car photo</label>
+      <button type="button" class="btn btn-secondary btn-sm full" id="drawerUploadCar">Upload a photo of your 3XO</button>
+      <p class="hint">Saved on this device only. Use a side/front three-quarter shot on a dark background for the best studio look.</p>
+      <button type="button" class="btn btn-ghost btn-sm full" id="removeCarBtn" hidden>Use the built-in studio car</button>
+    </div>
+  </div>
+</aside>
+
+<script src="sw-register.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

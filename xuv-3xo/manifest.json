@@ -1,0 +1,13 @@
+{
+  "name": "Aura 3XO — Home screen for XUV 3XO",
+  "short_name": "Aura 3XO",
+  "description": "A personal home screen concept for the Mahindra XUV 3XO.",
+  "start_url": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#07080b",
+  "theme_color": "#08090c",
+  "icons": [
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
