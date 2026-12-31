@@ -6,7 +6,10 @@ export default function SiteFooter({ settings }: { settings: SiteSettings }) {
     <footer className="mt-20 border-t border-sand-200 bg-brand-950 text-brand-50">
       <div className="container-site grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <h3 className="text-lg font-extrabold text-white">{settings.site_name}</h3>
+          <div className="flex items-center gap-3">
+            <img src="/images/easyrentz-logo.jpg" alt="EasyRentz Rental Advisors logo" width={56} height={56} className="h-14 w-14 shrink-0 rounded-full object-cover" />
+            <h3 className="text-lg font-extrabold text-white">{settings.site_name}</h3>
+          </div>
           {settings.tagline ? <p className="mt-2 text-sm text-brand-100/85">{settings.tagline}</p> : null}
           <p className="mt-4 text-xs text-brand-200/70">
             All listings shown here are currently marked available by our team.

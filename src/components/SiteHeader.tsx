@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Building2, Menu, PhoneCall } from 'lucide-react';
+import { Menu, PhoneCall } from 'lucide-react';
 import { normalizeWhatsAppNumber } from '@/lib/whatsapp';
 
 export default function SiteHeader({
@@ -23,9 +23,7 @@ export default function SiteHeader({
     <header className="sticky top-0 z-40 border-b border-stone-800 bg-stone-950/95 backdrop-blur">
       <div className="container-site flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
         <Link href="/" className="flex items-center gap-2.5" data-testid="site-logo">
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-white shadow-sm">
-            <Building2 className="h-5 w-5" />
-          </span>
+          <img src="/images/easyrentz-logo.jpg" alt="EasyRentz Rental Advisors logo" width={56} height={56} className="h-12 w-12 shrink-0 rounded-full object-cover sm:h-14 sm:w-14" />
           <span className="leading-tight">
             <span className="block text-base font-extrabold tracking-tight text-white sm:text-lg">{siteName}</span>
             <span className="block text-[10px] font-semibold tracking-wider text-brand-300 uppercase">Sale · Rent · Lease</span>
