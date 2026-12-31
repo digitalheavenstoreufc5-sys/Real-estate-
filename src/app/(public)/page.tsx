@@ -48,6 +48,11 @@ export default async function HomePage() {
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <HomeFilterDialog />
+              {[1, 2, 3].map((bhk) => (
+                <Link key={bhk} href={`/properties?bhk=${bhk}`} className="btn-secondary btn-sm" data-testid={`home-bhk-${bhk}`}>
+                  {bhk} BHK
+                </Link>
+              ))}
               <Link href="/properties?listing_type=sale" className="btn-secondary btn-sm">Sale</Link>
               <Link href="/properties?listing_type=rent" className="btn-secondary btn-sm">Rent</Link>
               <Link href="/properties?listing_type=lease" className="btn-secondary btn-sm">Lease</Link>
