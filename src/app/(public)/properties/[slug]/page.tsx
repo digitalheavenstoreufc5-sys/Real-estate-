@@ -261,6 +261,7 @@ export default async function PropertyDetailPage({
             <CustomerEnquiryBox
               property={{
                 property_code: property.property_code,
+                reel_url: property.reel_url,
                 property_type: property.property_type,
                 bhk: property.bhk,
                 listing_type: property.listing_type,

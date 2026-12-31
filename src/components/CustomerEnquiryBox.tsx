@@ -66,7 +66,7 @@ export default function CustomerEnquiryBox({
 
       <div className="mt-3 flex gap-2">
         {callNumber.length >= 8 && callNumber.length <= 15 ? <a className="btn-secondary btn-md flex-1" href={`tel:+${callNumber}`} data-testid="detail-call">Call</a> : null}
-        {reel ? <a className="btn-secondary btn-md flex-1" href={reel} target="_blank" rel="noopener noreferrer" data-testid="detail-reel">▶ Watch reel</a> : null}
+        {reel ? <a className="btn-secondary btn-md flex-1" href={reel} target="_blank" rel="noopener noreferrer" data-testid="detail-reel">▶ Watch reel · {property.property_code}</a> : null}
       </div>
       <details className="mt-4">
         <summary className="cursor-pointer text-xs font-semibold text-stone-500">Preview message text</summary>

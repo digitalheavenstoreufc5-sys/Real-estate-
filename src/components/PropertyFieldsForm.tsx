@@ -598,7 +598,7 @@ export default function PropertyFieldsForm({
       <section className="card p-4 sm:p-5">
         <label className="label" htmlFor={id('reel_url')}>Property reel / video link (optional)</label>
         <input id={id('reel_url')} name="reel_url" type="url" className="input" value={value.reel_url} onChange={(e) => set('reel_url', e.target.value)} placeholder="https://www.instagram.com/reel/..." />
-        <p className="mt-2 text-xs text-stone-600">Add a public HTTPS link to show a Watch reel button on this listing.</p>
+        <p className="mt-2 text-xs text-stone-600">Add a public HTTPS link to show a Watch reel button. The reel uses the same unique property code shown on the listing and in WhatsApp enquiries.</p>
       </section>
 
       {/* Publication flags */}

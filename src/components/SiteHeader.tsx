@@ -20,15 +20,15 @@ export default function SiteHeader({
   ];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-sand-200 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-stone-800 bg-stone-950/95 backdrop-blur">
       <div className="container-site flex h-16 items-center justify-between gap-4 sm:h-[4.5rem]">
         <Link href="/" className="flex items-center gap-2.5" data-testid="site-logo">
           <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-white shadow-sm">
             <Building2 className="h-5 w-5" />
           </span>
           <span className="leading-tight">
-            <span className="block text-base font-extrabold tracking-tight text-stone-900 sm:text-lg">{siteName}</span>
-            <span className="block text-[10px] font-semibold tracking-wider text-brand-700 uppercase">Sale · Rent · Lease</span>
+            <span className="block text-base font-extrabold tracking-tight text-white sm:text-lg">{siteName}</span>
+            <span className="block text-[10px] font-semibold tracking-wider text-brand-300 uppercase">Sale · Rent · Lease</span>
           </span>
         </Link>
 
@@ -37,7 +37,7 @@ export default function SiteHeader({
             <Link
               key={item.label}
               href={item.href}
-              className="rounded-lg px-3 py-2 text-sm font-semibold text-stone-700 transition hover:bg-brand-50 hover:text-brand-800"
+              className="rounded-lg px-3 py-2 text-sm font-semibold text-stone-200 transition hover:bg-stone-800 hover:text-brand-300"
             >
               {item.label}
             </Link>
@@ -56,7 +56,7 @@ export default function SiteHeader({
               WhatsApp Us
             </a>
           ) : null}
-          <Link href="/admin" className="hidden text-xs font-semibold text-stone-500 hover:text-brand-700 md:inline-block">
+          <Link href="/admin" className="hidden text-xs font-semibold text-stone-300 hover:text-brand-300 md:inline-block">
             Admin
           </Link>
 

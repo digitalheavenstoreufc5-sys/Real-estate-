@@ -28,6 +28,15 @@ describe('WhatsApp enquiry message & URLs', () => {
     expect(msg).toContain('Customer Enquiry: Please share photos and visit timing');
   });
 
+  it('uses the same unique code for the property and its reel', () => {
+    const msg = buildEnquiryMessage({ ...property, reel_url: 'https://www.instagram.com/reel/abc/' });
+    expect(msg).toContain('Property ID: REP-1042');
+    expect(msg).toContain('Reel code: REP-1042');
+    expect(msg).toContain('Reel: https://www.instagram.com/reel/abc/');
+    expect(buildEnquiryMessage(property)).not.toContain('Reel code:');
+    expect(buildEnquiryMessage({ ...property, reel_url: 'javascript:alert(1)' })).not.toContain('Reel:');
+  });
+
   it('creates wa.me URLs for 10-digit Indian and full international numbers', () => {
     expect(normalizeWhatsAppNumber('98765 43210')).toBe('919876543210');
     expect(normalizeWhatsAppNumber('+91-9876543210')).toBe('919876543210');

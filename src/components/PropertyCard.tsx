@@ -175,7 +175,7 @@ export default function PropertyCard({
         {(callNumber.length >= 8 && callNumber.length <= 15 || reelUrl) ? (
           <div className="mt-3 flex flex-wrap gap-2">
             {callNumber.length >= 8 && callNumber.length <= 15 ? <a href={`tel:+${callNumber}`} className="btn-secondary btn-sm" data-testid={`call-${property.property_code}`}>Call</a> : null}
-            {reelUrl ? <a href={reelUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-sm" data-testid={`reel-${property.property_code}`}>▶ Watch reel</a> : null}
+            {reelUrl ? <a href={reelUrl} target="_blank" rel="noopener noreferrer" className="btn-secondary btn-sm" data-testid={`reel-${property.property_code}`}>▶ Watch reel · {property.property_code}</a> : null}
           </div>
         ) : null}
       </div>

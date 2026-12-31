@@ -7,6 +7,7 @@ import {
   locationForMessage,
 } from './format';
 import type { Property } from './types';
+import { safeReelUrl } from './reel';
 
 /**
  * Normalizes an Indian phone number for wa.me links.
@@ -29,7 +30,7 @@ export function isValidWhatsAppNumber(raw: string): boolean {
 export type MessageProperty = Pick<
   Property,
   'property_code' | 'property_type' | 'bhk' | 'listing_type' | 'locality' | 'city' | 'address' | 'state' | 'price' | 'price_on_request' | 'area_sqft' | 'area_type'
->;
+> & { reel_url?: string | null };
 
 export function buildEnquiryMessage(property: MessageProperty, customerNote?: string): string {
   const typeLine = formatPropertyTypeForMessage(property);
@@ -43,6 +44,7 @@ export function buildEnquiryMessage(property: MessageProperty, customerNote?: st
     `Hello, I found this property on Real Estate Pro and would like to enquire.`,
     '',
     `Property ID: ${property.property_code}`,
+    ...(safeReelUrl(property.reel_url) ? [`Reel code: ${property.property_code}`, `Reel: ${safeReelUrl(property.reel_url)}`] : []),
     `Property Type: ${typeLine}`,
     ...(purpose ? [`Listing: ${purpose}`] : []),
     `Location: ${location}`,
